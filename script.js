@@ -9,7 +9,7 @@ const YEAR = 2026;
 // true: abre todos los sobres para probar.
 // false: respeta las fechas y comprueba la hora.
 // Antes de publicar, déjalo en false.
-const PREVIEW_MODE = true;
+const PREVIEW_MODE = false;
 
 // Horario interno de apertura.
 // No se muestra el nombre de la zona en la página.
