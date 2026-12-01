@@ -100,23 +100,23 @@ gifts[0] = {
   day: 1,
   type: "letter",
 
-  title: "Empecemos por una cartita",
+  title: "Empecemos por una dedicatoria",
 
-  greeting: "Hola, chiquita:",
+  greeting: "Hola, Milu:",
 
   paragraphs: [
-    "Sé que querías un calendario de Adviento y que te hacía ilusión eso de abrir algo distinto cada día. Así que pensé: ¿por qué no prepararte uno a mi manera?",
+    "Dicen que los libros comienzan con una historia, aunque muchos de ellos tienen algo muy bonito incluso antes de empezar: una dedicatoria. Esas pequeñas palabras que alguien escribe pensando en otra persona y que, de alguna manera, hacen que ese libro sea un poquito más especial.",
 
-    "No viene en una cajita ni tiene ventanitas de cartón, pero sí tiene 25 sobres y muchas ganas de sacarte una sonrisa. Algunos guardarán palabras, otros pequeños detalles y otros planes para seguir sumando recuerdos contigo.",
+    "Y bueno, pensé que este calendario también merecía empezar así. Así como los libros tienen una dedicatoria en sus primeras páginas, estos 25 días quería comenzarlos con una para ti, Milu. La verdad, me hacía ilusión preparar algo diferente y no quería que simplemente empezaras a abrir los sobres sin antes contarte por qué hice todo esto.",
 
-    "Quería que diciembre tuviera ese momentito de curiosidad: entrar, buscar el sobre del día y pensar “a ver, ¿qué habrá preparado este ahora?”.",
+    "No sé qué te parecerán las sorpresas que encontrarás durante estos días, algunas tendrán palabras, otras serán pequeños detalles y quizás también haya alguna que otra cosa que podamos hacer juntos. Pero sí quiero que sepas que detrás de cada una hay tiempo, dedicación y, sobre todo, muchas ganas de que te guste. Me he tomado mi tiempo para preparar todo esto y espero que se note un poquito jajajaja.",
 
-    "Y como antes te escribía cartitas, me pareció bonito empezar así: con unas palabras para ti. Espero que disfrutes abriendo estos sobres tanto como yo estoy disfrutando prepararlos.",
+    "Quiero que cada día tengas esa curiosidad por descubrir qué hay en el siguiente sobre, que encuentres algún motivo para sonreír y que, entre tantas cosas que seguramente tendrás por hacer, puedas tomarte un momento para disfrutar de este pequeño detalle. No tienes que pensar en lo que viene después, vamos día por día, que para eso son 25 sorpresas.",
 
-    "Ojalá te gusten mucho estos 25 días de sorpresas. Hoy empieza el primero. Los demás… poquito a poquito, sin hacer trampa."
+    "Y bueno, no sé si dentro de un tiempo volverás a encontrar este calendario o si recordarás exactamente qué había en cada sobre, pero sí espero que te quedes con un bonito recuerdo de estos días. Al final, eso es lo que quería conseguir: regalarte algo diferente, dedicarte un poquito de mi tiempo y hacer que diciembre tenga algo especial para ti. Así que nada, Milu, oficialmente empezamos."
   ],
 
-  signature: "Con mucho cariño,\nTu soporte 24/7"
+  signature: "Con mucho cariño,\nCris"
 };
 
 /*
