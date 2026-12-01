@@ -9,7 +9,7 @@ const YEAR = 2026;
 // true: abre todos los sobres para probar.
 // false: respeta las fechas y comprueba la hora.
 // Antes de publicar, déjalo en false.
-const PREVIEW_MODE = false;
+const PREVIEW_MODE = true;
 
 // Horario interno de apertura.
 // No se muestra el nombre de la zona en la página.
@@ -142,7 +142,7 @@ gifts[0] = {
 
 /* =====================================================
    DÍA 2 · CUPÓN PARA HAMBURGUESAS
-   ===================================================== */
+   
 
    gifts[1] = {
     day: 2,
@@ -174,38 +174,32 @@ gifts[0] = {
   
     imageAlt: "Una hamburguesa para nuestra próxima salida"
   };
-
+===================================================== */
   /* =====================================================
    DÍA 3 · NUESTRA PRIMERA FOTO
    ===================================================== */
 
-gifts[2] = {
-    day: 3,
+ gifts[1] = {
+    day: 2,
     type: "puzzle",
   
-    title: "Un recuerdo, pieza por pieza",
+    title: "Una tarde para recordar",
   
-    image: "./img/dia3-primera-foto.jpg",
-    imageAlt: "Nuestra primera foto juntos",
+    image: "./img/dia2-reencuentro.jpg",
+    imageAlt: "Nuestra foto del 27 de septiembre de 2025",
   
     size: 4,
   
-    finalTitle: "26 de octubre de 2024",
+    finalTitle: "27 de septiembre de 2025",
   
     finalMessage:
-      "Quizás este día empezó de la peor manera, " +
-      "con la derrota del Madrid en el clásico… " +
-      "pero terminó de la mejor manera posible: contigo.\n\n" +
+      "Después de tanto tiempo, finalmente llegó el día en que volvimos a encontrarnos. Y aunque seguramente ninguno imaginaba todo lo que terminaríamos conversando ese día, me alegra que se haya dado.\n\n" +
   
-      "De ese día nos quedó nuestra primera foto juntos. " +
-      "Una de esas fotos que uno guarda sin imaginar " +
-      "lo especial que se va a volver con el tiempo.\n\n" +
+      "Terminamos pasando la tarde juntos y luego fuimos a Rústica a compartir una parrilla. Una tarde bastante bonita, de esas que quizás en el momento parecen un plan más, pero que con el tiempo uno termina recordando con mucho cariño.\n\n" +
   
-      "Hoy quería que la descubrieras otra vez, " +
-      "pedacito a pedacito. Porque entre tantos recuerdos, " +
-      "este siempre va a tener un lugar especial.\n\n" +
+      "Por eso quería guardar esta foto en el calendario. Porque no todos los días tienes la oportunidad de reencontrarte con alguien después de tanto tiempo y volver a compartir momentos como si no hubieran pasado tantos años.\n\n" +
   
-      "Al final, no todo fue una derrota ese día xd."
+      "Así que aquí está, Milu. Nuestra foto de aquel día, ahora convertida en un pequeño recuerdo que tendrás que descubrir pieza por pieza. Espero que te guste tanto como a mí me gusta recordarlo."
   };
 
 /* =====================================================
