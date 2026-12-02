@@ -7,12 +7,10 @@
 const YEAR = 2026;
 
 // true: abre todos los sobres para probar.
-// false: respeta las fechas y comprueba la hora.
-// Antes de publicar, déjalo en false.
-const PREVIEW_MODE = false;
+// false: respeta las fechas y comprueba la hora. 
+const PREVIEW_MODE = false;  //defecto en false
 
 // Horario interno de apertura.
-// No se muestra el nombre de la zona en la página.
 const TIME_OFFSET = "-05:00";
 const TIME_ZONE = "America/Lima";
 
@@ -96,28 +94,30 @@ const gifts = Array.from({ length: 25 }, (_, index) => ({
    DÍA 1 · CARTA DE BIENVENIDA
    ===================================================== */
 
-gifts[0] = {
-  day: 1,
-  type: "letter",
 
-  title: "Empecemos por una dedicatoria",
-
-  greeting: "Hola, Milu:",
-
-  paragraphs: [
-    "Dicen que los libros comienzan con una historia, aunque muchos de ellos tienen algo muy bonito incluso antes de empezar: una dedicatoria. Esas pequeñas palabras que alguien escribe pensando en otra persona y que, de alguna manera, hacen que ese libro sea un poquito más especial.",
-
-    "Y bueno, pensé que este calendario también merecía empezar así. Así como los libros tienen una dedicatoria en sus primeras páginas, estos 25 días quería comenzarlos con una para ti, Milu. La verdad, me hacía ilusión preparar algo diferente y no quería que simplemente empezaras a abrir los sobres sin antes contarte por qué hice todo esto.",
-
-    "No sé qué te parecerán las sorpresas que encontrarás durante estos días, algunas tendrán palabras, otras serán pequeños detalles y quizás también haya alguna que otra cosa que podamos hacer juntos. Pero sí quiero que sepas que detrás de cada una hay tiempo, dedicación y, sobre todo, muchas ganas de que te guste. Me he tomado mi tiempo para preparar todo esto y espero que se note un poquito jajajaja.",
-
-    "Quiero que cada día tengas esa curiosidad por descubrir qué hay en el siguiente sobre, que encuentres algún motivo para sonreír y que, entre tantas cosas que seguramente tendrás por hacer, puedas tomarte un momento para disfrutar de este pequeño detalle. No tienes que pensar en lo que viene después, vamos día por día, que para eso son 25 sorpresas.",
-
-    "Y bueno, no sé si dentro de un tiempo volverás a encontrar este calendario o si recordarás exactamente qué había en cada sobre, pero sí espero que te quedes con un bonito recuerdo de estos días. Al final, eso es lo que quería conseguir: regalarte algo diferente, dedicarte un poquito de mi tiempo y hacer que diciembre tenga algo especial para ti. Así que nada, Milu, oficialmente empezamos."
-  ],
-
-  signature: "Con mucho cariño,\nCris"
-};
+   gifts[0] = {
+    day: 1,
+    type: "letter",
+  
+    title: "Empecemos por una dedicatoria",
+  
+    greeting: "Hola, Milu:",
+  
+    paragraphs: [
+      "Dicen que los libros comienzan con una historia, aunque muchos de ellos tienen algo muy bonito incluso antes de empezar: una dedicatoria. Esas pequeñas palabras que alguien escribe pensando en otra persona y que, de alguna manera, hacen que ese libro sea un poquito más especial.",
+  
+      "Y bueno, pensé que este calendario también merecía empezar así. Así como los libros tienen una dedicatoria en sus primeras páginas, estos 25 días quería comenzarlos con una para ti, Milu. La verdad, me hacía ilusión preparar algo diferente y no quería que simplemente empezaras a abrir los sobres sin antes contarte por qué hice todo esto.",
+  
+      "No sé qué te parecerán las sorpresas que encontrarás durante estos días, algunas tendrán palabras, otras serán pequeños detalles y quizás también haya alguna que otra cosa que podamos hacer juntos. Pero sí quiero que sepas que detrás de cada una hay tiempo, dedicación y, sobre todo, muchas ganas de que te guste. Me he tomado mi tiempo para preparar todo esto y espero que se note un poquito jajajaja.",
+  
+      "Quiero que cada día tengas esa curiosidad por descubrir qué hay en el siguiente sobre, que encuentres algún motivo para sonreír y que, entre tantas cosas que seguramente tendrás por hacer, puedas tomarte un momento para disfrutar de este pequeño detalle. No tienes que pensar en lo que viene después, vamos día por día, que para eso son 25 sorpresas.",
+  
+      "Y bueno, no sé si dentro de un tiempo volverás a encontrar este calendario o si recordarás exactamente qué había en cada sobre, pero sí espero que te quedes con un bonito recuerdo de estos días. Al final, eso es lo que quería conseguir: regalarte algo diferente, dedicarte un poquito de mi tiempo y hacer que diciembre tenga algo especial para ti. Así que nada, Milu, oficialmente empezamos."
+    ],
+  
+    signature: "Con mucho cariño,\nCris"
+  };
+  
 
 /*
   MÁS ADELANTE PERSONALIZAREMOS LOS OTROS DÍAS.
@@ -143,7 +143,6 @@ gifts[0] = {
 /* =====================================================
    DÍA 2 · CUPÓN PARA HAMBURGUESAS
    
-
    gifts[1] = {
     day: 2,
     type: "coupon",
@@ -175,11 +174,12 @@ gifts[0] = {
     imageAlt: "Una hamburguesa para nuestra próxima salida"
   };
 ===================================================== */
+
   /* =====================================================
    DÍA 3 · NUESTRA PRIMERA FOTO
    ===================================================== */
 
- gifts[1] = {
+   gifts[1] = {
     day: 2,
     type: "puzzle",
   
