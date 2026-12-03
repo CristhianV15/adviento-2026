@@ -70,8 +70,7 @@
       id="preview-banner"
       hidden
     >
-      MODO DE PRUEBA: todos los sobres están disponibles.
-      Desactívalo antes de publicar.
+      Modo test para probar , in
     </div>
 
     <section
@@ -82,8 +81,7 @@
 
     <noscript>
       <p class="footer">
-        Activa JavaScript para ver el calendario
-        y abrir tus sorpresas.
+        Error js al abrir sorpresa
       </p>
     </noscript>
 
@@ -170,6 +168,72 @@ hidden
 </section>
 </section>
 
+<!-- Regalo especial: día 3 -->
+<section
+  id="exam-gift"
+  class="exam-gift"
+  aria-labelledby="exam-gift-title"
+  hidden
+>
+  <div class="exam-topline">
+    THURSDAY · DECEMBER 3
+  </div>
+
+  <h3 id="exam-gift-title">
+    You've got this, Milu!
+  </h3>
+
+  <p class="exam-intro">
+    I know you've been studying for your English exam,
+    so I wanted to leave you a little reminder for today.
+  </p>
+
+
+
+  <p class="exam-detail">
+    Writing, speaking and listening:
+    the full package!
+  </p>
+
+  <p class="exam-goodluck">
+    Take your time, read carefully,
+    and trust what you know.
+  </p>
+
+  <h4 class="exam-closing">
+    Good luck! You can do it.
+  </h4>
+
+  <p class="exam-signature">
+    A little note from Cris
+  </p>
+
+  <button
+    type="button"
+    id="exam-reveal-button"
+    class="exam-reveal-button"
+  >
+    And one more thing...
+  </button>
+
+  <div
+    id="exam-reveal"
+    class="exam-reveal"
+    hidden
+    aria-live="polite"
+  >
+  <div class="exam-exit">
+    <h4>EXIT EN YOUR EXAMEN, MILU!</h4>
+  
+    <p>
+      (Éxitos en tu examen, Milu, por si no entendiste el inglés. XD)
+    </p>
+  </div>
+
+    <p class="exam-final-signature">— Cris</p>
+  </div>
+</section>
+
         <!-- Regalos normales -->
         <div id="standard-gift">
           <img
@@ -177,7 +241,46 @@ hidden
             id="gift-image"
             alt="Un regalo navideño preparado para ti"
           />
+<!-- Interacción para descubrir el recuerdo de Halloween -->
+<canvas
+  id="halloween-canvas"
+  class="halloween-canvas"
+  aria-label="Arrastra el lápiz para descubrir la fotografía"
+></canvas>
 
+<div
+  id="halloween-pencil"
+  class="halloween-pencil"
+  aria-hidden="true"
+>
+  <svg viewBox="0 0 64 64">
+    <path
+      d="M12 47 L17 56 L25 50 L56 19 L45 8 L14 39 Z"
+      fill="#d5aa59"
+      stroke="#59432e"
+      stroke-width="2"
+    />
+    <path
+      d="M45 8 L56 19"
+      stroke="#f4dfb5"
+      stroke-width="3"
+    />
+    <path
+      d="M12 47 L17 56 L25 50"
+      fill="#e9d9b9"
+      stroke="#59432e"
+      stroke-width="2"
+    />
+    <path
+      d="M12 47 L17 56 L9 59 Z"
+      fill="#59432e"
+    />
+  </svg>
+</div>
+
+<p class="halloween-instruction" id="halloween-instruction">
+  Pasa el lápiz por la imagen para descubrir el recuerdo.
+</p>
           <div
             class="gift-label"
             id="gift-label"
@@ -217,6 +320,81 @@ hidden
             id="letter-signature"
           ></p>
         </article>
+
+        <!-- Regalo tipo playlist · Día 4 -->
+        <section
+          id="music-gift"
+          class="music-gift"
+          aria-label="Playlist"
+          hidden
+        >
+          <div class="music-intro">
+            <p class="music-kicker">UN DETALLE PARA ESCUCHAR</p>
+
+            <h3 class="music-heading">Playlist</h3>
+
+            <p class="music-intro-text">
+              Hay canciones que uno recuerda porque alguien se las compartió.
+              Estas son algunas que quería dejarte por aquí.
+            </p>
+
+            <a
+              id="music-play-button"
+              class="music-play-button"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <span aria-hidden="true">▶</span>
+              Escuchar playlist
+            </a>
+
+            <p class="music-playlist-label">
+              
+            </p>
+          </div>
+
+          <div
+            id="music-track-list"
+            class="music-track-list"
+          ></div>
+
+          <div
+            id="music-qr-wrap"
+            class="music-qr-wrap"
+            hidden
+          >
+            <p class="music-qr-title">
+              También puedes escucharla desde aquí.
+            </p>
+
+            <a
+              id="music-qr-link"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                id="music-qr-image"
+                class="music-qr-image"
+                alt="Código QR para abrir la playlist"
+              />
+            </a>
+
+            <p class="music-qr-caption">
+              Escanea el código con tu teléfono.
+            </p>
+          </div>
+
+          <p
+            id="music-link-pending"
+            class="music-link-pending"
+            hidden
+          >
+           Error al cargar la playlist
+          </p>
+        </section>
 
         <p class="modal-note">
           Un pequeño detalle, pensado solo para ti.
