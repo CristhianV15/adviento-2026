@@ -1022,3 +1022,618 @@
   .gift-image.show-full-image {
     object-fit: contain;
   }
+
+
+/* =========================================
+   DÍA 3 · A LITTLE NOTE FOR A BIG DAY
+   ========================================= */
+
+.is-exam .gift-animation,
+.is-exam .modal-note {
+  display: none;
+}
+
+.exam-gift {
+  position: relative;
+  overflow: hidden;
+
+  padding: 28px 22px 24px;
+
+  border: 1px solid #d8c49e;
+  border-radius: 17px;
+
+  color: #354c40;
+
+  background:
+    radial-gradient(
+      circle at top right,
+      #e9d8b8 0,
+      transparent 42%
+    ),
+    linear-gradient(
+      145deg,
+      #fff8eb,
+      #f1e6d2
+    );
+
+  box-shadow:
+    0 14px 35px #0003,
+    inset 0 0 30px #ffffff80;
+
+  text-align: center;
+}
+
+.exam-topline {
+  margin-bottom: 17px;
+
+  color: #9b8054;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+.exam-gift h3 {
+  margin: 0 0 16px;
+
+  color: #29483c;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 6vw, 2.35rem);
+  font-weight: normal;
+}
+
+.exam-intro,
+.exam-detail,
+.exam-goodluck {
+  color: #59685e;
+  font-size: 0.92rem;
+  line-height: 1.8;
+}
+
+.exam-topics {
+  margin: 23px 0 18px;
+  padding: 17px 10px;
+
+  border-top: 1px solid #d8c8aa;
+  border-bottom: 1px solid #d8c8aa;
+}
+
+.exam-topics-label {
+  margin: 0 0 13px;
+
+  color: #9b8054;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+.exam-topic-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.exam-topic-list span {
+  padding: 7px 11px;
+
+  border: 1px solid #d8c49e;
+  border-radius: 999px;
+
+  color: #496052;
+  background: #ffffff80;
+
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.exam-detail {
+  margin: 15px 0;
+}
+
+.exam-goodluck {
+  margin: 20px 0 10px;
+}
+
+.exam-closing {
+  margin: 0;
+
+  color: #29483c;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: normal;
+}
+
+.exam-signature {
+  margin: 17px 0 23px;
+
+  color: #9b8054;
+  font-size: 0.7rem;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.exam-reveal-button {
+  width: 100%;
+  padding: 13px 16px;
+
+  border: 1px solid #496b57;
+  border-radius: 9px;
+
+  color: #fff8eb;
+  background: #365b49;
+
+  font-size: 0.9rem;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+
+.exam-reveal-button:hover {
+  background: #29483c;
+  transform: translateY(-2px);
+}
+
+.exam-reveal {
+  margin-top: 23px;
+  padding-top: 20px;
+
+  border-top: 1px solid #d8c8aa;
+
+  color: #59685e;
+  line-height: 1.8;
+
+  animation: exam-reveal-in 0.6s ease both;
+}
+
+.exam-reveal h4 {
+  margin: 15px 0;
+
+  color: #29483c;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: normal;
+}
+
+.exam-final-signature {
+  margin: 18px 0 0;
+
+  color: #9b8054;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  text-align: right;
+}
+
+@keyframes exam-reveal-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 400px) {
+  .exam-gift {
+    padding: 24px 16px 20px;
+  }
+
+  .exam-topic-list {
+    gap: 6px;
+  }
+
+  .exam-topic-list span {
+    font-size: 0.66rem;
+    padding: 7px 9px;
+  }
+}
+
+
+/* Broma final del día 3 */
+
+.exam-exit {
+  margin-top: 23px;
+  padding-top: 20px;
+  border-top: 1px solid #d8c8aa;
+}
+
+.exam-exit h4 {
+  margin: 0 0 10px;
+  color: #29483c;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.3rem;
+  font-weight: normal;
+}
+
+.exam-exit p {
+  margin: 0;
+  color: #59685e;
+  font-size: 0.85rem;
+  line-height: 1.7;
+  font-style: italic;
+} 
+
+
+/* =====================================================
+   PLAYLIST · DÍA 4
+   ===================================================== */
+
+   .is-music .gift-animation {
+    display: none;
+  }
+  
+  .music-gift {
+    text-align: left;
+  }
+  
+  .music-intro {
+    margin-bottom: 25px;
+    text-align: center;
+  }
+  
+  .music-kicker {
+    margin: 0 0 8px;
+  
+    color: var(--gold);
+    font-size: 0.68rem;
+    letter-spacing: 0.17em;
+    text-transform: uppercase;
+  }
+  
+  .music-heading {
+    margin: 0 0 12px;
+  
+    color: var(--cream);
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    font-weight: normal;
+  }
+  
+  .music-intro-text {
+    max-width: 350px;
+    margin: 0 auto 20px;
+  
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.75;
+  }
+  
+  .music-play-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+  
+    padding: 12px 23px;
+  
+    border: 1px solid #e9c682;
+    border-radius: 999px;
+  
+    color: #183c32;
+    background: var(--gold);
+  
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-decoration: none;
+  
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  .music-play-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 20px #0003;
+  }
+  
+  .music-playlist-label {
+    margin: 12px 0 0;
+  
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  
+  .music-track-list {
+    display: grid;
+    gap: 13px;
+  }
+  
+  .music-track {
+    display: grid;
+    grid-template-columns: 66px minmax(0, 1fr);
+    align-items: start;
+    gap: 14px;
+  
+    padding: 13px;
+  
+    border: 1px solid #e9c68230;
+    border-radius: 13px;
+  
+    background: #ffffff08;
+  }
+  
+  .music-cover {
+    position: relative;
+  
+    display: grid;
+    place-items: center;
+  
+    width: 66px;
+    aspect-ratio: 1;
+  
+    border-radius: 9px;
+    overflow: hidden;
+  
+    box-shadow: 0 5px 14px #0004;
+  }
+  
+  .music-cover::before {
+    content: "♪";
+  
+    color: #fff8e9;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2.2rem;
+  }
+  
+  .music-cover span {
+    position: absolute;
+    right: 6px;
+    bottom: 5px;
+  
+    color: #ffffffb0;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+  }
+  
+  .music-cover-1 {
+    background:
+      radial-gradient(circle at 70% 25%, #e9c682, transparent 35%),
+      linear-gradient(145deg, #9a6250, #453c43);
+  }
+  
+  .music-cover-2 {
+    background:
+      radial-gradient(circle at 30% 30%, #f0d77e, transparent 35%),
+      linear-gradient(145deg, #477c69, #173e3b);
+  }
+  
+  .music-cover-3 {
+    background:
+      radial-gradient(circle at 70% 30%, #d9a8a2, transparent 35%),
+      linear-gradient(145deg, #594a68, #242d45);
+  }
+  
+  .music-cover-4 {
+    background:
+      radial-gradient(circle at 30% 25%, #e6b88a, transparent 35%),
+      linear-gradient(145deg, #9a4e4e, #472d39);
+  }
+  
+  .music-cover-5 {
+    background:
+      radial-gradient(circle at 70% 25%, #e9c682, transparent 35%),
+      linear-gradient(145deg, #577c62, #263d39);
+  }
+  
+  .music-track-content {
+    min-width: 0;
+  }
+  
+  .music-track-title {
+    margin: 1px 0 3px;
+  
+    color: var(--cream);
+    font-size: 0.95rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  
+  .music-track-artist {
+    margin: 0 0 9px;
+  
+    color: var(--gold);
+    font-size: 0.76rem;
+  }
+  
+  .music-track-note {
+    margin: 0;
+  
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.7;
+  }
+  
+  .music-qr-wrap {
+    margin-top: 27px;
+    padding: 20px 15px;
+  
+    border: 1px solid #e9c68250;
+    border-radius: 15px;
+  
+    background: #ffffff08;
+    text-align: center;
+  }
+  
+  .music-qr-title {
+    margin: 0 0 15px;
+  
+    color: var(--cream);
+    font-size: 0.9rem;
+  }
+  
+  .music-qr-image {
+    display: block;
+  
+    width: 180px;
+    height: 180px;
+    margin: auto;
+  
+    padding: 8px;
+  
+    border-radius: 12px;
+    background: white;
+  }
+  
+  .music-qr-caption {
+    margin: 12px 0 0;
+  
+    color: var(--muted);
+    font-size: 0.75rem;
+  }
+  
+  .music-link-pending {
+    margin: 20px 0 0;
+  
+    color: var(--muted);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  
+  @media (max-width: 380px) {
+    .music-track {
+      grid-template-columns: 55px minmax(0, 1fr);
+      gap: 11px;
+      padding: 10px;
+    }
+  
+    .music-cover {
+      width: 55px;
+    }
+  
+    .music-track-note {
+      font-size: 0.77rem;
+    }
+  }
+  
+  .music-cover::before {
+    display: none;
+  }
+  
+  .music-cover-image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+/* =====================================================
+   DÍA 6 · DESCUBRE EL RECUERDO
+   ===================================================== */
+
+/* El contenedor sirve como referencia para el lienzo. */
+
+#standard-gift.is-halloween {
+  position: relative;
+}
+
+/* Ocultar la etiqueta que no necesitamos en este regalo. */
+
+#standard-gift.is-halloween .gift-label {
+  display: none;
+}
+
+/* La fotografía permanece debajo de los píxeles. */
+
+#standard-gift.is-halloween .gift-image {
+  position: relative;
+  z-index: 1;
+}
+
+/* Capa interactiva que cubre la fotografía. */
+
+.halloween-canvas {
+  position: absolute;
+  z-index: 2;
+
+  display: block;
+
+  cursor: none;
+  touch-action: none;
+
+  image-rendering: pixelated;
+}
+
+/* Lápiz que acompaña el movimiento del usuario. */
+
+.halloween-pencil {
+  position: absolute;
+  z-index: 3;
+
+  width: 44px;
+  height: 44px;
+
+  opacity: 0;
+  pointer-events: none;
+
+  transition: opacity 0.12s ease;
+}
+
+.halloween-pencil svg {
+  width: 100%;
+  height: 100%;
+
+  filter: drop-shadow(0 3px 4px #0008);
+}
+
+/* Instrucciones para descubrir la fotografía. */
+
+.halloween-instruction {
+  margin: 14px 0 0;
+
+  color: var(--gold);
+
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: center;
+}
+
+/* El mensaje permanece oculto hasta completar el reto. */
+
+#standard-gift.is-halloween:not(.is-halloween-complete) .gift-message {
+  max-height: 0;
+  margin: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+/* Mostrar el mensaje al completar el descubrimiento. */
+
+#standard-gift.is-halloween.is-halloween-complete .halloween-canvas {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+#standard-gift.is-halloween.is-halloween-complete .gift-message {
+  max-height: 300px;
+  margin: 22px 0 0;
+
+  opacity: 1;
+
+  animation: halloweenMessage 0.9s ease both;
+}
+
+#standard-gift.is-halloween.is-halloween-complete .halloween-instruction {
+  display: none;
+}
+
+@keyframes halloweenMessage {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
