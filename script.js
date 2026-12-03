@@ -8,7 +8,7 @@ const YEAR = 2026;
 
 // true: abre todos los sobres para probar.
 // false: respeta las fechas y comprueba la hora. 
-const PREVIEW_MODE = false;  //defecto en false
+const PREVIEW_MODE = true;  //defecto en false
 
 // Horario interno de apertura.
 const TIME_OFFSET = "-05:00";
@@ -140,41 +140,6 @@ const gifts = Array.from({ length: 25 }, (_, index) => ({
   gifts[24] = día 25.
 */
 
-/* =====================================================
-   DÍA 2 · CUPÓN PARA HAMBURGUESAS
-   
-   gifts[1] = {
-    day: 2,
-    type: "coupon",
-  
-    title: "Tenemos una cita pendiente",
-  
-    label: "VALE POR UNA SALIDA A COMER HAMBURGUESAS",
-  
-    message:
-      "Porque sé que te gustan mucho las hamburguesas, " +
-      "sobre todo cuando vienen acompañadas de su cremita de ají, " +
-      "este sobre tenía que guardar un antojito para ti.\n\n" +
-  
-      "Este cupón vale por una salida juntos a comer hamburguesas. " +
-      "Tú eliges: Pikis o Carbonburger. Yo pongo la invitación " +
-      "y tú vienes con hambre y con esa sonrisa que tanto me gusta.\n\n" +
-  
-      "La idea es simple: comer rico, conversar de cualquier tontería " +
-      "y regalarnos otro ratito bonito juntos. " +
-      "Eso sí, pide suficiente ají, que ya sabemos que esa parte es importante xd.\n\n" +
-  
-      "Válido durante todo diciembre de 2026.\n" +
-      "Una salida para los dos, sin apuros y con mucho cariño.\n\n" +
-  
-      "Para canjearlo, solo dime: “Hoy usamos mi cupón”.",
-  
-    image: "./img/dia2-hamburguesa.png",
-  
-    imageAlt: "Una hamburguesa para nuestra próxima salida"
-  };
-===================================================== */
-
   /* =====================================================
    DÍA 3 · NUESTRA PRIMERA FOTO
    ===================================================== */
@@ -202,6 +167,125 @@ const gifts = Array.from({ length: 25 }, (_, index) => ({
       "Así que aquí está, Milu. Nuestra foto de aquel día, ahora convertida en un pequeño recuerdo que tendrás que descubrir pieza por pieza. Espero que te guste tanto como a mí me gusta recordarlo."
   };
 
+  /* =====================================================
+   DÍA 3 · A LITTLE NOTE FOR A BIG DAY
+   ===================================================== */
+
+gifts[2] = {
+  day: 3,
+  type: "exam",
+
+  title: "A little note for a big day"
+};
+
+
+
+/* =====================================================
+   DÍA 4 · PLAYLIST
+   ===================================================== */
+
+   gifts[3] = {
+    day: 4,
+    type: "music",
+  
+    title: "Unas canciones para ti",
+  
+    
+    playlistUrl: "https://open.spotify.com/playlist/74UL6Rpoq6QfOA6c6tVxpa",
+  
+    tracks: [
+      {
+        title: "Nice to Each Other",
+        artist: "Olivia Dean",
+        image: "./img/olivia-nice-to-each-other.jpg",
+
+        note:
+          "Me acuerdo de que me compartiste la entrevista de Olivia y de lo emocionada que estabas hablando de ella. Después escuché el álbum que me recomendaste y esta terminó siendo mi favorita. Tiene una energía alegre y espontánea que me recuerda a ti cuando algo te emociona y me lo compartes con tantas ganas."
+      },
+      {
+        title: "Chiquitita",
+        artist: "ABBA",
+        image: "./img/canción2.jpg",
+        note:
+          "Cuando te pregunté por tu canción favorita, me dijiste que creías que era Chiquitita. No me contaste qué la hacía tan especial, pero me quedé con el nombre. Algún día me tendrás que contar por qué."
+      },
+      {
+        title: "Someone To You",
+        artist: "BANNERS",
+        image: "./img/canción3.jpg",
+
+        note:
+          "Gracias por recomendarme esta canción. Me acuerdo de que la escuché después de que me preguntaras si la conocía y terminé dándote la razón: tiene una letra muy bonita."
+      },
+      {
+        title: "Stop The Wedding!",
+        artist: "Ashe",
+        image: "./img/canción4.jpg",
+        note:
+          "Me quedé pensando en cuando me dijiste que esta canción era muy personal. No sé toda la historia que hay detrás, pero quería incluirla porque recuerdo que me lo dijiste."
+      },
+      {
+        title: "El privilegio de amar",
+        artist: "Lucero",
+        image: "./img/canción5.jpg",
+        note:
+          "Esta no podía faltar. Me contaste que quieres bailarla con tu papá el día de tu boda. Espero que cuando llegue ese momento la disfrutes muchísimo y que nunca pierdas esa ilusión."
+      }
+    ]
+  };
+  
+
+/* =====================================================
+   DÍA 5 · CHISMECITO TIME
+   ===================================================== */
+
+   gifts[4] = {
+    day: 5,
+    type: "coupon",
+  
+    title: "Chismecito Time",
+  
+    label: "VALE POR UNA SESIÓN DE CHISMECITO",
+  
+    message:
+      "Este cupón incluye:\n\n" +
+  
+      "Tu turno para contarme lo que quieras.\n" +
+      "Mi turno para ponerme al día contigo.\n" +
+      "Y una investigación conjunta si aparece algún chisme que lo amerite.\n\n" +
+  
+      "No necesitas traer nada preparado. Puede ser algo que te pasó, " +
+      "algo que viste, alguna historia pendiente o simplemente cualquier " +
+      "cosa que quieras contarme.\n\n" +
+  
+      "Eso sí, queda permitido preguntar, sacar conclusiones y analizar " +
+      "hasta el último detalle. La investigación debe ser exhaustiva.\n\n" +
+  
+      "Canjeable cuando quieras. Sin fecha de vencimiento.",
+  
+    image: "./img/dia5-chismecito.png",
+  
+    imageAlt: "Un pequeño encuentro para conversar y compartir chismes"
+  };
+  /* =====================================================
+   DÍA 6 · RECUERDO DE HALLOWEEN
+   ===================================================== */
+
+gifts[5] = {
+  day: 6,
+  type: "gift",
+
+  title: "Una noche de Halloween",
+
+  message:
+  "Hay recuerdos que merecen quedarse guardados. " +
+  "Este es uno de ellos.\n\n" +
+  "P. D. Gracias por adoptarme ese día.",
+
+  image: "./img/dia6-halloween.jpg",
+
+  imageAlt: "Fotografía de Halloween en blanco y negro"
+};
 /* =====================================================
    ELEMENTOS
    ===================================================== */
@@ -226,9 +310,17 @@ const giftMessage = document.getElementById("gift-message");
 const letterGift = document.getElementById("letter-gift");
 const letterGreeting = document.getElementById("letter-greeting");
 const letterBody = document.getElementById("letter-body");
+
 const letterSignature = document.getElementById("letter-signature");
 
+const musicGift = document.getElementById("music-gift");
+
 const toast = document.getElementById("toast");
+
+
+const examGift = document.getElementById("exam-gift");
+const examRevealButton = document.getElementById("exam-reveal-button");
+const examReveal = document.getElementById("exam-reveal");
 
 const STORAGE_KEY = `adviento-${YEAR}-sobres-abiertos`;
 
@@ -616,12 +708,88 @@ function updateCountdown() {
    CONTENIDO DEL REGALO
    ===================================================== */
 
- function renderGift(gift) {
+ 
+/* =====================================================
+   RENDERIZAR PLAYLIST · DÍA 4
+   ===================================================== */
+
+   function renderMusicGift(gift) {
+    const trackList = document.getElementById("music-track-list");
+  
+    const playButton = document.getElementById("music-play-button");
+    const qrWrap = document.getElementById("music-qr-wrap");
+    const qrLink = document.getElementById("music-qr-link");
+    const qrImage = document.getElementById("music-qr-image");
+    const pendingMessage = document.getElementById("music-link-pending");
+  
+    trackList.replaceChildren();
+  
+    gift.tracks.forEach((track, index) => {
+      const card = document.createElement("article");
+      card.className = "music-track";
+  
+      const cover = document.createElement("div");
+      cover.className = `music-cover music-cover-${index + 1}`;
+  
+      const coverImage = document.createElement("img");
+      coverImage.className = "music-cover-image";
+      coverImage.src = track.image;
+      coverImage.alt = `Carátula de ${track.title}`;
+  
+      cover.appendChild(coverImage);
+  
+      const content = document.createElement("div");
+      content.className = "music-track-content";
+  
+      const title = document.createElement("h4");
+      title.className = "music-track-title";
+      title.textContent = track.title;
+  
+      const artist = document.createElement("p");
+      artist.className = "music-track-artist";
+      artist.textContent = track.artist;
+  
+      const note = document.createElement("p");
+      note.className = "music-track-note";
+      note.textContent = track.note;
+  
+      content.append(title, artist, note);
+      card.append(cover, content);
+  
+      trackList.appendChild(card);
+    });
+  
+    const playlistUrl = gift.playlistUrl?.trim() || "";
+  
+    if (playlistUrl) {
+      playButton.href = playlistUrl;
+      playButton.hidden = false;
+  
+      qrLink.href = playlistUrl;
+  
+      qrImage.src =
+        "https://api.qrserver.com/v1/create-qr-code/" +
+        "?size=220x220&margin=10&data=" +
+        encodeURIComponent(playlistUrl);
+  
+      qrWrap.hidden = false;
+      pendingMessage.hidden = true;
+    } else {
+      playButton.hidden = true;
+      qrWrap.hidden = true;
+      pendingMessage.hidden = false;
+    }
+  }
+  
+
+function renderGift(gift) {
   // Invalidar cualquier rompecabezas anterior.
   puzzleState = null;
 
   const isLetter = gift.type === "letter";
   const isPuzzle = gift.type === "puzzle";
+  const isExam = gift.type === "exam";
+  const isMusic = gift.type === "music";
 
   modal.classList.toggle(
     "is-coupon",
@@ -633,14 +801,32 @@ function updateCountdown() {
     isPuzzle
   );
 
-  standardGift.hidden = isLetter || isPuzzle;
+  modal.classList.toggle(
+    "is-exam",
+    isExam
+  );
+
+  modal.classList.toggle(
+    "is-music",
+    isMusic
+  );
+
+  standardGift.hidden = isLetter || isPuzzle || isExam || isMusic;
   letterGift.hidden = !isLetter;
+  musicGift.hidden = !isMusic;
 
   const puzzleGift = document.getElementById("puzzle-gift");
   puzzleGift.hidden = !isPuzzle;
+  examGift.hidden = !isExam;
 
   if (isPuzzle) {
     setupPuzzle(gift);
+    return;
+  }
+
+  if (isExam) {
+    examReveal.hidden = true;
+    examRevealButton.hidden = false;
     return;
   }
 
@@ -660,17 +846,258 @@ function updateCountdown() {
     return;
   }
 
+  if (isMusic) {
+    renderMusicGift(gift);
+    return;
+  }
+
   giftImage.classList.toggle(
     "show-full-image",
     gift.imageFit === "contain"
   );
+standardGift.classList.toggle(
+  "is-halloween",
+  gift.day === 6
+);
 
+standardGift.classList.remove("is-halloween-complete");
   giftImage.alt = gift.imageAlt;
   giftImage.src = gift.image || DEFAULT_IMAGE;
 
   giftLabel.textContent = gift.label;
   giftMessage.textContent = gift.message;
+  if (gift.day === 6) {
+    setupHalloweenReveal();
+  }
 }
+
+/* =====================================================
+   DÍA 6 · DESCUBRE EL RECUERDO CON EL LÁPIZ
+   ===================================================== */
+
+   function setupHalloweenReveal() {
+
+    const canvas = document.getElementById("halloween-canvas");
+    const pencil = document.getElementById("halloween-pencil");
+    const instruction = document.getElementById("halloween-instruction");
+  
+    if (!canvas || !pencil || !instruction) return;
+  
+    // Esperar a que la fotografía esté cargada.
+    if (!giftImage.complete || !giftImage.naturalWidth) {
+      giftImage.addEventListener(
+        "load",
+        setupHalloweenReveal,
+        { once: true }
+      );
+  
+      return;
+    }
+  
+    // Esperar a que el modal esté visible.
+    requestAnimationFrame(() => {
+  
+      if (!standardGift.classList.contains("is-halloween")) return;
+  
+      const imageRect = giftImage.getBoundingClientRect();
+      const parentRect = standardGift.getBoundingClientRect();
+  
+      const width = imageRect.width;
+      const height = imageRect.height;
+  
+      if (!width || !height) return;
+  
+      const dpr = window.devicePixelRatio || 1;
+  
+      // Posicionar el lienzo exactamente sobre la fotografía.
+      const canvasLeft = imageRect.left - parentRect.left;
+      const canvasTop = imageRect.top - parentRect.top;
+  
+      canvas.style.left = `${canvasLeft}px`;
+      canvas.style.top = `${canvasTop}px`;
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+  
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+  
+      const ctx = canvas.getContext("2d");
+  
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  
+      // Crear una versión pixelada de la fotografía.
+      const pixelCanvas = document.createElement("canvas");
+  
+      pixelCanvas.width = Math.max(1, Math.ceil(width / 12));
+      pixelCanvas.height = Math.max(1, Math.ceil(height / 12));
+  
+      const pixelCtx = pixelCanvas.getContext("2d");
+  
+      // Mantener las proporciones originales de la fotografía.
+      const scale = Math.min(
+        pixelCanvas.width / giftImage.naturalWidth,
+        pixelCanvas.height / giftImage.naturalHeight
+      );
+  
+      const drawWidth = giftImage.naturalWidth * scale;
+      const drawHeight = giftImage.naturalHeight * scale;
+  
+      const offsetX = (pixelCanvas.width - drawWidth) / 2;
+      const offsetY = (pixelCanvas.height - drawHeight) / 2;
+  
+      pixelCtx.drawImage(
+        giftImage,
+        offsetX,
+        offsetY,
+        drawWidth,
+        drawHeight
+      );
+  
+      // Dibujar la versión pixelada sobre la fotografía original.
+      ctx.imageSmoothingEnabled = false;
+      ctx.drawImage(pixelCanvas, 0, 0, width, height);
+  
+      // Contar los píxeles que inicialmente cubren la imagen.
+      function countCoveredPixels() {
+        const data = ctx.getImageData(
+          0,
+          0,
+          canvas.width,
+          canvas.height
+        ).data;
+  
+        let count = 0;
+  
+        for (let i = 3; i < data.length; i += 4 * 16) {
+          if (data[i] > 20) count++;
+        }
+  
+        return count;
+      }
+  
+      const initialPixels = countCoveredPixels();
+  
+      let drawing = false;
+      let lastX = 0;
+      let lastY = 0;
+  
+      // Obtener las coordenadas del puntero.
+      function getPosition(event) {
+        const rect = canvas.getBoundingClientRect();
+  
+        return {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top
+        };
+      }
+  
+      // Mover el lápiz visual siguiendo el puntero.
+      function movePencil(x, y) {
+        pencil.style.left = `${canvasLeft + x - 8}px`;
+        pencil.style.top = `${canvasTop + y - 39}px`;
+        pencil.style.opacity = "1";
+      }
+  
+      // Borrar los píxeles siguiendo el recorrido.
+      function erase(x, y, previousX = x, previousY = y) {
+  
+        ctx.save();
+  
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.lineWidth = 48;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+  
+        ctx.beginPath();
+        ctx.moveTo(previousX, previousY);
+        ctx.lineTo(x, y);
+        ctx.stroke();
+  
+        ctx.restore();
+      }
+  
+      // Comprobar cuánto de la fotografía ha sido descubierto.
+      function checkCompletion() {
+  
+        const remainingPixels = countCoveredPixels();
+  
+        const revealedPercentage =
+          1 - remainingPixels / initialPixels;
+  
+        // Completar cuando se haya descubierto el 90%.
+        if (revealedPercentage >= 0.90) {
+  
+          standardGift.classList.add("is-halloween-complete");
+  
+          canvas.style.pointerEvents = "none";
+          pencil.style.opacity = "0";
+  
+          instruction.hidden = true;
+        }
+      }
+  
+      canvas.onpointerdown = event => {
+  
+        if (
+          standardGift.classList.contains("is-halloween-complete")
+        ) return;
+  
+        drawing = true;
+  
+        canvas.setPointerCapture(event.pointerId);
+  
+        const position = getPosition(event);
+  
+        lastX = position.x;
+        lastY = position.y;
+  
+        movePencil(position.x, position.y);
+        erase(position.x, position.y);
+      };
+  
+      canvas.onpointermove = event => {
+  
+        const position = getPosition(event);
+  
+        movePencil(position.x, position.y);
+  
+        if (!drawing) return;
+  
+        erase(
+          position.x,
+          position.y,
+          lastX,
+          lastY
+        );
+  
+        lastX = position.x;
+        lastY = position.y;
+      };
+  
+      canvas.onpointerup = () => {
+  
+        if (!drawing) return;
+  
+        drawing = false;
+        pencil.style.opacity = "0";
+  
+        checkCompletion();
+      };
+  
+      canvas.onpointercancel = () => {
+        drawing = false;
+        pencil.style.opacity = "0";
+      };
+  
+      canvas.onpointerleave = () => {
+  
+        if (!drawing) {
+          pencil.style.opacity = "0";
+        }
+      };
+  
+    });
+  }
 
 /* =====================================================
    ABRIR EL MODAL
@@ -707,7 +1134,12 @@ function openGift(day) {
   clearTimeout(toastTimer);
   toast.hidden = true;
 
-  modalDate.textContent = `${day} de diciembre`;
+  modalDate.textContent =
+  gift.type === "exam"
+    ? "December 3"
+    : `${day} de diciembre`;
+
+    
   modalTitle.textContent = gift.title;
 
   renderGift(gift);
@@ -729,6 +1161,11 @@ function openGift(day) {
     }
   });
 }
+
+examRevealButton.addEventListener("click", () => {
+  examReveal.hidden = false;
+  examRevealButton.hidden = true;
+});
 
 giftImage.addEventListener("error", () => {
   if (giftImage.src !== DEFAULT_IMAGE) {
