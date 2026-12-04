@@ -1526,114 +1526,426 @@
     object-fit: cover;
     border-radius: inherit;
   }
+
 /* =====================================================
-   DÍA 6 · DESCUBRE EL RECUERDO
+   DÍA 6 · REGALO ESPECIAL DE HALLOWEEN
    ===================================================== */
 
-/* El contenedor sirve como referencia para el lienzo. */
+   .halloween-gift {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .halloween-photo {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #fff5e6;
+  }
+  
+  .halloween-image {
+    display: block;
+    width: 100%;
+    max-height: 350px;
+    object-fit: contain;
+    border-radius: 15px;
+  }
+  
+  /* Capa interactiva */
+  
+  .halloween-canvas {
+    position: absolute;
+    z-index: 2;
+  
+    display: block;
+  
+    cursor: none;
+    touch-action: none;
+    image-rendering: pixelated;
+  }
+  
+  /* Lápiz */
+  
+  .halloween-pencil {
+    position: absolute;
+    z-index: 3;
+  
+    width: 44px;
+    height: 44px;
+  
+    opacity: 0;
+    pointer-events: none;
+  
+    transition: opacity 0.12s ease;
+  }
+  
+  .halloween-pencil svg {
+    width: 100%;
+    height: 100%;
+    filter: drop-shadow(0 3px 4px #0008);
+  }
+  
+  /* Instrucciones */
+  
+  .halloween-instruction {
+    margin: 14px 0 0;
+  
+    color: var(--gold);
+    font-size: 0.82rem;
+    line-height: 1.6;
+  }
+  
+  /* Mensaje final */
+  
+  .halloween-message {
+    max-height: 0;
+    margin: 0;
+  
+    opacity: 0;
+    overflow: hidden;
+  
+    color: var(--muted);
+    line-height: 1.8;
+    white-space: pre-line;
+  }
+  
+  .halloween-gift.is-complete .halloween-canvas {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+  
+  .halloween-gift.is-complete .halloween-instruction {
+    display: none;
+  }
+  
+  .halloween-gift.is-complete .halloween-message {
+    max-height: 300px;
+    margin: 22px 0 0;
+  
+    opacity: 1;
+  
+    animation: halloweenMessage 0.9s ease both;
+  }
+  
+  @keyframes halloweenMessage {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 
-#standard-gift.is-halloween {
+  /* =====================================================
+   DÍA 7 · UN DESEO PENDIENTE
+   Estilos exclusivos del Hydro Flask
+   ===================================================== */
+
+#hydroflask-gift {
+  width: 100%;
+  margin: 0 auto;
+}
+
+#hydroflask-gift[hidden],
+#hydroflask-gift [hidden] {
+  display: none !important;
+}
+
+#hydroflask-gift .hydroflask-card {
   position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  padding: 27px 19px 25px;
+
+  border: 1px solid #c7b2d8;
+  border-radius: 20px;
+
+  background:
+    radial-gradient(ellipse at 50% 25%, #e9def4 0%, transparent 65%),
+    linear-gradient(150deg, #fffafc, #f4eef9);
+
+  box-shadow: 0 16px 35px #00000018;
 }
 
-/* Ocultar la etiqueta que no necesitamos en este regalo. */
+#hydroflask-gift .hydroflask-kicker {
+  margin: 0 0 23px;
 
-#standard-gift.is-halloween .gift-label {
-  display: none;
+  color: #8c709f;
+
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
 }
 
-/* La fotografía permanece debajo de los píxeles. */
+/* Presentación inicial */
 
-#standard-gift.is-halloween .gift-image {
+#hydroflask-gift .hydroflask-intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 19px;
+}
+
+#hydroflask-gift .hydroflask-gift-box {
   position: relative;
-  z-index: 1;
+
+  width: 130px;
+  height: 116px;
+
+  margin: 12px auto 0;
+
+  animation: hydroflaskBoxFloat 2.5s ease-in-out infinite;
 }
 
-/* Capa interactiva que cubre la fotografía. */
+#hydroflask-gift .hydroflask-box-body {
+  position: absolute;
+  bottom: 0;
+  left: 12px;
 
-.halloween-canvas {
+  width: 106px;
+  height: 76px;
+
+  border-radius: 5px 5px 12px 12px;
+
+  background: linear-gradient(135deg, #9072ad, #674b88);
+
+  box-shadow: inset -12px 0 #00000012;
+}
+
+#hydroflask-gift .hydroflask-box-lid {
   position: absolute;
   z-index: 2;
+  top: 31px;
+  left: 6px;
+
+  width: 118px;
+  height: 22px;
+
+  border-radius: 5px;
+
+  background: #a88bc1;
+  box-shadow: 0 4px 8px #00000020;
+}
+
+#hydroflask-gift .hydroflask-box-ribbon {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 57px;
+
+  width: 16px;
+  height: 85px;
+
+  background: #e7d2a5;
+}
+
+#hydroflask-gift .hydroflask-box-bow {
+  position: absolute;
+  z-index: 4;
+  top: 1px;
+  left: 46px;
+
+  width: 39px;
+  height: 32px;
+
+  border: 7px solid #e7d2a5;
+  border-radius: 50% 50% 12% 50%;
+
+  transform: rotate(45deg);
+}
+
+#hydroflask-gift .hydroflask-intro-text {
+  max-width: 310px;
+  margin: 0;
+
+  color: #65556e;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+}
+
+/* Botón de apertura */
+
+#hydroflask-gift .hydroflask-open {
+  padding: 12px 24px;
+
+  border: 1px solid #8d70a4;
+  border-radius: 999px;
+
+  color: white;
+  background: #806294;
+
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#hydroflask-gift .hydroflask-open:hover {
+  transform: translateY(-2px);
+
+  background: #6e527f;
+  box-shadow: 0 7px 18px #80629440;
+}
+
+#hydroflask-gift .hydroflask-open:focus-visible {
+  outline: 3px solid #bca4d0;
+  outline-offset: 4px;
+}
+
+/* Presentación del producto */
+
+#hydroflask-gift .hydroflask-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 15px;
+}
+
+#hydroflask-gift .hydroflask-reveal.is-revealed {
+  animation: hydroflaskReveal 0.75s ease both;
+}
+
+#hydroflask-gift .hydroflask-image-stage {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  min-height: 230px;
+  padding: 8px;
+}
+
+#hydroflask-gift .hydroflask-image-glow {
+  position: absolute;
+
+  width: 190px;
+  height: 190px;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    #cbb4df95 0%,
+    #e4d6ef55 45%,
+    transparent 72%
+  );
+
+  filter: blur(9px);
+}
+
+#hydroflask-gift .hydroflask-image {
+  position: relative;
+  z-index: 1;
 
   display: block;
 
-  cursor: none;
-  touch-action: none;
-
-  image-rendering: pixelated;
-}
-
-/* Lápiz que acompaña el movimiento del usuario. */
-
-.halloween-pencil {
-  position: absolute;
-  z-index: 3;
-
-  width: 44px;
-  height: 44px;
-
-  opacity: 0;
-  pointer-events: none;
-
-  transition: opacity 0.12s ease;
-}
-
-.halloween-pencil svg {
   width: 100%;
-  height: 100%;
-
-  filter: drop-shadow(0 3px 4px #0008);
-}
-
-/* Instrucciones para descubrir la fotografía. */
-
-.halloween-instruction {
-  margin: 14px 0 0;
-
-  color: var(--gold);
-
-  font-size: 0.82rem;
-  line-height: 1.6;
-  text-align: center;
-}
-
-/* El mensaje permanece oculto hasta completar el reto. */
-
-#standard-gift.is-halloween:not(.is-halloween-complete) .gift-message {
-  max-height: 0;
-  margin: 0;
-  opacity: 0;
-  overflow: hidden;
-}
-
-/* Mostrar el mensaje al completar el descubrimiento. */
-
-#standard-gift.is-halloween.is-halloween-complete .halloween-canvas {
-  opacity: 0;
-  transition: opacity 0.8s ease;
-}
-
-#standard-gift.is-halloween.is-halloween-complete .gift-message {
+  max-width: 310px;
   max-height: 300px;
-  margin: 22px 0 0;
 
-  opacity: 1;
+  object-fit: contain;
 
-  animation: halloweenMessage 0.9s ease both;
+  filter: drop-shadow(0 14px 13px #49365330);
+
+  animation: hydroflaskProductFloat 3.5s ease-in-out infinite;
 }
 
-#standard-gift.is-halloween.is-halloween-complete .halloween-instruction {
-  display: none;
+#hydroflask-gift .hydroflask-heading {
+  margin: 5px 0 0;
+
+  color: #654c78;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: normal;
 }
 
-@keyframes halloweenMessage {
-  0% {
-    opacity: 0;
-    transform: translateY(12px);
+#hydroflask-gift .hydroflask-message {
+  max-width: 340px;
+  margin: 0;
+
+  color: #685d6d;
+
+  font-size: 0.91rem;
+  line-height: 1.9;
+
+  white-space: normal;
+}
+
+#hydroflask-gift .hydroflask-stamp {
+  margin-top: 8px;
+  padding: 8px 17px;
+
+  border: 1px solid #c6afd8;
+  border-radius: 999px;
+
+  color: #8a719e;
+  background: #ffffff85;
+
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+/* Animaciones */
+
+@keyframes hydroflaskBoxFloat {
+  0%, 100% {
+    transform: translateY(0);
   }
 
-  100% {
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes hydroflaskReveal {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+
+  to {
     opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hydroflaskProductFloat {
+  0%, 100% {
     transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  #hydroflask-gift .hydroflask-gift-box,
+  #hydroflask-gift .hydroflask-image {
+    animation: none;
+  }
+
+  #hydroflask-gift .hydroflask-reveal.is-revealed {
+    animation: none;
   }
 }
