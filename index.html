@@ -234,65 +234,181 @@ hidden
   </div>
 </section>
 
-        <!-- Regalos normales -->
-        <div id="standard-gift">
-          <img
-            class="gift-image"
-            id="gift-image"
-            alt="Un regalo navideño preparado para ti"
-          />
-<!-- Interacción para descubrir el recuerdo de Halloween -->
-<canvas
-  id="halloween-canvas"
-  class="halloween-canvas"
-  aria-label="Arrastra el lápiz para descubrir la fotografía"
-></canvas>
 
-<div
-  id="halloween-pencil"
-  class="halloween-pencil"
-  aria-hidden="true"
->
-  <svg viewBox="0 0 64 64">
-    <path
-      d="M12 47 L17 56 L25 50 L56 19 L45 8 L14 39 Z"
-      fill="#d5aa59"
-      stroke="#59432e"
-      stroke-width="2"
-    />
-    <path
-      d="M45 8 L56 19"
-      stroke="#f4dfb5"
-      stroke-width="3"
-    />
-    <path
-      d="M12 47 L17 56 L25 50"
-      fill="#e9d9b9"
-      stroke="#59432e"
-      stroke-width="2"
-    />
-    <path
-      d="M12 47 L17 56 L9 59 Z"
-      fill="#59432e"
-    />
-  </svg>
+
+<!-- Regalos normales -->
+
+<div id="standard-gift">
+
+  <img
+    class="gift-image"
+    id="gift-image"
+    alt="Un regalo navideño preparado para ti"
+  />
+
+  <div
+    class="gift-label"
+    id="gift-label"
+  >
+    SOON
+  </div>
+
+  <p
+    class="gift-message"
+    id="gift-message"
+  ></p>
+
 </div>
 
-<p class="halloween-instruction" id="halloween-instruction">
-  Pasa el lápiz por la imagen para descubrir el recuerdo.
-</p>
-          <div
-            class="gift-label"
-            id="gift-label"
-          >
-            SOON
-          </div>
+<!-- =================================================
+     DÍA 7 · HYDRO FLASK
+     ================================================= -->
 
-          <p
-            class="gift-message"
-            id="gift-message"
-          ></p>
-        </div>
+     <section
+     id="hydroflask-gift"
+     class="hydroflask-gift"
+     aria-label="Regalo especial"
+     hidden
+   >
+     <div class="hydroflask-card">
+   
+       <p class="hydroflask-kicker">
+         UN DESEO PENDIENTE
+       </p>
+   
+       <div
+         id="hydroflask-intro"
+         class="hydroflask-intro"
+       >
+         <div class="hydroflask-gift-box" aria-hidden="true">
+           <div class="hydroflask-box-lid"></div>
+           <div class="hydroflask-box-body"></div>
+           <div class="hydroflask-box-ribbon"></div>
+           <div class="hydroflask-box-bow"></div>
+         </div>
+   
+         <p class="hydroflask-intro-text">
+           Hay deseos que se quedan pendientes
+           hasta que alguien los recuerda.
+         </p>
+   
+         <button
+           id="hydroflask-open"
+           class="hydroflask-open"
+           type="button"
+         >
+           Descubrir mi regalo
+         </button>
+       </div>
+   
+       <div
+         id="hydroflask-reveal"
+         class="hydroflask-reveal"
+         hidden
+       >
+         <div class="hydroflask-image-stage">
+           <div class="hydroflask-image-glow"></div>
+   
+           <img
+             id="hydroflask-image"
+             class="hydroflask-image"
+             alt=""
+           />
+         </div>
+   
+         <h3
+           id="hydroflask-heading"
+           class="hydroflask-heading"
+         ></h3>
+   
+         <p
+           id="hydroflask-message"
+           class="hydroflask-message"
+         ></p>
+   
+         <div class="hydroflask-stamp">
+           PARA MILU
+         </div>
+       </div>
+   
+     </div>
+   </section>
+<!-- REGALO ESPECIAL DE HALLOWEEN -->
+<section
+  id="halloween-gift"
+  class="halloween-gift"
+  aria-label="Descubre nuestro recuerdo de Halloween"
+  hidden
+>
+
+  <div class="halloween-photo">
+
+    <img
+      id="halloween-image"
+      class="halloween-image"
+      src="./img/dia6-halloween.jpg"
+      alt="Fotografía de Halloween en blanco y negro"
+    />
+
+    <canvas
+      id="halloween-canvas"
+      class="halloween-canvas"
+      aria-label="Arrastra el lápiz para descubrir la fotografía"
+    ></canvas>
+
+    <div
+      id="halloween-pencil"
+      class="halloween-pencil"
+      aria-hidden="true"
+    >
+      <svg viewBox="0 0 64 64">
+        <path
+          d="M12 47 L17 56 L25 50 L56 19 L45 8 L14 39 Z"
+          fill="#d5aa59"
+          stroke="#59432e"
+          stroke-width="2"
+        />
+
+        <path
+          d="M45 8 L56 19"
+          stroke="#f4dfb5"
+          stroke-width="3"
+        />
+
+        <path
+          d="M12 47 L17 56 L25 50"
+          fill="#e9d9b9"
+          stroke="#59432e"
+          stroke-width="2"
+        />
+
+        <path
+          d="M12 47 L17 56 L9 59 Z"
+          fill="#59432e"
+        />
+      </svg>
+    </div>
+
+  </div>
+
+  <p
+    class="halloween-instruction"
+    id="halloween-instruction"
+  >
+    Pasa el lápiz por la imagen para descubrir el recuerdo.
+  </p>
+
+  <p
+    class="halloween-message"
+    id="halloween-message"
+  >
+    Hay recuerdos que merecen quedarse guardados.
+    Este es uno de ellos.
+
+    P. D. Gracias por adoptarme ese día.
+  </p>
+
+</section>
 
         <!-- Regalos tipo carta -->
         <article
