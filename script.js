@@ -1085,8 +1085,7 @@ function setupHalloweenReveal() {
     message:
       "Me acordé de que me contaste que habías querido " +
       "este Hydro Flask. Así que quise que ese deseo dejara de " +
-      "quedarse pendiente. Espero que te guste muchísimo y que " +
-      "lo uses mucho.",
+      "quedarse pendiente. Espero que te guste muchísimo. ",
   
     image: "./img/dia7-hydro-flask.png",
   
