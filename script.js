@@ -8,7 +8,7 @@ const YEAR = 2026;
 
 // true: abre todos los sobres para probar.
 // false: respeta las fechas y comprueba la hora.
-const PREVIEW_MODE = false; //defecto en false
+const PREVIEW_MODE = true; //defecto en false
 
 // Horario interno de apertura.
 const TIME_OFFSET = "-05:00";
@@ -1086,7 +1086,7 @@ function setupHalloweenReveal() {
       "Me acordé de que me contaste que habías querido " +
       "este Hydro Flask. Así que quise que ese deseo dejara de " +
       "quedarse pendiente. Espero que te guste muchísimo y que " +
-      "lo uses muchogww, Milu.",
+      "lo uses mucho, Milu.",
   
     image: "./img/dia7-hydro-flask.png",
   
