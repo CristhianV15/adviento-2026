@@ -727,9 +727,26 @@ function renderMusicGift(gift) {
   }
 }
 
+
 function renderGift(gift) {
+
   // Invalidar cualquier rompecabezas anterior.
   puzzleState = null;
+
+  // Ocultar módulos independientes antes de abrir otro regalo.
+  [
+    "hydroflask-gift",
+    "parentesis-gift",
+    "milu-dictionary-gift"
+  ].forEach(id => {
+
+    const section = document.getElementById(id);
+
+    if (section) {
+      section.hidden = true;
+    }
+
+  });
 
   const isLetter = gift.type === "letter";
   const isPuzzle = gift.type === "puzzle";
@@ -738,76 +755,166 @@ function renderGift(gift) {
   const isHalloween = gift.day === 6;
 
   modal.classList.toggle("is-coupon", gift.type === "coupon");
-
   modal.classList.toggle("is-puzzle", isPuzzle);
-
   modal.classList.toggle("is-exam", isExam);
-
   modal.classList.toggle("is-music", isMusic);
 
   standardGift.hidden =
     isLetter || isPuzzle || isExam || isMusic || isHalloween;
+
   letterGift.hidden = !isLetter;
   musicGift.hidden = !isMusic;
   halloweenGift.hidden = !isHalloween;
 
   const puzzleGift = document.getElementById("puzzle-gift");
   puzzleGift.hidden = !isPuzzle;
+
   examGift.hidden = !isExam;
-// Día 7 · Regalo independiente
-const hydroflaskGift = document.getElementById("hydroflask-gift");
-const isHydroflask = gift.type === "hydroflask";
 
-if (hydroflaskGift) {
-  hydroflaskGift.hidden = !isHydroflask;
-}
 
-if (isHydroflask) {
-  standardGift.hidden = true;
-  letterGift.hidden = true;
-  musicGift.hidden = true;
-  puzzleGift.hidden = true;
-  examGift.hidden = true;
+  /* =====================================================
+     ENRUTAMIENTO · DÍA 7 · HYDRO FLASK
+     ===================================================== */
 
-  renderHydroflaskGift(gift);
-  return;
-}
+  const hydroflaskGift = document.getElementById("hydroflask-gift");
+  const isHydroflask = gift.type === "hydroflask";
 
+  if (isHydroflask) {
+
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+    musicGift.hidden = true;
+    halloweenGift.hidden = true;
+    puzzleGift.hidden = true;
+    examGift.hidden = true;
+
+    hydroflaskGift.hidden = false;
+
+    renderHydroflaskGift(gift);
+
+    return;
+  }
+
+
+  /* =====================================================
+     ENRUTAMIENTO · DÍA 8 · PARÉNTESIS
+     ===================================================== */
+
+  const parentesisSection = document.getElementById("parentesis-gift");
+  const isParentesis = gift.type === "parentesis";
+
+  if (isParentesis) {
+
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+    musicGift.hidden = true;
+    halloweenGift.hidden = true;
+    puzzleGift.hidden = true;
+    examGift.hidden = true;
+
+    parentesisSection.hidden = false;
+
+    renderParentesisGift(gift);
+
+    return;
+  }
+
+
+  /* =====================================================
+     ENRUTAMIENTO · DÍA 9 · DICCIONARIO DE MILU
+     ===================================================== */
+
+  const miluDictionarySection = document.getElementById(
+    "milu-dictionary-gift"
+  );
+
+  const isMiluDictionary = gift.type === "miluDictionary";
+
+  if (miluDictionarySection) {
+    miluDictionarySection.hidden = !isMiluDictionary;
+  }
+
+  if (isMiluDictionary) {
+
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+    musicGift.hidden = true;
+    halloweenGift.hidden = true;
+    puzzleGift.hidden = true;
+    examGift.hidden = true;
+
+    renderMiluDictionaryGift(gift);
+
+    return;
+  }
+
+
+  /* =====================================================
+     ROMPECABEZAS
+     ===================================================== */
 
   if (isPuzzle) {
     setupPuzzle(gift);
     return;
   }
 
+
+  /* =====================================================
+     EXAMEN
+     ===================================================== */
+
   if (isExam) {
+
     examReveal.hidden = true;
     examRevealButton.hidden = false;
+
     return;
   }
 
+
+  /* =====================================================
+     CARTA
+     ===================================================== */
+
   if (isLetter) {
+
     letterGreeting.textContent = gift.greeting;
     letterSignature.textContent = gift.signature;
 
     letterBody.replaceChildren();
 
     gift.paragraphs.forEach((text) => {
+
       const paragraph = document.createElement("p");
 
       paragraph.textContent = text;
+
       letterBody.appendChild(paragraph);
+
     });
 
     return;
   }
+
+
+  /* =====================================================
+     PLAYLIST
+     ===================================================== */
 
   if (isMusic) {
     renderMusicGift(gift);
     return;
   }
 
-  // REGALO NORMAL
-  giftImage.classList.toggle("show-full-image", gift.imageFit === "contain");
+
+  /* =====================================================
+     REGALO NORMAL
+     ===================================================== */
+
+  giftImage.classList.toggle(
+    "show-full-image",
+    gift.imageFit === "contain"
+  );
 
   giftImage.alt = gift.imageAlt;
   giftImage.src = gift.image || DEFAULT_IMAGE;
@@ -815,11 +922,18 @@ if (isHydroflask) {
   giftLabel.textContent = gift.label;
   giftMessage.textContent = gift.message;
 
-  // REGALO ESPECIAL DE HALLOWEEN
+
+  /* =====================================================
+     DÍA 6 · HALLOWEEN
+     ===================================================== */
+
   if (isHalloween) {
     setupHalloweenReveal();
   }
+
 }
+
+
 
 /* =====================================================
    DÍA 7 · RENDERIZADO DEL HYDRO FLASK
@@ -863,6 +977,329 @@ if (isHydroflask) {
   
     };
   }
+
+
+  /* =====================================================
+   DÍA 8 · RENDERIZADO DEL CUADERNO DE PARÉNTESIS
+   ===================================================== */
+
+function renderParentesisGift(gift) {
+
+  const cover = document.getElementById("parentesis-cover");
+  const coverText = document.getElementById("parentesis-cover-text");
+  const startButton = document.getElementById("parentesis-start");
+
+  const reader = document.getElementById("parentesis-reader");
+
+  const pageTag = document.getElementById("parentesis-page-tag");
+  const pageDate = document.getElementById("parentesis-page-date");
+  const pageNumber = document.getElementById("parentesis-page-number");
+
+  const pageTitle = document.getElementById("parentesis-page-title");
+  const pageText = document.getElementById("parentesis-page-text");
+  const pageQuote = document.getElementById("parentesis-page-quote");
+
+  const previousButton = document.getElementById("parentesis-prev");
+  const nextButton = document.getElementById("parentesis-next");
+
+  const dotsContainer = document.getElementById("parentesis-dots");
+
+  if (!cover || !reader || !gift.pages?.length) return;
+
+  let currentPage = 0;
+
+  // Preparar la portada cada vez que se abre el regalo.
+  cover.hidden = false;
+  reader.hidden = true;
+
+  coverText.textContent = gift.coverText;
+
+  function updatePage() {
+
+    const page = gift.pages[currentPage];
+
+    pageTag.textContent = page.tag;
+    pageDate.textContent = page.date;
+
+    pageNumber.textContent =
+      `${String(currentPage + 1).padStart(2, "0")} / ` +
+      `${String(gift.pages.length).padStart(2, "0")}`;
+
+    pageTitle.textContent = page.title;
+    pageText.innerHTML = page.text;
+
+    pageQuote.textContent = page.quote || "";
+    pageQuote.hidden = !page.quote;
+
+    previousButton.disabled = currentPage === 0;
+
+    nextButton.textContent =
+      currentPage === gift.pages.length - 1
+        ? "Volver a la portada"
+        : "Siguiente";
+
+    // Actualizar los indicadores de página.
+    dotsContainer.replaceChildren();
+
+    gift.pages.forEach((item, index) => {
+
+      const dot = document.createElement("span");
+
+      dot.className = "parentesis-dot";
+
+      if (index === currentPage) {
+        dot.classList.add("is-active");
+      }
+
+      dotsContainer.appendChild(dot);
+
+    });
+
+    // Reiniciar la animación de entrada de cada página.
+    reader.classList.remove("is-changing");
+
+    void reader.offsetWidth;
+
+    reader.classList.add("is-changing");
+  }
+
+  // Abrir el cuaderno.
+  startButton.onclick = () => {
+
+    currentPage = 0;
+
+    cover.hidden = true;
+    reader.hidden = false;
+
+    updatePage();
+  };
+
+  // Página anterior.
+  previousButton.onclick = () => {
+
+    if (currentPage <= 0) return;
+
+    currentPage--;
+
+    updatePage();
+  };
+
+  // Página siguiente o regreso a la portada.
+  nextButton.onclick = () => {
+
+    if (currentPage < gift.pages.length - 1) {
+
+      currentPage++;
+
+      updatePage();
+
+    } else {
+
+      reader.hidden = true;
+      cover.hidden = false;
+
+    }
+  };
+
+}
+
+/* =====================================================
+   DÍA 9 · RENDERIZADO DEL DICCIONARIO DE MILU
+   ===================================================== */
+
+   function renderMiluDictionaryGift(gift) {
+
+    const title = document.getElementById(
+      "milu-dictionary-title"
+    );
+  
+    const subtitle = document.getElementById(
+      "milu-dictionary-subtitle"
+    );
+  
+    const intro = document.getElementById(
+      "milu-dictionary-intro-text"
+    );
+  
+    const instruction = document.getElementById(
+      "milu-dictionary-instruction"
+    );
+  
+    const entriesContainer = document.getElementById(
+      "milu-dictionary-entries"
+    );
+  
+    const progressFill = document.getElementById(
+      "milu-dictionary-progress-fill"
+    );
+  
+    const progressLabel = document.getElementById(
+      "milu-dictionary-progress-label"
+    );
+  
+    const footerText = document.getElementById(
+      "milu-dictionary-footer-text"
+    );
+  
+    if (
+      !title ||
+      !entriesContainer ||
+      !progressFill ||
+      !progressLabel
+    ) {
+      return;
+    }
+  
+    if (!Array.isArray(gift.entries)) return;
+  
+    // Preparar encabezado.
+    title.textContent = gift.title;
+    subtitle.textContent = gift.subtitle;
+    intro.textContent = gift.intro;
+    instruction.textContent = gift.instruction;
+    footerText.textContent = gift.footerText;
+  
+    // Reiniciar las entradas consultadas.
+    const consultedEntries = new Set();
+  
+    // Limpiar únicamente el contenedor propio del día 9.
+    entriesContainer.replaceChildren();
+  
+    function updateProgress() {
+  
+      const total = gift.entries.length;
+      const consulted = consultedEntries.size;
+  
+      const percentage = total
+        ? (consulted / total) * 100
+        : 0;
+  
+      progressFill.style.width = `${percentage}%`;
+  
+      if (consulted === total) {
+  
+        progressLabel.textContent =
+          `${total}/${total} · Diccionario revisado.`;
+  
+      } else {
+  
+        progressLabel.textContent =
+          `${consulted} de ${total} expresiones consultadas`;
+  
+      }
+    }
+  
+    // Crear las tarjetas del diccionario.
+    gift.entries.forEach((entry, index) => {
+  
+      const card = document.createElement("article");
+  
+      card.className = "milu-dictionary-entry";
+  
+      const button = document.createElement("button");
+  
+      button.type = "button";
+      button.className = "milu-dictionary-trigger";
+  
+      button.setAttribute("aria-expanded", "false");
+  
+      const number = document.createElement("span");
+  
+      number.className = "milu-dictionary-number";
+  
+      number.textContent = String(index + 1).padStart(2, "0");
+  
+      const content = document.createElement("span");
+  
+      content.className = "milu-dictionary-entry-content";
+  
+      const term = document.createElement("span");
+  
+      term.className = "milu-dictionary-term";
+      term.textContent = entry.term;
+  
+      const category = document.createElement("span");
+  
+      category.className = "milu-dictionary-category";
+      category.textContent = entry.category;
+  
+      content.appendChild(term);
+      content.appendChild(category);
+  
+      const toggle = document.createElement("span");
+  
+      toggle.className = "milu-dictionary-toggle";
+      toggle.textContent = "+";
+  
+      button.appendChild(number);
+      button.appendChild(content);
+      button.appendChild(toggle);
+  
+      const definition = document.createElement("div");
+  
+      definition.className = "milu-dictionary-definition";
+      definition.id = `milu-dictionary-definition-${index}`;
+      definition.hidden = true;
+  
+      const meaning = document.createElement("p");
+  
+      meaning.className = "milu-dictionary-meaning";
+      meaning.textContent = entry.definition;
+  
+      const date = document.createElement("span");
+  
+      date.className = "milu-dictionary-date";
+      date.textContent = `------------------------------------------${entry.date}`;
+  
+      definition.appendChild(meaning);
+      definition.appendChild(date);
+  
+      button.setAttribute(
+        "aria-controls",
+        definition.id
+      );
+  
+      // Abrir o cerrar la definición.
+      button.addEventListener("click", () => {
+  
+        const shouldOpen = definition.hidden;
+  
+        definition.hidden = !shouldOpen;
+  
+        button.setAttribute(
+          "aria-expanded",
+          String(shouldOpen)
+        );
+  
+        card.classList.toggle(
+          "is-open",
+          shouldOpen
+        );
+  
+        toggle.textContent = shouldOpen ? "−" : "+";
+  
+        // Contar solo la primera consulta de cada expresión.
+        if (shouldOpen && !consultedEntries.has(index)) {
+  
+          consultedEntries.add(index);
+  
+          updateProgress();
+  
+        }
+  
+      });
+  
+      card.appendChild(button);
+      card.appendChild(definition);
+  
+      entriesContainer.appendChild(card);
+  
+    });
+  
+    updateProgress();
+  
+  }
+
 
 /* =====================================================
    DÍA 6 · DESCUBRE EL RECUERDO CON EL LÁPIZ
@@ -1093,7 +1530,247 @@ function setupHalloweenReveal() {
   };
 
 
+/* =====================================================
+   DÍA 8 · UN PARÉNTESIS
+   ===================================================== */
 
+   gifts[7] = {
+    day: 8,
+    type: "parentesis",
+  
+    title: "Un paréntesis",
+  
+    coverText:
+      "Entre día y día también tocaba hacer una pausa, ¿no? " +
+      "Así que este sobre es un paréntesis, de esos que empiezan " +
+      "con una cosa y terminan hablando de otras cinco. " +
+      "Ya sabes cómo soy.",
+  
+    pages: [
+  
+      {
+        tag: "",
+        date: "--",
+  
+        title: "De una cosa a otra",
+  
+        text:
+          "Un día te estaba contando varias cosas por audio y, " +
+          "entre una cosa y otra, terminamos saltando de tema en tema. " +
+          "En medio de todo eso me dijiste que te gustaban mis mini " +
+          "historias y les pusiste nombre: paréntesis.<br><br>" +
+          "Me dio risa, pero después pensé que sí tenía sentido. " +
+          "Son esas pequeñas pausas donde te cuento algo que me pasó, " +
+          "alguna ocurrencia o cualquier cosa que se me cruzó por la cabeza."
+      },
+  
+      {
+        tag: "uno de tus tantos ()",
+        date: "-------",
+  
+        title: "En algunos de tus vuelos",
+  
+        text:
+          "Esta historia me dio demasiada risa jajajaja. " +
+          "Ibas regresando a Piura y resulta que el ministro de " +
+          "Vivienda terminó sentado al lado de tu mamá. " +
+          "¿Y qué hizo ella? Aprovechó para mostrarle videos de " +
+          "la casa y pedir que mandaran una motobomba.<br><br>" 
+      },
+  
+      {
+        tag: "ahora uno de los mios",
+        date: "-------",
+  
+        title: "En algunos de mis viajes",
+  
+        text:
+          "Y bueno, yo también tengo mis historias. Una vez me quedé " +
+          "dormido y casi pierdo el vuelo. Menos mal me desperté " +
+          "justo en la última llamada, obra y gracia de Dios jajajaja.<br><br>" +
+          "Así que cuando te diga que descanses un ratito, recuerda " +
+          "que tampoco soy el mejor ejemplo. A mí casi me cuesta el vuelo xd."
+      },
+  
+      {
+        tag: "POR AHORA",
+        date: "Un pequeño detalle para ti",
+  
+        title: "El cuaderno queda abierto",
+  
+        text:
+          "Y bueno, entre los 25 días de este calendario tenía " +
+          "que aparecer uno para mis paréntesis. Porque me gusta " +
+          "contarte esas cosas que me pasan, aunque a veces " +
+          "empiece hablando de una cosa y termine en cinco temas distintos.<br><br>" +
+          "Así que aquí va uno más. Y tranqui, que todavía quedan " +
+          "historias por contar; solo necesito que la vida me dé " +
+          "material jajajaja."
+      }
+  
+    ]
+  };
+
+/* =====================================================
+   DÍA 9 · DICCIONARIO OFICIAL DE MILU
+   ===================================================== */
+
+   gifts[8] = {
+    day: 9,
+    type: "miluDictionary",
+  
+    title: "Diccionario oficial de Milu",
+  
+    subtitle:
+      "Palabras, gritos y vocales que ya tienen significado propio.",
+  
+    intro:
+      "No sé si te has dado cuenta, pero tienes un repertorio " +
+      "bastante particular. Así que tocaba documentarlo antes " +
+      "de que se nos pierda. Hay expresiones que ya reconozco " +
+      "apenas empiezas a escribirlas jajajaja.",
+  
+    instruction:
+      "Toca cada expresión para consultar su significado.",
+  
+    footerText:
+      "Las vocales repetidas se conservan. No se aceptan reclamos xd.",
+  
+    entries: [
+  
+      {
+        term: "CRIIIIIIIIIIIIS!!!!!",
+        category: "LLAMADO OFICIAL",
+        date: "-------",
+  
+        definition:
+          "De mis favoritas, cada vez que veo la notificación sé que " +
+          "necesitas contarme algo, enseñarme una cosa " +
+          "o simplemente comprobar que sigo vivo. " +
+          "Entre más íes, más sonrío al ver el mensaje."
+      },
+  
+      {
+        term: "MIRAAAAAAAAA",
+        category: "ATENCIÓN INMEDIATA",
+        date: "-------",
+  
+        definition:
+          "Al igual que mi nombre, me gusta leer el MIRAAAAA, normalmente " +
+          "viene acompañado de una imagen o algo que encontraste " +
+          "y que tengo que ver sí o sí. " +
+          "Siempre me gusta ver qué haces o qué te encuentras en el día, " +
+          "así que manda nomás jajajaja."
+      },
+  
+      {
+        term: "DONDE ESTASSSS",
+        category: "TE ESTOY BUSCANDO",
+        date: "-------",
+  
+        definition:
+          "Esta frase ya me da intriga, porque sé que algo quieres " +
+          "contarme y aparentemente no puede esperar jajajaja. " +
+          "Y si no respondo, ya sé que se viene otro mensaje. " +
+          "Tranquila, que aquí estoy, tampoco me he ido tan lejos xd."
+      },
+  
+      {
+        term: "HABLAAAAAA · SI QUIERO",
+        category: "AUTORIZACIÓN PARA EL CHISME",
+        date: "-------",
+  
+        definition:
+          "Básicamente, tienes toda mi atención y quiero saberlo todo. " +
+          "Así que suelta el chisme con confianza, con detalles y " +
+          "sin saltarte ninguna parte importante. " +
+          "Después de todo, para eso estamos los amigos jajajaja."
+      },
+  
+      {
+        term: "QUE FUEEEEEEE",
+        category: "ALGO PASÓ Y QUIERO SABER",
+        date: "-------",
+  
+        definition:
+          "Esta sale cuando algo no cuadra, alguien hizo alguna " +
+          "locura o simplemente necesito que me expliquen qué está " +
+          "pasando jajajajaja. Porque una cosa es que me cuentes algo " +
+          "y otra muy distinta es que me dejes con más preguntas que respuestas."
+      },
+  
+      {
+        term: "LA CLAVE DE TODO ES LA CONSTANCIAAAAAA",
+        category: "UNA FRASE QUE ME MARCÓ",
+        date: "-------",
+  
+        definition:
+          "Una de mis frases favoritas cuando siento que ya no puedo " +
+          "más con la vida y necesito recordar por qué sigo intentando " +
+          "las cosas. Parece una frase sencilla, pero a mí me ha ayudado " +
+          "más de lo que imaginas, Milu. A veces uno necesita que le " +
+          "recuerden que no tiene que poder con todo hoy, que avanzar " +
+          "poquito a poquito también cuenta y que rendirse no es la única " +
+          "opción. Gracias por recordármelo, porque hay palabras que " +
+          "llegan justo cuando uno más las necesita. Y las tuyas se " +
+          "quedan conmigo más de lo que crees."
+      },
+  
+      {
+        term: "DIOOOS! ME ABURRO EN MI CASA",
+        category: "NECESITO UN PLAN",
+        date: "-------",
+  
+        definition:
+          "El inicio oficial de una nueva temporada de Milu encerrada " +
+          "en casa JAJAJAJA. Mi respuesta puede variar entre reírme " +
+          "de su sufrimiento, preguntarle cuánto tiempo lleva así " +
+          "o empezar a buscarle una solución. Aunque, pensándolo bien, " +
+          "podríamos hacer algo para que no te aburras tanto, ¿no? " +
+          "Digo, por aportar ideas... xd."
+      },
+  
+      {
+        term: "TMR mi vida aveces se va a la michi",
+        category: "NECESITO DESAHOGARME",
+        date: "-------",
+  
+        definition:
+          "Para esos días en los que todo se junta, nada sale como " +
+          "uno esperaba y hasta respirar parece una tarea pendiente. " +
+          "A veces toca decir TMR, aceptar que hoy estuvo horrible, " +
+          "descansar un rato y volver a intentarlo mañana. No siempre " +
+          "vamos a estar al cien por ciento, y tampoco pasa nada. " +
+          "Un mal día no significa una mala vida."
+      },
+  
+      {
+        term: "FOR EVEEEEER",
+        category: "MUY DE MILU",
+        date: "-------",
+  
+        definition:
+          "La frase de Milu que ya tiene su propia personalidad JAJAJAJA. " +
+          "Porque cuando ella dice FOR EVEEEEER, no es un simple forever: " +
+          "hay que respetar las letras extra, la emoción y toda la " +
+          "intención con la que lo dice. Y sí, ya se me quedó grabado. " +
+          "Hay cosas que uno termina asociando con una persona sin " +
+          "darse cuenta... y luego aparecen de la nada y te hacen " +
+          "pensar en ella. Qué cosas, ¿no? xd."
+      },
+  
+      {
+        term: "Finalmente:",
+        category: "UNA ÚLTIMA COSITA",
+        date: "-------",
+  
+        definition:
+          "Y aquí pondré una imagen."
+      }
+  
+    ]
+  };
+  
 /* =====================================================
    ABRIR EL MODAL
    ===================================================== */
