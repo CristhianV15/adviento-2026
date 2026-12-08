@@ -2804,3 +2804,433 @@
     }
   
   }
+
+
+  .milu-dictionary-image {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    margin: 18px auto;
+    border-radius: 12px;
+    object-fit: contain;
+  }
+
+
+  /* =====================================================
+   DÍA 10 · EX LIBRIS DE MILU
+   Estilos exclusivos
+   ===================================================== */
+
+#exlibris-gift {
+  width: 100%;
+  margin: 0 auto;
+  padding: 0;
+}
+
+#exlibris-gift[hidden],
+#exlibris-gift [hidden] {
+  display: none !important;
+}
+
+/* =========================
+   PRESENTACIÓN
+   ========================= */
+
+#exlibris-gift .exlibris-intro {
+  position: relative;
+  overflow: hidden;
+
+  padding: 30px 22px;
+
+  border: 1px solid #d5c8a9;
+  border-radius: 17px;
+
+  color: #445744;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 25%,
+      #fffdf5 0%,
+      transparent 68%
+    ),
+    linear-gradient(
+      145deg,
+      #f6efdf,
+      #ebe3d0
+    );
+
+  box-shadow: 0 14px 32px #00000015;
+}
+
+#exlibris-gift .exlibris-kicker {
+  margin: 0;
+
+  color: #927f56;
+
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.19em;
+}
+
+#exlibris-gift .exlibris-book-icon {
+  display: grid;
+  place-items: center;
+
+  width: 124px;
+  height: 124px;
+
+  margin: 26px auto 18px;
+
+  border: 1px solid #c8b88f;
+  border-radius: 50%;
+
+  background: #fffaf0b5;
+
+  box-shadow: 0 8px 22px #0000000c;
+}
+
+#exlibris-gift .exlibris-book-icon svg {
+  display: block;
+
+  width: 100px;
+  height: 84px;
+}
+
+#exlibris-gift .exlibris-intro-title {
+  margin: 0 0 13px;
+
+  color: #3e5943;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.75rem;
+  font-weight: normal;
+}
+
+#exlibris-gift .exlibris-intro-message {
+  max-width: 345px;
+
+  margin: 0 auto;
+
+  color: #766d5c;
+
+  font-size: 0.87rem;
+  line-height: 1.9;
+}
+
+/* =========================
+   BOTONES
+   ========================= */
+
+#exlibris-gift .exlibris-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-top: 25px;
+  padding: 12px 22px;
+
+  border: 1px solid #526b54;
+  border-radius: 999px;
+
+  color: #fffaf0;
+  background: #456149;
+
+  font-size: 0.81rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+#exlibris-gift .exlibris-button:hover {
+  transform: translateY(-2px);
+
+  background: #344d38;
+  box-shadow: 0 7px 17px #344d3830;
+}
+
+#exlibris-gift .exlibris-button:focus-visible {
+  outline: 3px solid #b29a64;
+  outline-offset: 4px;
+}
+
+/* =========================
+   REVELACIÓN
+   ========================= */
+
+#exlibris-gift .exlibris-reveal {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 15px;
+}
+
+#exlibris-gift .exlibris-reveal.is-revealed {
+  animation: exlibrisReveal 0.7s ease both;
+}
+
+/* =========================
+   SELLO
+   ========================= */
+
+#exlibris-gift .exlibris-plate {
+  width: 100%;
+  max-width: 340px;
+
+  padding: 11px;
+
+  border: 1px solid #c7b58e;
+  border-radius: 5px;
+
+  background: #e9dfc9;
+
+  box-shadow:
+    0 15px 30px #00000020,
+    0 3px 7px #00000010;
+}
+
+#exlibris-gift .exlibris-plate-border {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 405px;
+
+  padding: 25px 18px;
+
+  border: 2px solid #49634a;
+  outline: 1px solid #b39a60;
+  outline-offset: -8px;
+
+  color: #3b543f;
+
+  background: #f5efdf;
+
+  text-align: center;
+}
+
+#exlibris-gift .exlibris-seal-title {
+  margin: 0;
+
+  color: #657b5d;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1rem;
+  font-weight: normal;
+  letter-spacing: 0.25em;
+}
+
+#exlibris-gift .exlibris-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  width: 100%;
+
+  margin: 19px 0;
+}
+
+#exlibris-gift .exlibris-ornament span {
+  display: block;
+
+  width: 5px;
+  height: 5px;
+
+  border-radius: 50%;
+
+  background: #b39a60;
+}
+
+#exlibris-gift .exlibris-ornament span:nth-child(2) {
+  width: 65px;
+  height: 1px;
+
+  border-radius: 0;
+}
+
+#exlibris-gift .exlibris-emblem {
+  display: grid;
+  place-items: center;
+
+  width: 105px;
+  height: 105px;
+
+  margin: 4px auto 15px;
+
+  border: 1px solid #b8a477;
+  border-radius: 50%;
+
+  background: #eee5d2;
+}
+
+#exlibris-gift .exlibris-emblem svg {
+  width: 88px;
+  height: 88px;
+}
+
+#exlibris-gift .exlibris-owner {
+  margin: 0;
+
+  color: #344b39;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 2.6rem;
+  font-weight: normal;
+  letter-spacing: 0.09em;
+}
+
+#exlibris-gift .exlibris-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 75%;
+
+  margin: 15px 0;
+}
+
+#exlibris-gift .exlibris-divider::before,
+#exlibris-gift .exlibris-divider::after {
+  content: "";
+
+  flex: 1;
+
+  height: 1px;
+
+  background: #b39a60;
+}
+
+#exlibris-gift .exlibris-divider span {
+  width: 7px;
+  height: 7px;
+
+  margin: 0 8px;
+
+  transform: rotate(45deg);
+
+  background: #b39a60;
+}
+
+#exlibris-gift .exlibris-seal-text {
+  max-width: 245px;
+
+  margin: 0;
+
+  color: #64705c;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.91rem;
+  line-height: 1.8;
+}
+
+#exlibris-gift .exlibris-seal-footer {
+  margin: 23px 0 0;
+
+  color: #967f50;
+
+  font-size: 0.61rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+
+/* =========================
+   DESCARGA
+   ========================= */
+
+#exlibris-gift .exlibris-reveal-note {
+  max-width: 300px;
+
+  margin: 6px 0 0;
+
+  color: var(--muted);
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+#exlibris-gift .exlibris-download {
+  margin-top: 7px;
+}
+
+#exlibris-gift .exlibris-download-hint {
+  max-width: 300px;
+
+  margin: 0;
+
+  color: var(--muted);
+
+  font-size: 0.71rem;
+  line-height: 1.7;
+}
+
+/* =========================
+   ANIMACIÓN
+   ========================= */
+
+@keyframes exlibrisReveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+   ========================= */
+
+@media (max-width: 380px) {
+
+  #exlibris-gift .exlibris-intro {
+    padding: 25px 16px;
+  }
+
+  #exlibris-gift .exlibris-plate {
+    padding: 8px;
+  }
+
+  #exlibris-gift .exlibris-plate-border {
+    min-height: 370px;
+    padding: 20px 12px;
+  }
+
+  #exlibris-gift .exlibris-owner {
+    font-size: 2.25rem;
+  }
+
+}
+
+/* =========================
+   ACCESIBILIDAD
+   ========================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+  #exlibris-gift .exlibris-reveal.is-revealed {
+    animation: none;
+  }
+
+  #exlibris-gift .exlibris-button {
+    transition: none;
+  }
+
+}
+
