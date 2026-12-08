@@ -189,7 +189,7 @@ gifts[3] = {
     {
       title: "Nice to Each Other",
       artist: "Olivia Dean",
-      image: "./img/olivia-nice-to-each-other.jpg",
+    
 
       note: "Me acuerdo de que me compartiste la entrevista de Olivia y de lo emocionada que estabas hablando de ella. Después escuché el álbum que me recomendaste y esta terminó siendo mi favorita. Tiene una energía alegre y espontánea que me recuerda a ti cuando algo te emociona y me lo compartes con tantas ganas.",
     },
@@ -737,7 +737,8 @@ function renderGift(gift) {
   [
     "hydroflask-gift",
     "parentesis-gift",
-    "milu-dictionary-gift"
+    "milu-dictionary-gift",
+    "exlibris-gift"
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -847,6 +848,33 @@ function renderGift(gift) {
 
     return;
   }
+
+
+  /* =====================================================
+   ENRUTAMIENTO · DÍA 10
+   ===================================================== */
+
+const exlibrisSection = document.getElementById("exlibris-gift");
+
+const isExLibris = gift.type === "exlibris";
+
+if (exlibrisSection) {
+  exlibrisSection.hidden = !isExLibris;
+}
+
+if (isExLibris) {
+
+  standardGift.hidden = true;
+  letterGift.hidden = true;
+  musicGift.hidden = true;
+  puzzleGift.hidden = true;
+  examGift.hidden = true;
+
+  renderExLibrisGift(gift);
+
+  return;
+}
+
 
 
   /* =====================================================
@@ -1254,6 +1282,27 @@ function renderParentesisGift(gift) {
       definition.appendChild(meaning);
       definition.appendChild(date);
   
+      // Mostrar imagen si la entrada tiene una.
+if (entry.image) {
+
+  const image = document.createElement("img");
+
+  image.src = entry.image;
+  image.alt = entry.term;
+
+  image.className = "milu-dictionary-image";
+
+  image.loading = "lazy";
+
+  image.onerror = () => {
+    console.error("No se pudo cargar:", entry.image);
+  };
+
+  definition.appendChild(image);
+
+}
+
+
       button.setAttribute(
         "aria-controls",
         definition.id
@@ -1622,7 +1671,7 @@ function setupHalloweenReveal() {
     title: "Diccionario oficial de Milu",
   
     subtitle:
-      "Palabras, gritos y vocales que ya tienen significado propio.",
+      "----------------------------------",
   
     intro:
       "No sé si te has dado cuenta, pero tienes un repertorio " +
@@ -1640,7 +1689,7 @@ function setupHalloweenReveal() {
   
       {
         term: "CRIIIIIIIIIIIIS!!!!!",
-        category: "LLAMADO OFICIAL",
+        category: "TOP 1",
         date: "-------",
   
         definition:
@@ -1659,8 +1708,7 @@ function setupHalloweenReveal() {
           "Al igual que mi nombre, me gusta leer el MIRAAAAA, normalmente " +
           "viene acompañado de una imagen o algo que encontraste " +
           "y que tengo que ver sí o sí. " +
-          "Siempre me gusta ver qué haces o qué te encuentras en el día, " +
-          "así que manda nomás jajajaja."
+          "Siempre me gusta ver qué haces o qué te encuentras en el día."
       },
   
       {
@@ -1671,32 +1719,33 @@ function setupHalloweenReveal() {
         definition:
           "Esta frase ya me da intriga, porque sé que algo quieres " +
           "contarme y aparentemente no puede esperar jajajaja. " +
-          "Y si no respondo, ya sé que se viene otro mensaje. " +
-          "Tranquila, que aquí estoy, tampoco me he ido tan lejos xd."
+          "Y si no respondo, ya sé que se viene otro mensaje."
+
       },
   
       {
-        term: "HABLAAAAAA · SI QUIERO",
-        category: "AUTORIZACIÓN PARA EL CHISME",
+        term: "DIOOOS! ME ABURRO EN MI CASA",
+        category: "NECESITO UN PLAN",
         date: "-------",
   
         definition:
-          "Básicamente, tienes toda mi atención y quiero saberlo todo. " +
-          "Así que suelta el chisme con confianza, con detalles y " +
-          "sin saltarte ninguna parte importante. " +
-          "Después de todo, para eso estamos los amigos jajajaja."
+        "Al parecer, aburrirse de estar encerrado es algo " +
+        "que los dos entendemos bastante bien jajajajaja. " 
       },
   
       {
-        term: "QUE FUEEEEEEE",
-        category: "ALGO PASÓ Y QUIERO SABER",
+        term: "TMR mi vida aveces se va a la michi",
+        category: "NECESITO DESAHOGARME",
         date: "-------",
   
         definition:
-          "Esta sale cuando algo no cuadra, alguien hizo alguna " +
-          "locura o simplemente necesito que me expliquen qué está " +
-          "pasando jajajajaja. Porque una cosa es que me cuentes algo " +
-          "y otra muy distinta es que me dejes con más preguntas que respuestas."
+          "Para esos días en los que todo se junta, nada sale como " +
+          "uno esperaba y hasta respirar parece una tarea pendiente. " +
+          "A veces toca decir TMR, aceptar que hoy estuvo horrible, " +
+          "descansar un rato y volver a intentarlo mañana. No siempre " +
+          "vamos a estar al cien por ciento, y tampoco pasa nada. " +
+          "Un mal día no significa una mala vida. "+
+          "Cuando tu vida se vaya a la michi, no dudes en contar conmigo."
       },
   
       {
@@ -1715,62 +1764,58 @@ function setupHalloweenReveal() {
           "llegan justo cuando uno más las necesita. Y las tuyas se " +
           "quedan conmigo más de lo que crees."
       },
-  
-      {
-        term: "DIOOOS! ME ABURRO EN MI CASA",
-        category: "NECESITO UN PLAN",
-        date: "-------",
-  
-        definition:
-          "El inicio oficial de una nueva temporada de Milu encerrada " +
-          "en casa JAJAJAJA. Mi respuesta puede variar entre reírme " +
-          "de su sufrimiento, preguntarle cuánto tiempo lleva así " +
-          "o empezar a buscarle una solución. Aunque, pensándolo bien, " +
-          "podríamos hacer algo para que no te aburras tanto, ¿no? " +
-          "Digo, por aportar ideas... xd."
-      },
-  
-      {
-        term: "TMR mi vida aveces se va a la michi",
-        category: "NECESITO DESAHOGARME",
-        date: "-------",
-  
-        definition:
-          "Para esos días en los que todo se junta, nada sale como " +
-          "uno esperaba y hasta respirar parece una tarea pendiente. " +
-          "A veces toca decir TMR, aceptar que hoy estuvo horrible, " +
-          "descansar un rato y volver a intentarlo mañana. No siempre " +
-          "vamos a estar al cien por ciento, y tampoco pasa nada. " +
-          "Un mal día no significa una mala vida."
-      },
-  
-      {
-        term: "FOR EVEEEEER",
-        category: "MUY DE MILU",
-        date: "-------",
-  
-        definition:
-          "La frase de Milu que ya tiene su propia personalidad JAJAJAJA. " +
-          "Porque cuando ella dice FOR EVEEEEER, no es un simple forever: " +
-          "hay que respetar las letras extra, la emoción y toda la " +
-          "intención con la que lo dice. Y sí, ya se me quedó grabado. " +
-          "Hay cosas que uno termina asociando con una persona sin " +
-          "darse cuenta... y luego aparecen de la nada y te hacen " +
-          "pensar en ella. Qué cosas, ¿no? xd."
-      },
-  
-      {
-        term: "Finalmente:",
-        category: "UNA ÚLTIMA COSITA",
-        date: "-------",
-  
-        definition:
-          "Y aquí pondré una imagen."
-      }
+
+         {
+      term: "Finalmente:",
+      category: "UNA ÚLTIMA COSITA",
+      date: "-------",
+
+      definition:
+        "Nunca lo olvides",
+
+      image: "./img/dia9.jpg",
+    }
   
     ]
   };
   
+
+  /* =====================================================
+   DÍA 10 · EX LIBRIS DE MILU
+   ===================================================== */
+
+gifts[9] = {
+  day: 10,
+  type: "exlibris",
+
+  title: "Ex Libris de Milu",
+
+  introTitle: "Tu propio Ex Libris",
+
+  introMessage:
+    "Me contaste que eres fan de los libros físicos, " +
+    "aunque cuando traen muchas páginas la Kindle te salva " +
+    "para llevarlos a todos lados. Así que se me ocurrió " +
+    "hacerte algo para tus lecturas: tu propio Ex Libris. " +
+    "Ahora tu biblioteca tiene sello oficial xd.",
+
+  sealTitle: "EX LIBRIS",
+
+  ownerName: "MILU",
+
+  sealText:
+    "Este libro pertenece a la biblioteca de Milu.",
+
+  sealFooter:
+    "UNA HISTORIA A LA VEZ",
+
+  downloadName: "Ex-Libris-Milu.png"
+};
+
+
+
+
+
 /* =====================================================
    ABRIR EL MODAL
    ===================================================== */
@@ -2162,3 +2207,323 @@ setInterval(() => {
     void syncClock();
   }
 }, CLOCK_SYNC_INTERVAL);
+
+
+/* =====================================================
+   DÍA 10 · RENDERIZADO DEL EX LIBRIS
+   ===================================================== */
+
+   function renderExLibrisGift(gift) {
+
+    const intro = document.getElementById("exlibris-intro");
+    const introTitle = document.getElementById("exlibris-intro-title");
+    const introMessage = document.getElementById("exlibris-intro-message");
+  
+    const openButton = document.getElementById("exlibris-open");
+    const reveal = document.getElementById("exlibris-reveal");
+  
+    const sealTitle = document.getElementById("exlibris-seal-title");
+    const owner = document.getElementById("exlibris-owner");
+    const sealText = document.getElementById("exlibris-seal-text");
+    const sealFooter = document.getElementById("exlibris-seal-footer");
+  
+    const downloadButton = document.getElementById("exlibris-download");
+  
+    if (
+      !intro ||
+      !reveal ||
+      !openButton ||
+      !downloadButton
+    ) {
+      return;
+    }
+  
+    // Reiniciar la experiencia al abrir el regalo.
+    intro.hidden = false;
+    reveal.hidden = true;
+  
+    reveal.classList.remove("is-revealed");
+  
+    // Cargar los datos del Ex Libris.
+    introTitle.textContent = gift.introTitle;
+    introMessage.textContent = gift.introMessage;
+  
+    sealTitle.textContent = gift.sealTitle;
+    owner.textContent = gift.ownerName;
+    sealText.textContent = gift.sealText;
+    sealFooter.textContent = gift.sealFooter;
+  
+    // Revelar el sello.
+    openButton.onclick = () => {
+  
+      intro.hidden = true;
+      reveal.hidden = false;
+  
+      void reveal.offsetWidth;
+  
+      requestAnimationFrame(() => {
+        reveal.classList.add("is-revealed");
+      });
+  
+    };
+  
+    // Generar y descargar el Ex Libris como PNG.
+    downloadButton.onclick = () => {
+  
+      const canvas = document.createElement("canvas");
+  
+      canvas.width = 1200;
+      canvas.height = 1600;
+  
+      const ctx = canvas.getContext("2d");
+  
+      if (!ctx) return;
+  
+      const width = canvas.width;
+      const height = canvas.height;
+  
+      // Fondo de papel.
+      ctx.fillStyle = "#f5efdf";
+      ctx.fillRect(0, 0, width, height);
+  
+      // Textura decorativa suave.
+      ctx.fillStyle = "#eee5d1";
+      ctx.fillRect(0, 0, width, 18);
+      ctx.fillRect(0, height - 18, width, 18);
+  
+      // Marco exterior.
+      ctx.strokeStyle = "#395641";
+      ctx.lineWidth = 5;
+      ctx.strokeRect(65, 65, width - 130, height - 130);
+  
+      // Marco interior dorado.
+      ctx.strokeStyle = "#b19a61";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(88, 88, width - 176, height - 176);
+  
+      // Pequeños adornos de las esquinas.
+      const corners = [
+        [110, 110],
+        [width - 110, 110],
+        [110, height - 110],
+        [width - 110, height - 110]
+      ];
+  
+      corners.forEach(([x, y]) => {
+  
+        ctx.save();
+  
+        ctx.translate(x, y);
+  
+        ctx.fillStyle = "#b19a61";
+  
+        ctx.beginPath();
+        ctx.moveTo(0, -12);
+        ctx.lineTo(12, 0);
+        ctx.lineTo(0, 12);
+        ctx.lineTo(-12, 0);
+        ctx.closePath();
+  
+        ctx.fill();
+  
+        ctx.restore();
+  
+      });
+  
+      // Título superior.
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+  
+      ctx.fillStyle = "#486149";
+      ctx.font = "28px Georgia, serif";
+  
+      ctx.fillText(
+        gift.sealTitle,
+        width / 2,
+        310
+      );
+  
+      // Separador decorativo.
+      ctx.strokeStyle = "#b19a61";
+      ctx.lineWidth = 2;
+  
+      ctx.beginPath();
+      ctx.moveTo(350, 390);
+      ctx.lineTo(850, 390);
+      ctx.stroke();
+  
+      ctx.fillStyle = "#b19a61";
+  
+      ctx.beginPath();
+      ctx.moveTo(600, 377);
+      ctx.lineTo(613, 390);
+      ctx.lineTo(600, 403);
+      ctx.lineTo(587, 390);
+      ctx.closePath();
+  
+      ctx.fill();
+  
+      // Ilustración central de un libro abierto.
+      ctx.save();
+  
+      ctx.translate(width / 2, 650);
+  
+      ctx.strokeStyle = "#456149";
+      ctx.lineWidth = 6;
+      ctx.lineJoin = "round";
+  
+      // Página izquierda.
+      ctx.fillStyle = "#e6dac0";
+  
+      ctx.beginPath();
+      ctx.moveTo(0, -25);
+      ctx.bezierCurveTo(-90, -105, -205, -95, -260, -65);
+      ctx.lineTo(-260, 155);
+      ctx.bezierCurveTo(-170, 125, -75, 135, 0, 205);
+      ctx.closePath();
+  
+      ctx.fill();
+      ctx.stroke();
+  
+      // Página derecha.
+      ctx.fillStyle = "#fbf7eb";
+  
+      ctx.beginPath();
+      ctx.moveTo(0, -25);
+      ctx.bezierCurveTo(90, -105, 205, -95, 260, -65);
+      ctx.lineTo(260, 155);
+      ctx.bezierCurveTo(170, 125, 75, 135, 0, 205);
+      ctx.closePath();
+  
+      ctx.fill();
+      ctx.stroke();
+  
+      // Centro del libro.
+      ctx.beginPath();
+      ctx.moveTo(0, -25);
+      ctx.lineTo(0, 205);
+      ctx.strokeStyle = "#aa9059";
+      ctx.lineWidth = 3;
+      ctx.stroke();
+  
+      // Líneas de las páginas.
+      ctx.strokeStyle = "#b19a61";
+      ctx.lineWidth = 3;
+  
+      [-55, 0, 55].forEach(offset => {
+  
+        ctx.beginPath();
+        ctx.moveTo(-215, offset);
+        ctx.quadraticCurveTo(-120, offset - 24, -42, offset + 5);
+        ctx.stroke();
+  
+        ctx.beginPath();
+        ctx.moveTo(42, offset + 5);
+        ctx.quadraticCurveTo(120, offset - 24, 215, offset);
+        ctx.stroke();
+  
+      });
+  
+      ctx.restore();
+  
+      // Nombre principal.
+      ctx.fillStyle = "#344b3a";
+      ctx.font = "normal 112px Georgia, serif";
+  
+      ctx.fillText(
+        gift.ownerName,
+        width / 2,
+        1030
+      );
+  
+      // Línea divisoria.
+      ctx.strokeStyle = "#b19a61";
+      ctx.lineWidth = 2;
+  
+      ctx.beginPath();
+      ctx.moveTo(300, 1110);
+      ctx.lineTo(900, 1110);
+      ctx.stroke();
+  
+      // Texto central con ajuste automático.
+      ctx.fillStyle = "#586b54";
+      ctx.font = "36px Georgia, serif";
+  
+      const words = gift.sealText.split(/\s+/);
+  
+      const lines = [];
+      let currentLine = "";
+  
+      words.forEach(word => {
+  
+        const candidate = currentLine
+          ? `${currentLine} ${word}`
+          : word;
+  
+        if (ctx.measureText(candidate).width > 740 && currentLine) {
+  
+          lines.push(currentLine);
+          currentLine = word;
+  
+        } else {
+  
+          currentLine = candidate;
+  
+        }
+  
+      });
+  
+      if (currentLine) {
+        lines.push(currentLine);
+      }
+  
+      const lineHeight = 54;
+  
+      lines.forEach((line, index) => {
+  
+        ctx.fillText(
+          line,
+          width / 2,
+          1200 + index * lineHeight
+        );
+  
+      });
+  
+      // Pie del sello.
+      ctx.fillStyle = "#9a8254";
+      ctx.font = "bold 23px Georgia, serif";
+  
+      ctx.fillText(
+        gift.sealFooter,
+        width / 2,
+        1400
+      );
+  
+      // Exportar PNG.
+      canvas.toBlob(blob => {
+  
+        if (!blob) return;
+  
+        const url = URL.createObjectURL(blob);
+  
+        const link = document.createElement("a");
+  
+        link.href = url;
+        link.download = gift.downloadName;
+  
+        document.body.appendChild(link);
+  
+        link.click();
+        link.remove();
+  
+        setTimeout(() => {
+          URL.revokeObjectURL(url);
+        }, 1000);
+  
+      }, "image/png");
+  
+    };
+  
+  }
+
+  
