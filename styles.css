@@ -1949,3 +1949,858 @@
     animation: none;
   }
 }
+
+
+/* =====================================================
+   DÍA 8 · CUADERNO DE PARÉNTESIS
+   Estilos exclusivos
+   ===================================================== */
+
+   #parentesis-gift {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+  }
+  
+  #parentesis-gift[hidden],
+  #parentesis-gift [hidden] {
+    display: none !important;
+  }
+  
+  /* =========================
+     PORTADA
+     ========================= */
+  
+  #parentesis-gift .parentesis-cover {
+    position: relative;
+    overflow: hidden;
+  
+    padding: 32px 23px;
+  
+    border: 1px solid #d9c9a8;
+    border-radius: 15px;
+  
+    color: #483e33;
+  
+    background:
+      radial-gradient(ellipse at 50% 35%, #fffdf4 0%, transparent 70%),
+      linear-gradient(145deg, #f6eedc, #e9ddc6);
+  
+    box-shadow:
+      0 15px 35px #00000020,
+      inset 0 0 35px #b49a7020;
+  }
+  
+  #parentesis-gift .parentesis-cover-label {
+    margin: 0;
+  
+    color: #8b7352;
+  
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    line-height: 1.7;
+  }
+  
+  #parentesis-gift .parentesis-symbol {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    width: 108px;
+    height: 108px;
+  
+    margin: 30px auto 20px;
+  
+    border: 1px solid #c4ae87;
+    border-radius: 50%;
+  
+    color: #8f7858;
+  
+    background: #fffaf0a6;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 3.8rem;
+    letter-spacing: -0.2em;
+    text-indent: -0.2em;
+  
+    box-shadow: 0 8px 20px #59462a12;
+  }
+  
+  #parentesis-gift .parentesis-cover-title {
+    margin: 0 0 14px;
+  
+    color: #564632;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 2rem;
+    font-weight: normal;
+  }
+  
+  #parentesis-gift .parentesis-cover-text {
+    max-width: 320px;
+    margin: 0 auto;
+  
+    color: #786b5a;
+  
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+  
+  #parentesis-gift .parentesis-button {
+    margin-top: 27px;
+    padding: 12px 23px;
+  
+    border: 1px solid #877352;
+    border-radius: 999px;
+  
+    color: #fffaf0;
+    background: #776447;
+  
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  
+    cursor: pointer;
+  
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+  
+  #parentesis-gift .parentesis-button:hover {
+    transform: translateY(-2px);
+  
+    background: #625239;
+    box-shadow: 0 6px 16px #62523935;
+  }
+  
+  #parentesis-gift .parentesis-button:focus-visible,
+  #parentesis-gift .parentesis-nav-button:focus-visible {
+    outline: 3px solid #b59b70;
+    outline-offset: 4px;
+  }
+  
+  /* =========================
+     PÁGINAS DEL CUADERNO
+     ========================= */
+  
+  #parentesis-gift .parentesis-reader {
+    position: relative;
+    overflow: hidden;
+  
+    padding: 25px 22px 21px;
+  
+    border: 1px solid #d5c5a5;
+    border-radius: 12px;
+  
+    color: #4e463a;
+  
+    background:
+      linear-gradient(
+        90deg,
+        transparent 0,
+        transparent 24px,
+        #d8a8a855 25px,
+        transparent 26px
+      ),
+      repeating-linear-gradient(
+        to bottom,
+        #fffdf6 0,
+        #fffdf6 34px,
+        #e9e0ce 35px
+      );
+  
+    box-shadow: 0 14px 32px #0000001a;
+  }
+  
+  #parentesis-gift .parentesis-reader.is-changing {
+    animation: parentesisPageEntry 0.4s ease both;
+  }
+  
+  #parentesis-gift .parentesis-page-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  
+    gap: 5px;
+  
+    padding-left: 15px;
+  }
+  
+  #parentesis-gift .parentesis-page-tag {
+    color: #92734c;
+  
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.17em;
+  }
+  
+  #parentesis-gift .parentesis-page-date {
+    color: #a09583;
+  
+    font-size: 0.72rem;
+  }
+  
+  #parentesis-gift .parentesis-page-decoration {
+    display: flex;
+    align-items: center;
+  
+    gap: 6px;
+  
+    margin: 22px 0 20px;
+    padding-left: 15px;
+  }
+  
+  #parentesis-gift .parentesis-page-decoration span {
+    display: block;
+  
+    width: 5px;
+    height: 5px;
+  
+    border-radius: 50%;
+  
+    background: #b59a70;
+  }
+  
+  #parentesis-gift .parentesis-page-decoration span:nth-child(2) {
+    width: 35px;
+    height: 1px;
+  
+    border-radius: 0;
+  }
+  
+  #parentesis-gift .parentesis-page-number {
+    margin: 0 0 7px;
+    padding-left: 15px;
+  
+    color: #9a886e;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.9rem;
+    letter-spacing: 0.12em;
+  }
+  
+  #parentesis-gift .parentesis-page-title {
+    margin: 0 0 17px;
+    padding-left: 15px;
+  
+    color: #594834;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.55rem;
+    font-weight: normal;
+    line-height: 1.35;
+  }
+  
+  #parentesis-gift .parentesis-page-text {
+    margin: 0;
+    padding-left: 15px;
+  
+    color: #655c50;
+  
+    font-size: 0.9rem;
+    line-height: 2.1;
+  
+    text-align: left;
+  }
+  
+  #parentesis-gift .parentesis-page-quote {
+    margin: 22px 0 15px 15px;
+    padding: 13px 15px;
+  
+    border-left: 3px solid #b49a70;
+  
+    color: #78674e;
+    background: #e8ddc850;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.91rem;
+    font-style: italic;
+    line-height: 1.8;
+    text-align: left;
+  }
+  
+  /* =========================
+     NAVEGACIÓN
+     ========================= */
+  
+  #parentesis-gift .parentesis-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  
+    gap: 8px;
+  
+    margin-top: 25px;
+    padding-top: 17px;
+  
+    border-top: 1px solid #d8c9ac;
+  }
+  
+  #parentesis-gift .parentesis-nav-button {
+    padding: 9px 13px;
+  
+    border: 1px solid #b5a183;
+    border-radius: 999px;
+  
+    color: #705d41;
+    background: #fffdf4;
+  
+    font-size: 0.74rem;
+    font-weight: 600;
+  
+    cursor: pointer;
+  
+    transition:
+      background 0.2s ease,
+      opacity 0.2s ease;
+  }
+  
+  #parentesis-gift .parentesis-nav-button:hover:not(:disabled) {
+    background: #eee5d3;
+  }
+  
+  #parentesis-gift .parentesis-nav-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+  }
+  
+  #parentesis-gift .parentesis-dots {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 7px;
+  }
+  
+  #parentesis-gift .parentesis-dot {
+    display: block;
+  
+    width: 6px;
+    height: 6px;
+  
+    border-radius: 50%;
+  
+    background: #c8bba5;
+  
+    transition:
+      transform 0.2s ease,
+      background 0.2s ease;
+  }
+  
+  #parentesis-gift .parentesis-dot.is-active {
+    transform: scale(1.5);
+  
+    background: #846e4d;
+  }
+  
+  /* =========================
+     ANIMACIONES
+     ========================= */
+  
+  @keyframes parentesisPageEntry {
+    from {
+      opacity: 0;
+      transform: translateX(12px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* =========================
+     ACCESIBILIDAD
+     ========================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+    #parentesis-gift .parentesis-reader.is-changing {
+      animation: none;
+    }
+  
+    #parentesis-gift .parentesis-button,
+    #parentesis-gift .parentesis-nav-button,
+    #parentesis-gift .parentesis-dot {
+      transition: none;
+    }
+  }
+
+/* =====================================================
+   DÍA 9 · DICCIONARIO OFICIAL DE MILU
+   Estilos exclusivos
+   ===================================================== */
+
+   #milu-dictionary-gift {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+  }
+  
+  #milu-dictionary-gift[hidden],
+  #milu-dictionary-gift [hidden] {
+    display: none !important;
+  }
+  
+  /* =========================
+     LIBRO PRINCIPAL
+     ========================= */
+  
+  #milu-dictionary-gift .milu-dictionary-book {
+    position: relative;
+    overflow: hidden;
+  
+    width: 100%;
+    padding: 26px 19px 23px;
+  
+    border: 1px solid #cbbbd7;
+    border-radius: 18px;
+  
+    color: #453b4d;
+  
+    background:
+      radial-gradient(
+        ellipse at 50% 0%,
+        #f4eafa 0%,
+        transparent 55%
+      ),
+      linear-gradient(
+        155deg,
+        #fffdfd,
+        #f7f1f8
+      );
+  
+    box-shadow:
+      0 15px 35px #00000018,
+      inset 0 0 35px #a78cb019;
+  }
+  
+  /* =========================
+     ENCABEZADO
+     ========================= */
+  
+  #milu-dictionary-gift .milu-dictionary-header {
+    text-align: center;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-stamp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 9px;
+  
+    margin-bottom: 21px;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-stamp span:first-child {
+    display: grid;
+    place-items: center;
+  
+    width: 29px;
+    height: 29px;
+  
+    border: 1px solid #a994b9;
+    border-radius: 50%;
+  
+    color: #786287;
+    background: #ffffffaa;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.85rem;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-stamp span:last-child {
+    color: #907a9c;
+  
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-kicker {
+    margin: 0 0 10px;
+  
+    color: #9a83a6;
+  
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.19em;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-title {
+    margin: 0;
+  
+    color: #594664;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.75rem;
+    font-weight: normal;
+    line-height: 1.25;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-subtitle {
+    max-width: 310px;
+  
+    margin: 13px auto 0;
+  
+    color: #86768d;
+  
+    font-size: 0.82rem;
+    line-height: 1.7;
+  }
+  
+  /* =========================
+     INTRODUCCIÓN
+     ========================= */
+  
+  #milu-dictionary-gift .milu-dictionary-intro {
+    display: flex;
+    align-items: flex-start;
+  
+    gap: 11px;
+  
+    margin: 23px 0 18px;
+    padding: 14px;
+  
+    border: 1px solid #ded2e5;
+    border-radius: 11px;
+  
+    background: #ffffff9c;
+  
+    text-align: left;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-info {
+    display: grid;
+    place-items: center;
+  
+    flex: 0 0 23px;
+  
+    width: 23px;
+    height: 23px;
+  
+    border: 1px solid #baa7c8;
+    border-radius: 50%;
+  
+    color: #816b92;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    font-size: 0.85rem;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-intro p {
+    margin: 0;
+  
+    color: #716477;
+  
+    font-size: 0.82rem;
+    line-height: 1.8;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-instruction {
+    margin: 0 0 13px;
+  
+    color: #9a83a6;
+  
+    font-size: 0.72rem;
+    letter-spacing: 0.04em;
+    text-align: center;
+  }
+  
+  /* =========================
+     ENTRADAS DEL DICCIONARIO
+     ========================= */
+  
+  #milu-dictionary-gift .milu-dictionary-entries {
+    display: grid;
+  
+    grid-template-columns: 1fr;
+  
+    gap: 10px;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-entry {
+    overflow: hidden;
+  
+    border: 1px solid #ded3e5;
+    border-radius: 11px;
+  
+    background: #ffffffc9;
+  
+    box-shadow: 0 3px 10px #46334d0a;
+  
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease,
+      transform 0.2s ease;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-entry.is-open {
+    border-color: #bca6cc;
+  
+    box-shadow: 0 7px 17px #735b8517;
+  }
+  
+  /* Botón principal de cada expresión */
+  
+  #milu-dictionary-gift .milu-dictionary-trigger {
+    display: flex;
+    align-items: center;
+  
+    width: 100%;
+    min-height: 69px;
+  
+    gap: 11px;
+  
+    padding: 12px;
+  
+    border: 0;
+  
+    color: inherit;
+    background: transparent;
+  
+    text-align: left;
+  
+    cursor: pointer;
+  
+    -webkit-tap-highlight-color: transparent;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-trigger:focus-visible {
+    outline: 3px solid #bba5ca;
+    outline-offset: -4px;
+    border-radius: 10px;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-number {
+    display: grid;
+    place-items: center;
+  
+    flex: 0 0 34px;
+  
+    width: 34px;
+    height: 34px;
+  
+    border: 1px solid #e0d3e8;
+    border-radius: 50%;
+  
+    color: #927ca0;
+    background: #f7f1f9;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.76rem;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-entry-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+  
+    min-width: 0;
+  
+    gap: 5px;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-term {
+    display: block;
+  
+    color: #554461;
+  
+    font-size: 0.83rem;
+    font-weight: 700;
+    line-height: 1.5;
+  
+    overflow-wrap: anywhere;
+    white-space: pre-line;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-category {
+    display: block;
+  
+    color: #a08aaa;
+  
+    font-size: 0.59rem;
+    font-weight: 600;
+    letter-spacing: 0.11em;
+    line-height: 1.5;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-toggle {
+    display: grid;
+    place-items: center;
+  
+    flex: 0 0 27px;
+  
+    width: 27px;
+    height: 27px;
+  
+    border: 1px solid #d8c9e1;
+    border-radius: 50%;
+  
+    color: #826d91;
+    background: #faf6fc;
+  
+    font-size: 1.1rem;
+    line-height: 1;
+  
+    transition:
+      transform 0.25s ease,
+      background 0.25s ease;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-entry.is-open .milu-dictionary-toggle {
+    transform: rotate(180deg);
+  
+    color: white;
+    background: #907ba0;
+  }
+  
+  /* Definición desplegable */
+  
+  #milu-dictionary-gift .milu-dictionary-definition {
+    padding: 0 15px 15px 57px;
+  
+    animation: miluDefinitionEntry 0.25s ease both;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-meaning {
+    margin: 0;
+  
+    color: #706277;
+  
+    font-size: 0.82rem;
+    line-height: 1.85;
+  
+    text-align: left;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-date {
+    display: block;
+  
+    margin-top: 11px;
+  
+    color: #a493ad;
+  
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+  
+  /* =========================
+     PROGRESO Y CIERRE
+     ========================= */
+  
+  #milu-dictionary-gift .milu-dictionary-footer {
+    margin-top: 24px;
+    padding-top: 17px;
+  
+    border-top: 1px solid #ded3e5;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-progress-track {
+    width: 100%;
+    height: 5px;
+  
+    overflow: hidden;
+  
+    border-radius: 999px;
+  
+    background: #e9e0ed;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-progress-track span {
+    display: block;
+  
+    width: 0;
+    height: 100%;
+  
+    border-radius: inherit;
+  
+    background: linear-gradient(
+      90deg,
+      #ad94bf,
+      #80678f
+    );
+  
+    transition: width 0.35s ease;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-progress p {
+    margin: 9px 0 0;
+  
+    color: #9a83a6;
+  
+    font-size: 0.69rem;
+    font-weight: 600;
+    text-align: center;
+  }
+  
+  #milu-dictionary-gift .milu-dictionary-footer-text {
+    margin: 17px 0 0;
+  
+    color: #8b7c91;
+  
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 0.79rem;
+    font-style: italic;
+    line-height: 1.7;
+    text-align: center;
+  }
+  
+  /* =========================
+     ANIMACIONES
+     ========================= */
+  
+  @keyframes miluDefinitionEntry {
+    from {
+      opacity: 0;
+      transform: translateY(-5px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* =========================
+     RESPONSIVE
+     ========================= */
+  
+  @media (max-width: 380px) {
+  
+    #milu-dictionary-gift .milu-dictionary-book {
+      padding: 23px 13px 20px;
+    }
+  
+    #milu-dictionary-gift .milu-dictionary-term {
+      font-size: 0.78rem;
+    }
+  
+    #milu-dictionary-gift .milu-dictionary-definition {
+      padding-left: 14px;
+    }
+  
+  }
+  
+  /* =========================
+     ACCESIBILIDAD
+     ========================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+  
+    #milu-dictionary-gift .milu-dictionary-entry,
+    #milu-dictionary-gift .milu-dictionary-toggle,
+    #milu-dictionary-gift .milu-dictionary-progress-track span {
+      transition: none;
+    }
+  
+    #milu-dictionary-gift .milu-dictionary-definition {
+      animation: none;
+    }
+  
+  }
