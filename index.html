@@ -559,188 +559,215 @@ hidden
      hidden
    >
    
-     <!-- Presentación -->
+     <div id="exlibris-v2" class="exlibris-v2" hidden>
    
-     <div
-       id="exlibris-intro"
-       class="exlibris-intro"
-     >
+       <!-- Presentación -->
    
-       <p class="exlibris-kicker">
-         UN DETALLE PARA TUS LECTURAS
-       </p>
+       <div class="exlibris-v2-intro">
    
-       <div class="exlibris-book-icon" aria-hidden="true">
-         <svg viewBox="0 0 120 100">
-           <path
-             d="M60 25 C43 12 23 14 8 20 V79 C27 72 45 76 60 88 Z"
-             fill="#e6d9b7"
-             stroke="#385340"
-             stroke-width="3"
-             stroke-linejoin="round"
-           />
+         <p class="exlibris-v2-eyebrow">
+           UNA PIEZA PARA TU BIBLIOTECA
+         </p>
    
-           <path
-             d="M60 25 C77 12 97 14 112 20 V79 C93 72 75 76 60 88 Z"
-             fill="#f7eedb"
-             stroke="#385340"
-             stroke-width="3"
-             stroke-linejoin="round"
-           />
+         <h3>Un sello propio, Milu.</h3>
    
-           <path
-             d="M60 25 V88"
-             fill="none"
-             stroke="#a58a54"
-             stroke-width="2"
-           />
+         <p>
+           Porque algunos libros llevan historias entre sus páginas
+           y otros también llevan un poquito de quien los lee.
+         </p>
    
-           <path
-             d="M19 34 Q38 29 49 38 M19 45 Q38 40 49 49 M19 56 Q38 51 49 60"
-             fill="none"
-             stroke="#a58a54"
-             stroke-width="1.5"
-             stroke-linecap="round"
-           />
-   
-           <path
-             d="M71 38 Q83 29 101 34 M71 49 Q83 40 101 45 M71 60 Q83 51 101 56"
-             fill="none"
-             stroke="#a58a54"
-             stroke-width="1.5"
-             stroke-linecap="round"
-           />
-         </svg>
        </div>
    
-       <h3
-         id="exlibris-intro-title"
-         class="exlibris-intro-title"
-       ></h3>
+       <!-- Ilustración personalizada -->
+   
+       <div class="exlibris-v2-frame">
+   
+         <img
+           id="exlibris-v2-preview"
+           src="./img/Vintage Engraved Bookplate with Snoopy.png"
+           alt="Ex Libris ilustrado de Milu"
+         />
+   
+       </div>
+   
+       <p class="exlibris-v2-caption">
+         Tu biblioteca, tu sello, tus historias.
+       </p>
+   
+       <!-- Acciones -->
+   
+       <div class="exlibris-v2-actions">
+   
+         <button
+           id="exlibris-v2-download"
+           type="button"
+         >
+           Descargar mi Ex Libris
+         </button>
+   
+         <button
+           id="exlibris-v2-send"
+           type="button"
+         >
+           Enviar a mi Kindle
+         </button>
+   
+       </div>
+   
+       <p class="exlibris-v2-help">
+         Primero descarga tu imagen. Después podrás enviarla
+         a tu biblioteca Kindle desde Amazon.
+       </p>
    
        <p
-         id="exlibris-intro-message"
-         class="exlibris-intro-message"
+         id="exlibris-v2-status"
+         class="exlibris-v2-status"
+         role="status"
+         aria-live="polite"
        ></p>
    
+     </div>
+   
+   </section>
+   
+
+<!-- =================================================
+     DÍA 11 · VISITA A LA LIBRERÍA
+     ================================================= -->
+
+     <section
+     id="bookstore-gift"
+     class="bookstore-gift"
+     aria-label="Invitación a visitar una librería"
+     hidden
+   >
+   
+     <!-- Presentación -->
+   
+     <div id="bookstore-intro" class="bookstore-intro">
+   
+       <p class="bookstore-kicker">
+         UNA INVITACIÓN PENDIENTE
+       </p>
+   
+       <div class="bookstore-books" aria-hidden="true">
+   
+         <svg viewBox="0 0 180 115">
+           <path d="M22 80 L22 28 Q22 22 29 22 H48 Q55 22 55 28 V80 Z"
+             fill="#9b4651" stroke="#6c303b" stroke-width="2"/>
+           <path d="M59 80 V17 Q59 11 66 11 H84 Q91 11 91 17 V80 Z"
+             fill="#d2ae69" stroke="#987a45" stroke-width="2"/>
+           <path d="M95 80 V31 Q95 25 102 25 H121 Q128 25 128 31 V80 Z"
+             fill="#456c55" stroke="#294a38" stroke-width="2"/>
+           <path d="M132 80 V21 Q132 15 139 15 H153 Q160 15 160 21 V80 Z"
+             fill="#7c5b80" stroke="#503a53" stroke-width="2"/>
+   
+           <path d="M22 39 H55 M59 31 H91 M95 42 H128 M132 32 H160"
+             stroke="#f5e5c5" stroke-width="2" opacity=".75"/>
+   
+           <path d="M16 81 H166"
+             stroke="#c6a66b" stroke-width="3" stroke-linecap="round"/>
+   
+           <path d="M31 90 Q90 83 151 90"
+             fill="none" stroke="#c6a66b" stroke-width="2"/>
+         </svg>
+   
+       </div>
+   
+       <h3 id="bookstore-intro-title"></h3>
+   
+       <p id="bookstore-intro-message"></p>
+   
        <button
-         id="exlibris-open"
-         class="exlibris-button"
+         id="bookstore-open"
+         class="bookstore-button"
          type="button"
        >
-         Descubrir mi Ex Libris
+         Ver mi invitación
        </button>
    
      </div>
    
-     <!-- Sello personalizado -->
+     <!-- Vale -->
    
      <div
-       id="exlibris-reveal"
-       class="exlibris-reveal"
+       id="bookstore-voucher"
+       class="bookstore-voucher"
        hidden
      >
    
-       <div
-         id="exlibris-plate"
-         class="exlibris-plate"
-       >
+       <div class="bookstore-voucher-inner">
    
-         <div class="exlibris-plate-border">
+         <div class="bookstore-voucher-top">
+           <span>✦</span>
+           <p id="bookstore-voucher-label"></p>
+           <span>✦</span>
+         </div>
    
-           <p
-             id="exlibris-seal-title"
-             class="exlibris-seal-title"
-           ></p>
+         <div class="bookstore-voucher-ornament">
+           <span></span>
+         </div>
    
-           <div class="exlibris-ornament" aria-hidden="true">
-             <span></span>
-             <span></span>
-             <span></span>
-           </div>
+         <h2 id="bookstore-voucher-title"></h2>
    
-           <div class="exlibris-emblem" aria-hidden="true">
+         <div class="bookstore-voucher-icon" aria-hidden="true">
+           <svg viewBox="0 0 100 78">
+             <path
+               d="M50 20 C36 9 17 12 7 17 V66 C23 60 39 62 50 72 Z"
+               fill="#e6d9b7"
+               stroke="#385340"
+               stroke-width="2.5"
+             />
+             <path
+               d="M50 20 C64 9 83 12 93 17 V66 C77 60 61 62 50 72 Z"
+               fill="#fff4dd"
+               stroke="#385340"
+               stroke-width="2.5"
+             />
+             <path
+               d="M50 20 V72"
+               stroke="#a58a54"
+               stroke-width="2"
+             />
+             <path
+               d="M17 29 Q32 24 42 32 M17 41 Q32 36 42 44 M58 32 Q70 24 83 29 M58 44 Q70 36 83 41"
+               fill="none"
+               stroke="#a58a54"
+               stroke-width="1.5"
+               stroke-linecap="round"
+             />
+           </svg>
+         </div>
    
-             <svg viewBox="0 0 100 100">
-               <path
-                 d="M50 38 C37 27 20 29 10 34 V76 C25 70 40 73 50 84 Z"
-                 fill="#e7dcc2"
-                 stroke="#45634b"
-                 stroke-width="2"
-                 stroke-linejoin="round"
-               />
+         <p
+           id="bookstore-voucher-message"
+           class="bookstore-voucher-message"
+         ></p>
    
-               <path
-                 d="M50 38 C63 27 80 29 90 34 V76 C75 70 60 73 50 84 Z"
-                 fill="#f6eddb"
-                 stroke="#45634b"
-                 stroke-width="2"
-                 stroke-linejoin="round"
-               />
-   
-               <path
-                 d="M50 38 V84"
-                 stroke="#ad9258"
-                 stroke-width="2"
-               />
-   
-               <path
-                 d="M22 43 Q36 38 43 46 M22 54 Q36 49 43 57 M57 46 Q70 38 78 43 M57 57 Q70 49 78 54"
-                 fill="none"
-                 stroke="#ad9258"
-                 stroke-width="1.5"
-                 stroke-linecap="round"
-               />
-             </svg>
-   
-           </div>
-   
-           <h2
-             id="exlibris-owner"
-             class="exlibris-owner"
-           ></h2>
-   
-           <div class="exlibris-divider">
-             <span></span>
-           </div>
-   
-           <p
-             id="exlibris-seal-text"
-             class="exlibris-seal-text"
-           ></p>
-   
-           <p
-             id="exlibris-seal-footer"
-             class="exlibris-seal-footer"
-           ></p>
-   
+         <div class="bookstore-voucher-bottom">
+           <span></span>
+           <p id="bookstore-voucher-footer"></p>
+           <span></span>
          </div>
    
        </div>
    
-       <p class="exlibris-reveal-note">
-         Un pequeño sello para acompañar tus próximas lecturas.
-       </p>
-   
        <button
-         id="exlibris-download"
-         class="exlibris-button exlibris-download"
+         id="bookstore-back"
+         class="bookstore-back"
          type="button"
        >
-         <span aria-hidden="true">↓</span>
-         Guardar mi Ex Libris (PNG)
+         Volver a ver la invitación
        </button>
-   
-       <p class="exlibris-download-hint">
-         Puedes guardarlo, imprimirlo o conservarlo con tus archivos de lectura.
-       </p>
    
      </div>
    
    </section>
 
+   
 
 
+   
    
 <!-- REGALO ESPECIAL DE HALLOWEEN -->
 <section
