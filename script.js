@@ -738,7 +738,8 @@ function renderGift(gift) {
     "hydroflask-gift",
     "parentesis-gift",
     "milu-dictionary-gift",
-    "exlibris-gift"
+    "exlibris-gift",
+    "bookstore-gift"
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -874,6 +875,41 @@ if (isExLibris) {
 
   return;
 }
+
+
+
+
+  // DÍA 11 · LIBRERÍA
+  const bookstoreSection = document.getElementById("bookstore-gift");
+  const isBookstore = gift.type === "bookstore";
+
+  if (bookstoreSection) {
+    bookstoreSection.hidden = !isBookstore;
+  }
+
+  if (isBookstore) {
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+
+    [
+      "music-gift",
+      "puzzle-gift",
+      "exam-gift",
+      "hydroflask-gift",
+      "parentesis-gift",
+      "milu-dictionary-gift",
+      "exlibris-gift"
+    ].forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.hidden = true;
+    });
+
+    renderBookstoreGift(gift);
+    return;
+  }
+
+
+
 
 
 
@@ -1793,7 +1829,7 @@ gifts[9] = {
   introTitle: "Tu propio Ex Libris",
 
   introMessage:
-    "Me contaste que eres fan de los libros físicos, " +
+    "Se que eres fan de los libros físicos, " +
     "aunque cuando traen muchas páginas la Kindle te salva " +
     "para llevarlos a todos lados. Así que se me ocurrió " +
     "hacerte algo para tus lecturas: tu propio Ex Libris. " +
@@ -1814,6 +1850,38 @@ gifts[9] = {
 
 
 
+/* =====================================================
+   DÍA 11 · UNA VISITA A LA LIBRERÍA
+   ===================================================== */
+
+   gifts[10] = {
+    day: 11,
+    type: "bookstore",
+  
+    title: "La próxima historia la eliges tú",
+  
+    introTitle: "Tengo un plan pendiente contigo",
+  
+    introMessage:
+      "Se que eres fan de los libros físicos, así que se me ocurrió " +
+      "dejarte una invitación para una próxima visita a una librería. " +
+      "Hay algo bonito en recorrer los estantes sin saber " +
+      "con qué libro vas a terminar.",
+  
+    voucherLabel: "VALE POR UNA VISITA A LA LIBRERÍA",
+  
+    voucherTitle: "Una historia nueva",
+  
+    voucherMessage:
+      "La próxima vez que vayamos a una librería, " +
+      "tú eliges el libro que se viene contigo. " +
+      "Podemos recorrer los estantes con calma, " +
+      "mirar títulos, leer contraportadas y debatir " +
+      "cuál merece un espacio en tu colección." ,
+  
+    voucherFooter: "CANJEABLE CUANDO QUIERAS"
+  };
+  
 
 
 /* =====================================================
@@ -2527,3 +2595,229 @@ setInterval(() => {
   }
 
   
+/* =====================================================
+   DÍA 10 · EX LIBRIS V2
+   ===================================================== */
+
+function renderExLibrisGift(gift) {
+
+  const section = document.getElementById("exlibris-gift");
+  const newView = document.getElementById("exlibris-v2");
+
+  const oldIntro = document.getElementById("exlibris-intro");
+  const oldReveal = document.getElementById("exlibris-reveal");
+
+  const preview = document.getElementById("exlibris-v2-preview");
+  const downloadButton = document.getElementById("exlibris-v2-download");
+  const sendButton = document.getElementById("exlibris-v2-send");
+  const status = document.getElementById("exlibris-v2-status");
+
+  if (!section || !newView || !preview) return;
+
+  // Ocultar la versión anterior sin eliminarla.
+  if (oldIntro) oldIntro.hidden = true;
+  if (oldReveal) oldReveal.hidden = true;
+
+  newView.hidden = false;
+
+  const imagePath =
+    "./img/Vintage Engraved Bookplate with Snoopy.png";
+
+  preview.src = imagePath;
+
+  // Evitar registrar eventos duplicados.
+  downloadButton.onclick = async () => {
+
+    status.textContent = "Preparando tu Ex Libris...";
+
+    try {
+
+      const image = new Image();
+      image.src = imagePath;
+
+      await image.decode();
+
+      const canvas = document.createElement("canvas");
+
+      // Conservamos la resolución y proporción originales.
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+
+      const ctx = canvas.getContext("2d");
+
+      ctx.drawImage(
+        image,
+        0,
+        0,
+        canvas.width,
+        canvas.height
+      );
+
+      const w = canvas.width;
+      const h = canvas.height;
+
+      // Área central vacía de la ilustración.
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+
+      // Título.
+      ctx.fillStyle = "#92723c";
+      ctx.font = `bold ${w * 0.026}px Georgia`;
+
+      ctx.fillText(
+        "EX LIBRIS",
+        w * 0.5,
+        h * 0.538
+      );
+
+      // Línea ornamental.
+      ctx.strokeStyle = "#aa884b";
+      ctx.lineWidth = Math.max(1, w * 0.0015);
+
+      ctx.beginPath();
+      ctx.moveTo(w * 0.34, h * 0.557);
+      ctx.lineTo(w * 0.66, h * 0.557);
+      ctx.stroke();
+
+      // Nombre principal.
+      ctx.fillStyle = "#294a38";
+      ctx.font = `bold ${w * 0.061}px Georgia`;
+
+      ctx.fillText(
+        "MILU",
+        w * 0.5,
+        h * 0.59
+      );
+
+      // Profesión y afición.
+      ctx.fillStyle = "#80653c";
+      ctx.font = `bold ${w * 0.017}px Georgia`;
+
+      ctx.fillText(
+        "LECTORA",
+        w * 0.5,
+        h * 0.622
+      );
+
+      // Dedicatoria.
+      ctx.fillStyle = "#465442";
+      ctx.font = `italic ${w * 0.020}px Georgia`;
+
+      ctx.fillText(
+        "Este libro pertenece a la biblioteca de Milu.",
+        w * 0.5,
+        h * 0.651
+      );
+
+      // Exportar como JPG.
+      const blob = await new Promise(resolve => {
+        canvas.toBlob(resolve, "image/jpeg", 0.96);
+      });
+
+      if (!blob) {
+        throw new Error("No se pudo crear la imagen.");
+      }
+
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+
+      link.href = url;
+      link.download = gift.downloadName || "Ex-Libris-Milu.jpg";
+
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+
+      setTimeout(() => URL.revokeObjectURL(url), 3000);
+
+      status.textContent =
+        "Tu Ex Libris está listo. Ahora puedes enviarlo a tu Kindle.";
+
+    } catch (error) {
+
+      console.error("Error al generar Ex Libris:", error);
+
+      status.textContent =
+        "No se pudo generar la imagen. Comprueba que el archivo esté en la carpeta img.";
+
+    }
+  };
+
+  // Abrir Send to Kindle.
+  sendButton.onclick = () => {
+
+    window.open(
+      "https://www.amazon.com/sendtokindle",
+      "_blank",
+      "noopener,noreferrer"
+    );
+
+    status.textContent =
+      "En Amazon, selecciona el JPG descargado y activa «Añadir a tu biblioteca» antes de enviarlo.";
+
+  };
+
+}
+
+
+
+
+/* =====================================================
+   DÍA 11 · RENDERIZAR INVITACIÓN A LIBRERÍA
+   ===================================================== */
+
+   function renderBookstoreGift(gift) {
+
+    const intro = document.getElementById("bookstore-intro");
+    const introTitle = document.getElementById("bookstore-intro-title");
+    const introMessage = document.getElementById("bookstore-intro-message");
+    const openButton = document.getElementById("bookstore-open");
+  
+    const voucher = document.getElementById("bookstore-voucher");
+    const voucherLabel = document.getElementById("bookstore-voucher-label");
+    const voucherTitle = document.getElementById("bookstore-voucher-title");
+    const voucherMessage = document.getElementById("bookstore-voucher-message");
+    const voucherFooter = document.getElementById("bookstore-voucher-footer");
+    const backButton = document.getElementById("bookstore-back");
+  
+    if (
+      !intro ||
+      !introTitle ||
+      !introMessage ||
+      !openButton ||
+      !voucher ||
+      !voucherLabel ||
+      !voucherTitle ||
+      !voucherMessage ||
+      !voucherFooter ||
+      !backButton
+    ) {
+      return;
+    }
+  
+    // Volver siempre al inicio cuando se abre el día.
+    intro.hidden = false;
+    voucher.hidden = true;
+  
+    introTitle.textContent = gift.introTitle;
+    introMessage.textContent = gift.introMessage;
+  
+    voucherLabel.textContent = gift.voucherLabel;
+    voucherTitle.textContent = gift.voucherTitle;
+    voucherMessage.textContent = gift.voucherMessage;
+    voucherFooter.textContent = gift.voucherFooter;
+  
+    openButton.onclick = () => {
+      intro.hidden = true;
+      voucher.hidden = false;
+    };
+  
+    backButton.onclick = () => {
+      voucher.hidden = true;
+      intro.hidden = false;
+    };
+  
+  }
+
+  
+
