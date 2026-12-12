@@ -8,7 +8,7 @@ const YEAR = 2026;
 
 // true: abre todos los sobres para probar.
 // false: respeta las fechas y comprueba la hora.
-const PREVIEW_MODE = true; //defecto en false
+const PREVIEW_MODE = false; //defecto en false
 
 // Horario interno de apertura.
 const TIME_OFFSET = "-05:00";
