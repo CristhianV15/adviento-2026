@@ -8,7 +8,7 @@ const YEAR = 2026;
 
 // true: abre todos los sobres para probar.
 // false: respeta las fechas y comprueba la hora.
-const PREVIEW_MODE = false; //defecto en false
+const PREVIEW_MODE = true; //defecto en false
 
 // Horario interno de apertura.
 const TIME_OFFSET = "-05:00";
@@ -740,7 +740,8 @@ function renderGift(gift) {
     "milu-dictionary-gift",
     "exlibris-gift",
     "bookstore-gift",
-    "reading-gift"
+    "reading-gift",
+    "switch-pvz-gift"
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -949,7 +950,36 @@ if (isExLibris) {
 
 
 
+  // DÍA 14 · PLANTS VS. ZOMBIES
+  const switchPvzSection = document.getElementById("switch-pvz-gift");
+  const isSwitchPvZ = gift.type === "switchPvZ";
 
+  if (switchPvzSection) {
+    switchPvzSection.hidden = !isSwitchPvZ;
+  }
+
+  if (isSwitchPvZ) {
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+
+    [
+      "music-gift",
+      "puzzle-gift",
+      "exam-gift",
+      "hydroflask-gift",
+      "parentesis-gift",
+      "milu-dictionary-gift",
+      "exlibris-gift",
+      "bookstore-gift",
+      "reading-gift"
+    ].forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.hidden = true;
+    });
+
+    renderSwitchPvZGift(gift);
+    return;
+  }
 
 
 
@@ -1958,7 +1988,26 @@ gifts[11] = {
   invitationFooter: "SIN PRISA"
 };
 
+/* =====================================================
+   DÍA 13 · PLANTS VS. ZOMBIES · EDICIÓN SWITCH
+   ===================================================== */
 
+   gifts[12] = {
+    day: 13,
+    type: "switchPvZ",
+  
+    title: "Una partida a la antigua",
+  
+    introTitle: "¿Una partidita, Milu?",
+  
+    introMessage:
+      "Me acorde del plantas vs zombies, así que preparé " +
+      "una pequeña versión inspirada en ese clásico, " +
+      "con controles al estilo de tu Nintendo Switch. " ,
+  
+    gameTitle: "PLANTS VS. ZOMBIES",
+    gameSubtitle: "CONTROLES ESTILO SWITCH"
+  };
 
 
 /* =====================================================
@@ -2955,3 +3004,1193 @@ function renderReadingGift(gift) {
   };
 
 }
+
+
+/* =====================================================
+   DÍA 14 · PLANTS VS. ZOMBIES · RENDERIZADO
+   ===================================================== */
+
+   function renderSwitchPvZGift(gift) {
+
+    const section = document.getElementById("switch-pvz-gift");
+    const intro = document.getElementById("switch-pvz-intro");
+    const introTitle = document.getElementById("switch-pvz-intro-title");
+    const introMessage = document.getElementById("switch-pvz-intro-message");
+    const startButton = document.getElementById("switch-pvz-start");
+  
+    const game = document.getElementById("switch-pvz-game");
+    const gameTitle = document.getElementById("switch-pvz-game-title");
+    const gameSubtitle = document.getElementById("switch-pvz-game-subtitle");
+  
+    const canvas = document.getElementById("switch-pvz-canvas");
+    const message = document.getElementById("switch-pvz-message");
+  
+    const sunCount = document.getElementById("switch-pvz-sun-count");
+    const zombieCount = document.getElementById("switch-pvz-zombie-count");
+  
+    const pauseButton = document.getElementById("switch-pvz-pause");
+    const result = document.getElementById("switch-pvz-result");
+    const resultTitle = document.getElementById("switch-pvz-result-title");
+    const resultMessage = document.getElementById("switch-pvz-result-message");
+    const restartButton = document.getElementById("switch-pvz-restart");
+  
+    const seedButtons = document.querySelectorAll(
+      "#switch-pvz-gift [data-plant]"
+    );
+  
+    const controlButtons = document.querySelectorAll(
+      "#switch-pvz-gift [data-action]"
+    );
+  
+    if (
+      !section ||
+      !intro ||
+      !introTitle ||
+      !introMessage ||
+      !startButton ||
+      !game ||
+      !canvas ||
+      !message ||
+      !sunCount ||
+      !zombieCount ||
+      !pauseButton ||
+      !result ||
+      !resultTitle ||
+      !resultMessage ||
+      !restartButton
+    ) {
+      return;
+    }
+  
+    const ctx = canvas.getContext("2d");
+  
+    if (!ctx) {
+      return;
+    }
+  
+    const ROWS = 5;
+    const COLS = 8;
+    const TOTAL_ZOMBIES = 7;
+  
+    const BOARD_X = 90;
+    const BOARD_Y = 86;
+    const CELL_W = 82;
+    const CELL_H = 70;
+  
+    const PLANTS = ["peashooter", "sunflower", "wallnut"];
+  
+    const PLANT_INFO = {
+      peashooter: {
+        name: "Lanzaguisantes",
+        cost: 100
+      },
+      sunflower: {
+        name: "Girasol",
+        cost: 50
+      },
+      wallnut: {
+        name: "Nuez",
+        cost: 75
+      }
+    };
+  
+    let timer = null;
+    let state = null;
+  
+    introTitle.textContent = gift.introTitle;
+    introMessage.textContent = gift.introMessage;
+  
+    gameTitle.textContent = gift.gameTitle;
+    gameSubtitle.textContent = gift.gameSubtitle;
+  
+    intro.hidden = false;
+    game.hidden = true;
+    result.hidden = true;
+  
+    if (timer) {
+      clearInterval(timer);
+      timer = null;
+    }
+  
+  
+    /* =================================================
+       ESTADO INICIAL
+       ================================================= */
+  
+    function createGameState() {
+  
+      return {
+        plants: Array.from(
+          { length: ROWS },
+          () => Array(COLS).fill(null)
+        ),
+  
+        zombies: [],
+        bullets: [],
+        suns: [],
+  
+        selectedPlant: "peashooter",
+  
+        cursor: {
+          row: 2,
+          col: 3
+        },
+  
+        sunsAvailable: 200,
+        spawned: 0,
+        kills: 0,
+  
+        elapsed: 0,
+        nextSpawn: 1800,
+        nextSkySun: 4200,
+  
+        paused: false,
+        ended: false
+      };
+    }
+  
+  
+    /* =================================================
+       MENSAJES Y HUD
+       ================================================= */
+  
+    function setMessage(text) {
+      message.textContent = text;
+    }
+  
+  
+    function updateHud() {
+  
+      if (!state) return;
+  
+      sunCount.textContent = state.sunsAvailable;
+      zombieCount.textContent =
+        `${state.kills} / ${TOTAL_ZOMBIES}`;
+  
+      pauseButton.textContent = state.paused
+        ? "CONTINUAR"
+        : "PAUSA";
+    }
+  
+  
+    function updateSeedButtons() {
+  
+      seedButtons.forEach(button => {
+  
+        const selected =
+          state &&
+          button.dataset.plant === state.selectedPlant;
+  
+        button.classList.toggle("is-selected", Boolean(selected));
+  
+        button.setAttribute(
+          "aria-pressed",
+          selected ? "true" : "false"
+        );
+  
+      });
+    }
+  
+  
+    function selectPlant(type) {
+  
+      if (!state || !PLANT_INFO[type]) return;
+  
+      state.selectedPlant = type;
+  
+      updateSeedButtons();
+  
+      setMessage(
+        `${PLANT_INFO[type].name} seleccionado. ` +
+        `Necesitas ${PLANT_INFO[type].cost} soles.`
+      );
+    }
+  
+  
+    /* =================================================
+       PLANTAR Y RETIRAR
+       ================================================= */
+  
+    function placePlant() {
+  
+      if (!state || state.paused || state.ended) return;
+  
+      const { row, col } = state.cursor;
+  
+      if (state.plants[row][col]) {
+        setMessage("Ya hay una planta en esa casilla.");
+        return;
+      }
+  
+      const info = PLANT_INFO[state.selectedPlant];
+  
+      if (state.sunsAvailable < info.cost) {
+        setMessage("Todavía no tienes suficientes soles.");
+        return;
+      }
+  
+      state.sunsAvailable -= info.cost;
+  
+      state.plants[row][col] = {
+        type: state.selectedPlant,
+        hp: state.selectedPlant === "wallnut" ? 18 : 5,
+        cooldown: 500,
+        nextSun: state.elapsed + 5500,
+        attackClock: 0
+      };
+  
+      setMessage(`${info.name} colocado.`);
+  
+      updateHud();
+      draw();
+    }
+  
+  
+    function removePlant() {
+  
+      if (!state || state.paused || state.ended) return;
+  
+      const { row, col } = state.cursor;
+  
+      if (!state.plants[row][col]) {
+        setMessage("No hay ninguna planta en esa casilla.");
+        return;
+      }
+  
+      state.plants[row][col] = null;
+  
+      setMessage("Planta retirada.");
+  
+      draw();
+    }
+  
+  
+    /* =================================================
+       RECOGER SOLES
+       ================================================= */
+  
+    function collectSuns() {
+  
+      if (!state || state.paused || state.ended) return;
+  
+      if (state.suns.length === 0) {
+        setMessage("Todavía no hay soles para recoger.");
+        return;
+      }
+  
+      const collected = state.suns.length;
+  
+      state.sunsAvailable += collected * 25;
+      state.suns = [];
+  
+      setMessage(`Recogiste ${collected * 25} soles.`);
+  
+      updateHud();
+      draw();
+    }
+  
+  
+    function collectOneSun(index) {
+  
+      if (!state || state.paused || state.ended) return;
+  
+      state.sunsAvailable += 25;
+      state.suns.splice(index, 1);
+  
+      setMessage("¡Un sol más para tu jardín!");
+  
+      updateHud();
+      draw();
+    }
+  
+  
+    /* =================================================
+       MOVIMIENTO DEL CURSOR
+       ================================================= */
+  
+    function moveCursor(direction) {
+  
+      if (!state || state.paused || state.ended) return;
+  
+      if (direction === "up") {
+        state.cursor.row = Math.max(0, state.cursor.row - 1);
+      }
+  
+      if (direction === "down") {
+        state.cursor.row = Math.min(ROWS - 1, state.cursor.row + 1);
+      }
+  
+      if (direction === "left") {
+        state.cursor.col = Math.max(0, state.cursor.col - 1);
+      }
+  
+      if (direction === "right") {
+        state.cursor.col = Math.min(COLS - 1, state.cursor.col + 1);
+      }
+  
+      draw();
+    }
+  
+  
+    function cyclePlant(direction) {
+  
+      if (!state || state.paused || state.ended) return;
+  
+      let index = PLANTS.indexOf(state.selectedPlant);
+  
+      index = (
+        index + direction + PLANTS.length
+      ) % PLANTS.length;
+  
+      selectPlant(PLANTS[index]);
+    }
+  
+  
+    /* =================================================
+       ACCIONES DEL CONTROL
+       ================================================= */
+  
+    function performAction(action) {
+  
+      if (action === "up" ||
+          action === "down" ||
+          action === "left" ||
+          action === "right") {
+  
+        moveCursor(action);
+        return;
+      }
+  
+      if (action === "place") {
+        placePlant();
+        return;
+      }
+  
+      if (action === "shovel") {
+        removePlant();
+        return;
+      }
+  
+      if (action === "collect") {
+        collectSuns();
+        return;
+      }
+  
+      if (action === "select-prev") {
+        cyclePlant(-1);
+        return;
+      }
+  
+      if (action === "select-next") {
+        cyclePlant(1);
+        return;
+      }
+  
+      if (action === "pause") {
+        togglePause();
+      }
+    }
+  
+  
+    /* =================================================
+       PAUSA
+       ================================================= */
+  
+    function togglePause() {
+  
+      if (!state || state.ended) return;
+  
+      state.paused = !state.paused;
+  
+      if (state.paused) {
+        setMessage("Partida en pausa.");
+      } else {
+        setMessage("¡El jardín te necesita!");
+      }
+  
+      updateHud();
+      draw();
+    }
+  
+  
+    /* =================================================
+       CREAR ZOMBIS Y SOLES
+       ================================================= */
+  
+    function spawnZombie() {
+  
+      const row = Math.floor(Math.random() * ROWS);
+  
+      state.zombies.push({
+        row,
+        x: 8.15,
+        hp: 3,
+        speed: 0.00022,
+        attackClock: 0
+      });
+  
+      state.spawned++;
+      updateHud();
+    }
+  
+  
+    function spawnSkySun() {
+  
+      const col = Math.floor(Math.random() * COLS);
+  
+      state.suns.push({
+        x: BOARD_X + col * CELL_W + CELL_W / 2,
+        y: 15,
+        targetY: BOARD_Y + 45 + Math.random() * 180,
+        ttl: 12000
+      });
+    }
+  
+  
+    function spawnPlantSun(row, col) {
+  
+      state.suns.push({
+        x: BOARD_X + col * CELL_W + CELL_W / 2,
+        y: BOARD_Y + row * CELL_H + CELL_H / 2,
+        targetY: BOARD_Y + row * CELL_H + CELL_H / 2,
+        ttl: 12000
+      });
+    }
+  
+  
+    /* =================================================
+       DISPAROS
+       ================================================= */
+  
+    function updatePlants(delta) {
+  
+      for (let row = 0; row < ROWS; row++) {
+  
+        for (let col = 0; col < COLS; col++) {
+  
+          const plant = state.plants[row][col];
+  
+          if (!plant) continue;
+  
+          plant.cooldown -= delta;
+  
+          if (
+            plant.type === "sunflower" &&
+            state.elapsed >= plant.nextSun
+          ) {
+            spawnPlantSun(row, col);
+            plant.nextSun = state.elapsed + 7000;
+          }
+  
+          if (plant.type !== "peashooter") continue;
+  
+          const enemyAhead = state.zombies.some(zombie =>
+            zombie.row === row &&
+            zombie.x > col + 0.35
+          );
+  
+          if (enemyAhead && plant.cooldown <= 0) {
+  
+            state.bullets.push({
+              row,
+              x: col + 0.65
+            });
+  
+            plant.cooldown = 1450;
+          }
+        }
+      }
+    }
+  
+  
+    function updateBullets(delta) {
+  
+      for (let i = state.bullets.length - 1; i >= 0; i--) {
+  
+        const bullet = state.bullets[i];
+  
+        bullet.x += 0.0016 * delta;
+  
+        const zombieIndex = state.zombies.findIndex(zombie =>
+          zombie.row === bullet.row &&
+          bullet.x >= zombie.x - 0.25 &&
+          bullet.x <= zombie.x + 0.35
+        );
+  
+        if (zombieIndex !== -1) {
+  
+          const zombie = state.zombies[zombieIndex];
+  
+          zombie.hp--;
+  
+          state.bullets.splice(i, 1);
+  
+          if (zombie.hp <= 0) {
+            state.zombies.splice(zombieIndex, 1);
+            state.kills++;
+            updateHud();
+          }
+  
+          continue;
+        }
+  
+        if (bullet.x > COLS + 0.5) {
+          state.bullets.splice(i, 1);
+        }
+      }
+    }
+  
+  
+    /* =================================================
+       MOVIMIENTO Y ATAQUE DE ZOMBIS
+       ================================================= */
+  
+    function updateZombies(delta) {
+  
+      for (let i = state.zombies.length - 1; i >= 0; i--) {
+  
+        const zombie = state.zombies[i];
+  
+        let blockingPlant = null;
+  
+        for (let col = 0; col < COLS; col++) {
+  
+          const plant = state.plants[zombie.row][col];
+  
+          if (
+            plant &&
+            zombie.x <= col + 0.68 &&
+            zombie.x >= col - 0.25
+          ) {
+            blockingPlant = plant;
+            break;
+          }
+        }
+  
+        if (blockingPlant) {
+  
+          zombie.attackClock += delta;
+  
+          if (zombie.attackClock >= 1000) {
+  
+            blockingPlant.hp--;
+            zombie.attackClock = 0;
+  
+            if (blockingPlant.hp <= 0) {
+  
+              const col = state.plants[zombie.row].indexOf(
+                blockingPlant
+              );
+  
+              if (col !== -1) {
+                state.plants[zombie.row][col] = null;
+              }
+            }
+          }
+  
+        } else {
+  
+          zombie.x -= zombie.speed * delta;
+        }
+  
+        if (zombie.x < -0.3) {
+          finishGame(false);
+          return;
+        }
+      }
+    }
+  
+  
+    /* =================================================
+       ACTUALIZACIÓN DE SOLES
+       ================================================= */
+  
+    function updateSuns(delta) {
+  
+      for (let i = state.suns.length - 1; i >= 0; i--) {
+  
+        const sun = state.suns[i];
+  
+        if (sun.y < sun.targetY) {
+          sun.y = Math.min(
+            sun.targetY,
+            sun.y + delta * 0.035
+          );
+        }
+  
+        sun.ttl -= delta;
+  
+        if (sun.ttl <= 0) {
+          state.suns.splice(i, 1);
+        }
+      }
+    }
+  
+  
+    /* =================================================
+       CICLO PRINCIPAL
+       ================================================= */
+  
+    function tick() {
+  
+      if (section.hidden) {
+  
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+  
+        return;
+      }
+  
+      if (!state || state.paused || state.ended) return;
+  
+      const delta = 50;
+  
+      state.elapsed += delta;
+  
+      if (
+        state.spawned < TOTAL_ZOMBIES &&
+        state.elapsed >= state.nextSpawn
+      ) {
+        spawnZombie();
+        state.nextSpawn += 6200;
+      }
+  
+      if (state.elapsed >= state.nextSkySun) {
+        spawnSkySun();
+        state.nextSkySun += 5200;
+      }
+  
+      updatePlants(delta);
+      updateBullets(delta);
+      updateZombies(delta);
+      updateSuns(delta);
+  
+      if (
+        state.spawned === TOTAL_ZOMBIES &&
+        state.zombies.length === 0
+      ) {
+        finishGame(true);
+        return;
+      }
+  
+      draw();
+      updateHud();
+    }
+  
+  
+    /* =================================================
+       FINAL DE PARTIDA
+       ================================================= */
+  
+    function finishGame(won) {
+  
+      if (!state || state.ended) return;
+  
+      state.ended = true;
+  
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+  
+      result.hidden = false;
+  
+      if (won) {
+  
+        resultTitle.textContent = "¡JARDÍN A SALVO!";
+  
+        resultMessage.textContent =
+          "¡Lo lograste, Milu!, #NuncaDude ";
+  
+      } else {
+  
+        resultTitle.textContent = "¡LOS ZOMBIS LLEGARON!";
+  
+        resultMessage.textContent =
+          "Esta vez llegaron hasta el jardín. " +
+          "Pero siempre se puede intentar una revancha.";
+      }
+  
+      updateHud();
+    }
+  
+  
+    /* =================================================
+       DIBUJO DEL TABLERO
+       ================================================= */
+  
+    function drawCircle(x, y, radius, color) {
+  
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+  
+  
+    function drawSun(sun) {
+  
+      const rays = 10;
+  
+      ctx.save();
+  
+      ctx.strokeStyle = "#ffe48a";
+      ctx.lineWidth = 4;
+  
+      for (let i = 0; i < rays; i++) {
+  
+        const angle = (
+          Math.PI * 2 * i
+        ) / rays;
+  
+        const x1 = sun.x + Math.cos(angle) * 12;
+        const y1 = sun.y + Math.sin(angle) * 12;
+  
+        const x2 = sun.x + Math.cos(angle) * 19;
+        const y2 = sun.y + Math.sin(angle) * 19;
+  
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+  
+      drawCircle(sun.x, sun.y, 12, "#ffd84e");
+      drawCircle(sun.x, sun.y, 7, "#fff4aa");
+  
+      ctx.restore();
+    }
+  
+  
+    function drawSunflower(x, y) {
+  
+      ctx.save();
+  
+      for (let i = 0; i < 10; i++) {
+  
+        const angle = (Math.PI * 2 * i) / 10;
+  
+        drawCircle(
+          x + Math.cos(angle) * 17,
+          y - 8 + Math.sin(angle) * 17,
+          9,
+          "#f8c747"
+        );
+      }
+  
+      drawCircle(x, y - 8, 14, "#75411f");
+      drawCircle(x - 5, y - 10, 2.5, "#fff4dd");
+      drawCircle(x + 5, y - 10, 2.5, "#fff4dd");
+  
+      ctx.strokeStyle = "#326b3d";
+      ctx.lineWidth = 7;
+      ctx.beginPath();
+      ctx.moveTo(x, y + 5);
+      ctx.lineTo(x, y + 30);
+      ctx.stroke();
+  
+      ctx.fillStyle = "#43874c";
+      ctx.beginPath();
+      ctx.ellipse(x - 12, y + 20, 13, 6, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+  
+      ctx.beginPath();
+      ctx.ellipse(x + 12, y + 20, 13, 6, 0.5, 0, Math.PI * 2);
+      ctx.fill();
+  
+      ctx.restore();
+    }
+  
+  
+    function drawPeashooter(x, y) {
+  
+      ctx.save();
+  
+      ctx.strokeStyle = "#347747";
+      ctx.lineWidth = 8;
+  
+      ctx.beginPath();
+      ctx.moveTo(x, y + 6);
+      ctx.lineTo(x - 2, y + 30);
+      ctx.stroke();
+  
+      ctx.fillStyle = "#4d9a50";
+  
+      ctx.beginPath();
+      ctx.ellipse(x - 12, y + 20, 15, 7, -0.4, 0, Math.PI * 2);
+      ctx.fill();
+  
+      ctx.beginPath();
+      ctx.ellipse(x + 9, y + 22, 14, 7, 0.4, 0, Math.PI * 2);
+      ctx.fill();
+  
+      drawCircle(x - 3, y - 3, 20, "#64ad58");
+      drawCircle(x + 15, y - 7, 10, "#4d934d");
+  
+      ctx.fillStyle = "#397c43";
+      ctx.beginPath();
+      ctx.ellipse(x + 21, y - 7, 12, 8, 0, 0, Math.PI * 2);
+      ctx.fill();
+  
+      drawCircle(x - 9, y - 9, 3, "#ffffff");
+      drawCircle(x - 8, y - 9, 1.5, "#263d2a");
+  
+      ctx.restore();
+    }
+  
+  
+    function drawWallnut(x, y) {
+  
+      ctx.save();
+  
+      ctx.fillStyle = "#9a6436";
+      ctx.beginPath();
+      ctx.ellipse(x, y + 4, 23, 30, 0, 0, Math.PI * 2);
+      ctx.fill();
+  
+      ctx.strokeStyle = "#704323";
+      ctx.lineWidth = 2;
+  
+      ctx.beginPath();
+      ctx.moveTo(x - 9, y - 13);
+      ctx.lineTo(x - 3, y - 4);
+      ctx.lineTo(x - 8, y + 5);
+      ctx.stroke();
+  
+      ctx.beginPath();
+      ctx.moveTo(x + 9, y + 10);
+      ctx.lineTo(x + 2, y + 19);
+      ctx.stroke();
+  
+      drawCircle(x - 8, y - 5, 3, "#fff4dd");
+      drawCircle(x + 7, y - 5, 3, "#fff4dd");
+  
+      drawCircle(x - 8, y - 5, 1.5, "#263d2a");
+      drawCircle(x + 7, y - 5, 1.5, "#263d2a");
+  
+      ctx.restore();
+    }
+  
+  
+    function drawZombie(zombie) {
+  
+      const x = BOARD_X + zombie.x * CELL_W;
+      const y = BOARD_Y + zombie.row * CELL_H + CELL_H / 2;
+  
+      ctx.save();
+  
+      ctx.fillStyle = "#394c3f";
+      ctx.fillRect(x - 14, y + 7, 28, 29);
+  
+      ctx.fillStyle = "#7d9c63";
+      ctx.beginPath();
+      ctx.ellipse(x, y - 10, 18, 22, 0, 0, Math.PI * 2);
+      ctx.fill();
+  
+      ctx.fillStyle = "#6f8254";
+      ctx.fillRect(x - 16, y - 29, 29, 7);
+  
+      drawCircle(x - 6, y - 12, 3.5, "#fff4dd");
+      drawCircle(x + 7, y - 12, 3.5, "#fff4dd");
+  
+      drawCircle(x - 5, y - 12, 1.8, "#222222");
+      drawCircle(x + 8, y - 12, 1.8, "#222222");
+  
+      ctx.strokeStyle = "#394c3f";
+      ctx.lineWidth = 5;
+  
+      ctx.beginPath();
+      ctx.moveTo(x - 12, y + 12);
+      ctx.lineTo(x - 23, y + 20);
+      ctx.stroke();
+  
+      ctx.beginPath();
+      ctx.moveTo(x + 12, y + 12);
+      ctx.lineTo(x + 23, y + 20);
+      ctx.stroke();
+  
+      ctx.restore();
+    }
+  
+  
+    function draw() {
+  
+      if (!state) return;
+  
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+  
+      ctx.fillStyle = "#173d2c";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+  
+      // Tablero de césped.
+  
+      for (let row = 0; row < ROWS; row++) {
+  
+        for (let col = 0; col < COLS; col++) {
+  
+          const x = BOARD_X + col * CELL_W;
+          const y = BOARD_Y + row * CELL_H;
+  
+          ctx.fillStyle = (
+            (row + col) % 2 === 0
+              ? "#77ad55"
+              : "#6b9f4b"
+          );
+  
+          ctx.fillRect(x, y, CELL_W, CELL_H);
+  
+          ctx.strokeStyle = "rgba(24, 65, 38, 0.22)";
+          ctx.lineWidth = 1;
+          ctx.strokeRect(x, y, CELL_W, CELL_H);
+  
+          const plant = state.plants[row][col];
+  
+          if (plant) {
+  
+            const centerX = x + CELL_W / 2;
+            const centerY = y + CELL_H / 2;
+  
+            if (plant.type === "sunflower") {
+              drawSunflower(centerX, centerY);
+            }
+  
+            if (plant.type === "peashooter") {
+              drawPeashooter(centerX, centerY);
+            }
+  
+            if (plant.type === "wallnut") {
+              drawWallnut(centerX, centerY);
+            }
+          }
+        }
+      }
+  
+  
+      // Soles disponibles en el tablero.
+  
+      state.suns.forEach(drawSun);
+  
+  
+      // Proyectiles.
+  
+      state.bullets.forEach(bullet => {
+  
+        const x = BOARD_X + bullet.x * CELL_W;
+        const y =
+          BOARD_Y +
+          bullet.row * CELL_H +
+          CELL_H / 2 - 7;
+  
+        drawCircle(x, y, 7, "#4eac43");
+        drawCircle(x - 2, y - 2, 2, "#c7f39e");
+      });
+  
+  
+      // Zombis.
+  
+      state.zombies.forEach(drawZombie);
+  
+  
+      // Cursor de selección.
+  
+      const cursorX = BOARD_X + state.cursor.col * CELL_W;
+      const cursorY = BOARD_Y + state.cursor.row * CELL_H;
+  
+      ctx.strokeStyle = "#ffe18a";
+      ctx.lineWidth = 4;
+      ctx.setLineDash([7, 5]);
+  
+      ctx.strokeRect(
+        cursorX + 3,
+        cursorY + 3,
+        CELL_W - 6,
+        CELL_H - 6
+      );
+  
+      ctx.setLineDash([]);
+  
+      // Borde del jardín.
+  
+      ctx.strokeStyle = "#d4bd77";
+      ctx.lineWidth = 5;
+  
+      ctx.strokeRect(
+        BOARD_X - 3,
+        BOARD_Y - 3,
+        COLS * CELL_W + 6,
+        ROWS * CELL_H + 6
+      );
+    }
+  
+  
+    /* =================================================
+       CLIC O TOQUE SOBRE EL TABLERO
+       ================================================= */
+  
+    canvas.onclick = event => {
+  
+      if (!state || state.paused || state.ended) return;
+  
+      const rect = canvas.getBoundingClientRect();
+  
+      const x =
+        (event.clientX - rect.left) *
+        (canvas.width / rect.width);
+  
+      const y =
+        (event.clientY - rect.top) *
+        (canvas.height / rect.height);
+  
+  
+      // Primero comprobar si se pulsó un sol.
+  
+      for (let i = state.suns.length - 1; i >= 0; i--) {
+  
+        const sun = state.suns[i];
+  
+        const distance = Math.hypot(
+          x - sun.x,
+          y - sun.y
+        );
+  
+        if (distance < 26) {
+          collectOneSun(i);
+          return;
+        }
+      }
+  
+  
+      // Si no fue un sol, comprobar la casilla.
+  
+      const col = Math.floor((x - BOARD_X) / CELL_W);
+      const row = Math.floor((y - BOARD_Y) / CELL_H);
+  
+      if (
+        row >= 0 &&
+        row < ROWS &&
+        col >= 0 &&
+        col < COLS
+      ) {
+        state.cursor.row = row;
+        state.cursor.col = col;
+  
+        placePlant();
+      }
+    };
+  
+  
+    /* =================================================
+       INICIALIZAR PARTIDA
+       ================================================= */
+  
+    function initGame() {
+  
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+  
+      state = createGameState();
+  
+      result.hidden = true;
+      pauseButton.textContent = "PAUSA";
+  
+      selectPlant("peashooter");
+  
+      setMessage(
+        "Planta tus defensas. Recoge los soles y no dejes " +
+        "que los zombis lleguen al otro lado."
+      );
+  
+      updateHud();
+      updateSeedButtons();
+      draw();
+  
+      timer = setInterval(tick, 50);
+  
+      game.focus();
+    }
+  
+  
+    /* =================================================
+       EVENTOS DE BOTONES
+       ================================================= */
+  
+    startButton.onclick = () => {
+  
+      intro.hidden = true;
+      game.hidden = false;
+  
+      initGame();
+    };
+  
+  
+    restartButton.onclick = () => {
+      initGame();
+    };
+  
+  
+    pauseButton.onclick = () => {
+      performAction("pause");
+    };
+  
+  
+    seedButtons.forEach(button => {
+  
+      button.onclick = () => {
+        selectPlant(button.dataset.plant);
+      };
+  
+    });
+  
+  
+    controlButtons.forEach(button => {
+  
+      button.onclick = () => {
+        performAction(button.dataset.action);
+      };
+  
+    });
+  
+  
+    /* =================================================
+       TECLADO
+       ================================================= */
+  
+    game.onkeydown = event => {
+  
+      const key = event.key.toLowerCase();
+  
+      const keyActions = {
+        arrowup: "up",
+        arrowdown: "down",
+        arrowleft: "left",
+        arrowright: "right",
+  
+        enter: "place",
+        " ": "place",
+        a: "place",
+  
+        backspace: "shovel",
+        b: "shovel",
+  
+        x: "collect",
+  
+        q: "select-prev",
+        e: "select-next",
+  
+        p: "pause",
+        escape: "pause"
+      };
+  
+      const action = keyActions[key];
+  
+      if (action) {
+        event.preventDefault();
+        performAction(action);
+      }
+    };
+  
+  }
