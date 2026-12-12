@@ -1042,6 +1042,262 @@ hidden
 
 
 
+
+
+
+
+
+
+   <!-- =====================================================
+     DÍA 14 · PLANTS VS. ZOMBIES · EDICIÓN SWITCH
+     ===================================================== -->
+
+<section
+id="switch-pvz-gift"
+class="switch-pvz-gift"
+aria-label="Plants vs. Zombies, edición especial"
+hidden
+>
+
+<!-- INTRODUCCIÓN -->
+
+<div id="switch-pvz-intro" class="switch-pvz-intro">
+
+  <p class="switch-pvz-eyebrow">
+    DÍA 13 · MODO CLÁSICO
+  </p>
+
+  <h2 id="switch-pvz-intro-title">
+    ¿Una partidita, Milu?
+  </h2>
+
+  <p id="switch-pvz-intro-message"></p>
+
+  <p class="switch-pvz-intro-note">
+    Con mucho cariño para ti, Milu
+  </p>
+
+  <button
+    type="button"
+    id="switch-pvz-start"
+    class="switch-pvz-main-button"
+  >
+    Entrar al jardín
+  </button>
+
+</div>
+
+
+<!-- JUEGO -->
+
+<div
+  id="switch-pvz-game"
+  class="switch-pvz-game"
+  tabindex="0"
+  hidden
+>
+
+  <div class="switch-pvz-game-header">
+
+    <div>
+      <p class="switch-pvz-eyebrow">
+        EDICIÓN CLÁSICA
+      </p>
+
+      <h2 id="switch-pvz-game-title">
+        PLANTS VS. ZOMBIES
+      </h2>
+
+      <p id="switch-pvz-game-subtitle">
+        CONTROLES ESTILO SWITCH
+      </p>
+    </div>
+
+    <div class="switch-pvz-hud">
+
+      <div class="switch-pvz-hud-item">
+        <span class="switch-pvz-hud-label">SOLES</span>
+        <strong id="switch-pvz-sun-count">150</strong>
+      </div>
+
+      <div class="switch-pvz-hud-item">
+        <span class="switch-pvz-hud-label">ZOMBIS</span>
+        <strong id="switch-pvz-zombie-count">0 / 7</strong>
+      </div>
+
+      <button
+        type="button"
+        id="switch-pvz-pause"
+        class="switch-pvz-pause-button"
+      >
+        PAUSA
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- PLANTAS DISPONIBLES -->
+
+  <div class="switch-pvz-seed-bank">
+
+    <button
+      type="button"
+      class="switch-pvz-seed is-selected"
+      data-plant="peashooter"
+      aria-pressed="true"
+    >
+      <span class="switch-pvz-seed-art switch-pvz-seed-pea"></span>
+      <span class="switch-pvz-seed-name">Lanzaguisantes</span>
+      <strong>100</strong>
+    </button>
+
+    <button
+      type="button"
+      class="switch-pvz-seed"
+      data-plant="sunflower"
+      aria-pressed="false"
+    >
+      <span class="switch-pvz-seed-art switch-pvz-seed-sun"></span>
+      <span class="switch-pvz-seed-name">Girasol</span>
+      <strong>50</strong>
+    </button>
+
+    <button
+      type="button"
+      class="switch-pvz-seed"
+      data-plant="wallnut"
+      aria-pressed="false"
+    >
+      <span class="switch-pvz-seed-art switch-pvz-seed-nut"></span>
+      <span class="switch-pvz-seed-name">Nuez</span>
+      <strong>75</strong>
+    </button>
+
+  </div>
+
+
+  <!-- TABLERO -->
+
+  <div class="switch-pvz-board-frame">
+
+    <canvas
+      id="switch-pvz-canvas"
+      width="840"
+      height="470"
+      aria-label="Tablero de Plants vs. Zombies. Selecciona una casilla para plantar."
+    ></canvas>
+
+  </div>
+
+  <p id="switch-pvz-message" class="switch-pvz-message">
+    Defiende el jardín. Los girasoles producen soles y los
+    lanzaguisantes detienen a los zombis.
+  </p>
+
+
+  <!-- CONTROLES TIPO JOY-CON -->
+
+  <div class="switch-pvz-controller">
+
+    <div class="switch-pvz-joycon switch-pvz-joycon-left">
+
+      <span class="switch-pvz-shoulder" data-action="select-prev" role="button" tabindex="0">L</span>
+
+      <div class="switch-pvz-dpad">
+
+        <button type="button" data-action="up" aria-label="Mover arriba">▲</button>
+        <button type="button" data-action="left" aria-label="Mover izquierda">◀</button>
+        <button type="button" data-action="right" aria-label="Mover derecha">▶</button>
+        <button type="button" data-action="down" aria-label="Mover abajo">▼</button>
+
+      </div>
+
+      <button
+        type="button"
+        class="switch-pvz-joy-sticks"
+        data-action="collect"
+        aria-label="Recoger soles"
+        title="Recoger soles"
+      >
+        X
+      </button>
+
+    </div>
+
+
+    <div class="switch-pvz-controller-center">
+      <span>CONTROLES</span>
+      <strong>JARDÍN</strong>
+    </div>
+
+
+    <div class="switch-pvz-joycon switch-pvz-joycon-right">
+
+      <span class="switch-pvz-shoulder" data-action="select-next" role="button" tabindex="0">R</span>
+
+      <div class="switch-pvz-face-buttons">
+
+        <button type="button" data-action="place" class="switch-pvz-button-a">A</button>
+        <button type="button" data-action="shovel" class="switch-pvz-button-b">B</button>
+
+      </div>
+
+      <button
+        type="button"
+        class="switch-pvz-start-button"
+        data-action="pause"
+      >
+        START
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div class="switch-pvz-control-help">
+    <span>Cruceta: mover</span>
+    <span>A: plantar</span>
+    <span>B: retirar</span>
+    <span>X: recoger soles</span>
+    <span>L / R: cambiar planta</span>
+  </div>
+
+
+  <!-- RESULTADO -->
+
+  <div
+    id="switch-pvz-result"
+    class="switch-pvz-result"
+    hidden
+  >
+
+    <p class="switch-pvz-eyebrow">FIN DE LA PARTIDA</p>
+
+    <h3 id="switch-pvz-result-title"></h3>
+
+    <p id="switch-pvz-result-message"></p>
+
+    <button
+      type="button"
+      id="switch-pvz-restart"
+      class="switch-pvz-main-button"
+    >
+      Jugar otra vez
+    </button>
+
+  </div>
+
+</div>
+
+</section>
+
+
+
+
+
    
         <!-- Regalos tipo carta -->
         <article
