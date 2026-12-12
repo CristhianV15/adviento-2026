@@ -3947,3 +3947,608 @@
   
   }
   
+  /* =====================================================
+   DÍA 14 · PLANTS VS. ZOMBIES · ESTILOS
+   ===================================================== */
+
+#switch-pvz-gift {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  color: var(--cream);
+}
+
+#switch-pvz-gift [hidden] {
+  display: none !important;
+}
+
+
+/* =====================================================
+   INTRODUCCIÓN
+   ===================================================== */
+
+#switch-pvz-gift .switch-pvz-intro {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 38px 30px;
+  text-align: center;
+  background: #102e29;
+  border: 1px solid rgba(233, 198, 130, 0.28);
+  border-radius: 24px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+}
+
+#switch-pvz-gift .switch-pvz-eyebrow {
+  margin: 0 0 12px;
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+}
+
+#switch-pvz-gift .switch-pvz-intro h2 {
+  margin: 0 0 18px;
+  color: var(--cream);
+  font-size: clamp(1.7rem, 5vw, 2.5rem);
+  line-height: 1.15;
+}
+
+#switch-pvz-gift .switch-pvz-intro > p:not(.switch-pvz-eyebrow) {
+  max-width: 550px;
+  margin: 0 auto 16px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+#switch-pvz-gift .switch-pvz-intro .switch-pvz-intro-note {
+  margin-top: 22px;
+  font-size: 0.82rem;
+  opacity: 0.8;
+}
+
+
+/* =====================================================
+   BOTÓN PRINCIPAL
+   ===================================================== */
+
+#switch-pvz-gift .switch-pvz-main-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  margin-top: 16px;
+  padding: 12px 26px;
+  color: #17382e;
+  background: var(--gold);
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    filter 180ms ease,
+    box-shadow 180ms ease;
+}
+
+#switch-pvz-gift .switch-pvz-main-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  box-shadow: 0 8px 20px rgba(233, 198, 130, 0.16);
+}
+
+#switch-pvz-gift .switch-pvz-main-button:active {
+  transform: translateY(0);
+}
+
+
+/* =====================================================
+   CONTENEDOR DEL JUEGO
+   ===================================================== */
+
+#switch-pvz-gift .switch-pvz-game {
+  padding: 22px;
+  background: #102e29;
+  border: 1px solid rgba(233, 198, 130, 0.25);
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.18);
+  outline: none;
+}
+
+#switch-pvz-gift .switch-pvz-game:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 4px;
+}
+
+#switch-pvz-gift .switch-pvz-game-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+#switch-pvz-gift .switch-pvz-game-header h2 {
+  margin: 0;
+  color: var(--cream);
+  font-size: clamp(1.2rem, 3vw, 1.7rem);
+  letter-spacing: 0.04em;
+}
+
+#switch-pvz-gift .switch-pvz-game-header p:last-child {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+}
+
+
+/* =====================================================
+   INFORMACIÓN DE PARTIDA
+   ===================================================== */
+
+#switch-pvz-gift .switch-pvz-hud {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+#switch-pvz-gift .switch-pvz-hud-item {
+  min-width: 76px;
+  padding: 9px 12px;
+  text-align: center;
+  background: rgba(255, 244, 221, 0.07);
+  border: 1px solid rgba(255, 244, 221, 0.12);
+  border-radius: 12px;
+}
+
+#switch-pvz-gift .switch-pvz-hud-label {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+
+#switch-pvz-gift .switch-pvz-hud-item strong {
+  color: var(--gold);
+  font-size: 1.1rem;
+  font-variant-numeric: tabular-nums;
+}
+
+#switch-pvz-gift .switch-pvz-pause-button {
+  min-height: 43px;
+  padding: 0 13px;
+  color: var(--cream);
+  background: #295b4d;
+  border: 1px solid rgba(255, 244, 221, 0.15);
+  border-radius: 11px;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   SELECCIÓN DE PLANTAS
+   ===================================================== */
+
+#switch-pvz-gift .switch-pvz-seed-bank {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 15px;
+}
+
+#switch-pvz-gift .switch-pvz-seed {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  grid-template-rows: 1fr auto;
+  align-items: center;
+  column-gap: 10px;
+  min-width: 172px;
+  padding: 10px 12px;
+  color: var(--cream);
+  text-align: left;
+  background: #1b4035;
+  border: 1px solid rgba(255, 244, 221, 0.14);
+  border-radius: 13px;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    transform 160ms ease;
+}
+
+#switch-pvz-gift .switch-pvz-seed:hover {
+  transform: translateY(-2px);
+  background: #244d40;
+}
+
+#switch-pvz-gift .switch-pvz-seed.is-selected {
+  background: #315d43;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 0 2px rgba(233, 198, 130, 0.1);
+}
+
+#switch-pvz-gift .switch-pvz-seed-art {
+  position: relative;
+  grid-row: 1 / 3;
+  display: block;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+}
+
+#switch-pvz-gift .switch-pvz-seed-pea {
+  background:
+    radial-gradient(circle at 40% 35%, #b4dc75 0 8%, transparent 9%),
+    radial-gradient(circle, #64ad58 0 58%, #347747 60% 100%);
+}
+
+#switch-pvz-gift .switch-pvz-seed-sun {
+  background:
+    radial-gradient(circle, #75411f 0 27%, #f8c747 29% 55%, transparent 57%);
+  box-shadow:
+    0 -13px 0 -10px #f8c747,
+    0 13px 0 -10px #f8c747,
+    13px 0 0 -10px #f8c747,
+    -13px 0 0 -10px #f8c747;
+}
+
+#switch-pvz-gift .switch-pvz-seed-nut {
+  background: radial-gradient(ellipse, #bd8a55 0 62%, #704323 65% 100%);
+}
+
+#switch-pvz-gift .switch-pvz-seed-name {
+  font-size: 0.77rem;
+  font-weight: 700;
+}
+
+#switch-pvz-gift .switch-pvz-seed strong {
+  margin-top: 3px;
+  color: var(--gold);
+  font-size: 0.76rem;
+}
+
+
+/* =====================================================
+   TABLERO
+   ===================================================== */
+
+#switch-pvz-gift .switch-pvz-board-frame {
+  width: 100%;
+  overflow: hidden;
+  padding: 8px;
+  background: #0b241f;
+  border: 1px solid rgba(233, 198, 130, 0.2);
+  border-radius: 17px;
+}
+
+#switch-pvz-gift #switch-pvz-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+
+#switch-pvz-gift .switch-pvz-message {
+  min-height: 24px;
+  margin: 13px 0 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+
+/* =====================================================
+   CONTROLES TIPO JOY-CON
+   ===================================================== */
+
+#switch-pvz-gift .switch-pvz-controller {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 22px auto 12px;
+}
+
+#switch-pvz-gift .switch-pvz-joycon {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-around;
+  width: 142px;
+  height: 190px;
+  padding: 16px 12px;
+  border-radius: 52px;
+  box-shadow:
+    inset 0 3px 5px rgba(255, 255, 255, 0.2),
+    inset 0 -5px 10px rgba(0, 0, 0, 0.2),
+    0 8px 18px rgba(0, 0, 0, 0.23);
+}
+
+#switch-pvz-gift .switch-pvz-joycon-left {
+  background: linear-gradient(145deg, #348fbd, #17618d);
+}
+
+#switch-pvz-gift .switch-pvz-joycon-right {
+  background: linear-gradient(145deg, #e2676e, #b63746);
+}
+
+#switch-pvz-gift .switch-pvz-shoulder {
+  position: absolute;
+  top: 12px;
+  min-width: 32px;
+  padding: 5px 8px;
+  color: #ffffff;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 9px;
+  font-size: 0.74rem;
+  font-weight: 900;
+  cursor: pointer;
+  user-select: none;
+}
+
+#switch-pvz-gift .switch-pvz-dpad {
+  display: grid;
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  grid-template-columns: 35px 35px 35px;
+  grid-template-rows: 35px 35px 35px;
+  gap: 2px;
+  margin-top: 24px;
+}
+
+#switch-pvz-gift .switch-pvz-dpad button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f6f6f6;
+  background: #163b50;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 7px;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+#switch-pvz-gift .switch-pvz-dpad button:nth-child(1) {
+  grid-area: up;
+}
+
+#switch-pvz-gift .switch-pvz-dpad button:nth-child(2) {
+  grid-area: left;
+}
+
+#switch-pvz-gift .switch-pvz-dpad button:nth-child(3) {
+  grid-area: right;
+}
+
+#switch-pvz-gift .switch-pvz-dpad button:nth-child(4) {
+  grid-area: down;
+}
+
+#switch-pvz-gift .switch-pvz-joy-sticks {
+  width: 35px;
+  height: 35px;
+  color: #ffffff;
+  background: #163b50;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#switch-pvz-gift .switch-pvz-face-buttons {
+  display: grid;
+  grid-template-columns: 42px 42px;
+  gap: 9px;
+  margin-top: 27px;
+}
+
+#switch-pvz-gift .switch-pvz-face-buttons button {
+  width: 42px;
+  height: 42px;
+  color: #ffffff;
+  background: #87353e;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 50%;
+  font-size: 0.9rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#switch-pvz-gift .switch-pvz-button-a {
+  order: 1;
+}
+
+#switch-pvz-gift .switch-pvz-button-b {
+  order: 2;
+}
+
+#switch-pvz-gift .switch-pvz-start-button {
+  min-width: 70px;
+  padding: 7px 10px;
+  color: #ffffff;
+  background: #87353e;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.58rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#switch-pvz-gift .switch-pvz-controller-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+}
+
+#switch-pvz-gift .switch-pvz-controller-center strong {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+}
+
+#switch-pvz-gift .switch-pvz-control-help {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px 17px;
+  margin: 15px 0 4px;
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+
+/* =====================================================
+   RESULTADO
+   ===================================================== */
+
+#switch-pvz-gift .switch-pvz-result {
+  margin-top: 22px;
+  padding: 24px;
+  text-align: center;
+  background: #1b4035;
+  border: 1px solid rgba(233, 198, 130, 0.35);
+  border-radius: 17px;
+}
+
+#switch-pvz-gift .switch-pvz-result h3 {
+  margin: 7px 0;
+  color: var(--gold);
+  font-size: 1.35rem;
+}
+
+#switch-pvz-gift .switch-pvz-result p:not(.switch-pvz-eyebrow) {
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+
+/* =====================================================
+   INTERACCIÓN Y RESPONSIVE
+   ===================================================== */
+
+#switch-pvz-gift button:focus-visible,
+#switch-pvz-gift [role="button"]:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+}
+
+#switch-pvz-gift button:active {
+  transform: scale(0.97);
+}
+
+@media (max-width: 650px) {
+
+  #switch-pvz-gift {
+    padding: 15px 8px;
+  }
+
+  #switch-pvz-gift .switch-pvz-intro {
+    padding: 30px 19px;
+  }
+
+  #switch-pvz-gift .switch-pvz-game {
+    padding: 13px 9px;
+  }
+
+  #switch-pvz-gift .switch-pvz-game-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  #switch-pvz-gift .switch-pvz-hud {
+    justify-content: flex-start;
+    width: 100%;
+  }
+
+  #switch-pvz-gift .switch-pvz-seed-bank {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  #switch-pvz-gift .switch-pvz-seed {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    padding: 9px 5px;
+    text-align: center;
+  }
+
+  #switch-pvz-gift .switch-pvz-seed-art {
+    width: 29px;
+    height: 29px;
+  }
+
+  #switch-pvz-gift .switch-pvz-seed-name {
+    font-size: 0.65rem;
+    line-height: 1.2;
+  }
+
+  #switch-pvz-gift .switch-pvz-controller {
+    gap: 7px;
+  }
+
+  #switch-pvz-gift .switch-pvz-joycon {
+    width: 112px;
+    height: 160px;
+    padding: 12px 7px;
+  }
+
+  #switch-pvz-gift .switch-pvz-dpad {
+    grid-template-columns: 29px 29px 29px;
+    grid-template-rows: 29px 29px 29px;
+  }
+
+  #switch-pvz-gift .switch-pvz-face-buttons {
+    grid-template-columns: 35px 35px;
+    gap: 7px;
+  }
+
+  #switch-pvz-gift .switch-pvz-face-buttons button {
+    width: 35px;
+    height: 35px;
+  }
+
+  #switch-pvz-gift .switch-pvz-controller-center {
+    display: none;
+  }
+
+  #switch-pvz-gift .switch-pvz-control-help {
+    gap: 7px 11px;
+    font-size: 0.62rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #switch-pvz-gift * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
