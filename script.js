@@ -739,7 +739,8 @@ function renderGift(gift) {
     "parentesis-gift",
     "milu-dictionary-gift",
     "exlibris-gift",
-    "bookstore-gift"
+    "bookstore-gift",
+    "reading-gift"
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -907,6 +908,47 @@ if (isExLibris) {
     renderBookstoreGift(gift);
     return;
   }
+
+
+
+
+
+
+
+  // DÍA 12 · TARDE DE LECTURA
+  const readingSection = document.getElementById("reading-gift");
+  const isReading = gift.type === "reading";
+
+  if (readingSection) {
+    readingSection.hidden = !isReading;
+  }
+
+  if (isReading) {
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+
+    [
+      "music-gift",
+      "puzzle-gift",
+      "exam-gift",
+      "hydroflask-gift",
+      "parentesis-gift",
+      "milu-dictionary-gift",
+      "exlibris-gift",
+      "bookstore-gift"
+    ].forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.hidden = true;
+    });
+
+    renderReadingGift(gift);
+    return;
+  }
+
+
+
+
+
 
 
 
@@ -1884,6 +1926,41 @@ gifts[9] = {
   
 
 
+
+/* =====================================================
+   DÍA 12 · UNA TARDE ENTRE LIBROS
+   ===================================================== */
+
+gifts[11] = {
+  day: 12,
+  type: "reading",
+
+  title: "Una tarde entre libros",
+
+  introTitle: "Tengo otra idea para nosotros",
+
+  introMessage:
+    "El día 11 te dejé elegir una historia para tu colección. " +
+    "Pero se me ocurrió que también podríamos compartir " +
+    "una tarde de lectura. Cada uno con su libro, " +
+    "sin apuros y disfrutando de ese pequeño paréntesis.",
+
+  invitationLabel: "INVITACIÓN A UNA TARDE DE LECTURA",
+
+  invitationTitle: "Leemos un rato",
+
+  invitationMessage:
+    "Tú llevas el libro que estés leyendo y yo el mío. " +
+    "Buscamos un lugar tranquilo, nos acomodamos " +
+    "y cada uno se pierde un ratito entre sus páginas. " +
+    "La idea es simplemente compartir la tarde.",
+
+  invitationFooter: "SIN PRISA"
+};
+
+
+
+
 /* =====================================================
    ABRIR EL MODAL
    ===================================================== */
@@ -2821,3 +2898,60 @@ function renderExLibrisGift(gift) {
 
   
 
+
+/* =====================================================
+   DÍA 12 · RENDERIZAR TARDE DE LECTURA
+   ===================================================== */
+
+function renderReadingGift(gift) {
+
+  const intro = document.getElementById("reading-intro");
+  const introTitle = document.getElementById("reading-intro-title");
+  const introMessage = document.getElementById("reading-intro-message");
+  const openButton = document.getElementById("reading-open");
+
+  const invitation = document.getElementById("reading-invitation");
+  const invitationLabel = document.getElementById("reading-invitation-label");
+  const invitationTitle = document.getElementById("reading-invitation-title");
+  const invitationMessage = document.getElementById("reading-invitation-message");
+  const invitationFooter = document.getElementById("reading-invitation-footer");
+  const backButton = document.getElementById("reading-back");
+
+  if (
+    !intro ||
+    !introTitle ||
+    !introMessage ||
+    !openButton ||
+    !invitation ||
+    !invitationLabel ||
+    !invitationTitle ||
+    !invitationMessage ||
+    !invitationFooter ||
+    !backButton
+  ) {
+    return;
+  }
+
+  // Reiniciar la vista cada vez que se abre el regalo.
+  intro.hidden = false;
+  invitation.hidden = true;
+
+  introTitle.textContent = gift.introTitle;
+  introMessage.textContent = gift.introMessage;
+
+  invitationLabel.textContent = gift.invitationLabel;
+  invitationTitle.textContent = gift.invitationTitle;
+  invitationMessage.textContent = gift.invitationMessage;
+  invitationFooter.textContent = gift.invitationFooter;
+
+  openButton.onclick = () => {
+    intro.hidden = true;
+    invitation.hidden = false;
+  };
+
+  backButton.onclick = () => {
+    invitation.hidden = true;
+    intro.hidden = false;
+  };
+
+}
