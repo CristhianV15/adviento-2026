@@ -3089,7 +3089,7 @@ function renderReadingGift(gift) {
         cost: 50
       },
       wallnut: {
-        name: "Nuez",
+        name: "Nuecesita",
         cost: 75
       }
     };
