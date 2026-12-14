@@ -741,7 +741,8 @@ function renderGift(gift) {
     "exlibris-gift",
     "bookstore-gift",
     "reading-gift",
-    "switch-pvz-gift"
+    "switch-pvz-gift",
+    "awards-gift"
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -983,7 +984,38 @@ if (isExLibris) {
 
 
 
+  // DÍA 14 · MILU AWARDS
+  const awardsSection = document.getElementById("awards-gift");
+  const isMiluAwards = gift.type === "miluAwards";
 
+  if (awardsSection) {
+    awardsSection.hidden = !isMiluAwards;
+  }
+
+  if (isMiluAwards) {
+
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+
+    [
+      "music-gift",
+      "puzzle-gift",
+      "exam-gift",
+      "hydroflask-gift",
+      "parentesis-gift",
+      "milu-dictionary-gift",
+      "exlibris-gift",
+      "bookstore-gift",
+      "reading-gift",
+      "switch-pvz-gift"
+    ].forEach(id => {
+      const element = document.getElementById(id);
+      if (element) element.hidden = true;
+    });
+
+    renderMiluAwardsGift(gift);
+    return;
+  }
 
   /* =====================================================
      ROMPECABEZAS
@@ -2009,6 +2041,111 @@ gifts[11] = {
     gameSubtitle: "CONTROLES ESTILO SWITCH"
   };
 
+
+
+  /* =====================================================
+   DÍA 14 · MILU AWARDS
+   ===================================================== */
+
+   gifts[13] = {
+    day: 14,
+    type: "miluAwards",
+  
+    title: "Milu Awards",
+  
+    introTitle: "La ceremonia está por comenzar",
+  
+    introMessage:
+      "Bueno Milu, después de tantas conversaciones, hay " +
+      "varias cosas tuyas que ya merecen su propio reconocimiento " +
+      "Entre tus chismes, tus frases y tus gustos, " +
+      "era cuestión de tiempo que terminaras teniendo tus propios " +
+      "premios. Así que hoy toca reconocer tus talentos.",
+  
+    introNote: "PRIMERA EDICIÓN",
+  
+    awards: [
+      {
+        category: "CATEGORÍA 01",
+        title: "La cronista del chismecito",
+        subtitle: "Premio a la investigación exhaustiva",
+        description:
+          "Por esas veces que empiezas a contarme algo y yo " +
+          "termino pidiéndote más contexto jajajajaja.",
+        detail: "Pd: Me falta aprender a sacar el chisme xd "
+      },
+      {
+        category: "CATEGORÍA 02",
+        title: "TEAM FRÍO",
+        subtitle: "Embajadora oficial de las bajas temperaturas",
+        description:
+          "Por más que te congeles, seguirás siendo team frío. " +
+          "Este premio es para ti, aunque ya sabes que yo soy más de team calor. " +
+          "Aunque luego me quejo de los 40° grados :'v" ,
+        detail: "TEAM FRÍO"
+      },
+      {
+        category: "CATEGORÍA 03",
+        title: "La lectora de dos mundos",
+        subtitle: "Premio a la mejor",
+        description:
+          "Porque eres fan de los libros físicos, pero cuando " +
+          "el libro viene con demasiadas páginas ahí está la " +
+          "Kindle para salvarte." ,
+        detail: "Gracias por hacerme recuperar el hábito de la lectura"
+      },
+      {
+        category: "CATEGORÍA 04",
+        title: "Mayúsculas de alto impacto",
+        subtitle: "Premio a la expresividad escrita",
+        description:
+          "Por esos CRISTHIAAAAN, MIRAAAAAAAA, CHISMEEEEEE " +
+          "que mandas y que prácticamente no necesitan audio",
+        detail: "Que nunca falten las mayúsculas"
+      },
+      {
+        category: "CATEGORÍA 05",
+        title: "La constancia es la clave",
+        subtitle: "Premio a la frase del año",
+        description:
+          "Por esa frase que vale la pena tener presente, " +
+          "incluso en esos días en los que uno ya no puede más. " +
+          "«LA CLAVE DE TODO ES LA " +
+          "CONSTANCIAAAAAA». Y sí, Milu, toca seguir nomás, " +
+          "aunque a veces cueste y las cosas no salgan como " +
+          "uno espera.",
+        detail: "-------------------"
+      },
+      {
+        category: "CATEGORÍA 06",
+        title: "Los mejores paréntesis",
+        subtitle: "Premio a las historias inesperadas",
+        description:
+          "Por esas conversaciones que empiezan hablando " +
+          "de cualquier cosa y de pronto ya estamos hablando " +
+          "de otra totalmente distinta jajajajaja. A veces " +
+          "aparece un chisme, otras veces una historia que " +
+          "no me esperaba y terminamos sacando conclusiones " +
+          "de todo xd.",
+          detail: "-------------------"
+      },
+      {
+        category: "RECONOCIMIENTO ESPECIAL",
+        title: "Conciliadora Extrajudicial",
+        subtitle: "Un logro que merece su propia ceremonia",
+        description:
+          "Y este sí es en serio, Milu. Me acuerdo cuando me " +
+          "contaste que ya te habían dado tu resolución y pude " +
+          "ver tu nombre ahí. De verdad me alegré muchísimo " +
+          "por ti, porque sé que era una meta que querías " +
+          "conseguir y qué bonito que al final se te haya dado. " +
+          "Te lo dije ese día y te lo repito: me llena de " +
+          "orgullo verte cumplir tus metas. ¡Felicidadessssss! 🥹",
+        detail: "OFICIALMENTE CONCILIADORA EXTRAJUDICIAL",
+        grand: true
+      }
+    ]
+  };
 
 /* =====================================================
    ABRIR EL MODAL
@@ -3089,7 +3226,7 @@ function renderReadingGift(gift) {
         cost: 50
       },
       wallnut: {
-        name: "Nuecesita",
+        name: "Nuez",
         cost: 75
       }
     };
@@ -4194,3 +4331,166 @@ function renderReadingGift(gift) {
     };
   
   }
+
+
+
+
+  /* =====================================================
+   DÍA 14 · RENDERIZAR MILU AWARDS
+   ===================================================== */
+
+function renderMiluAwardsGift(gift) {
+
+  const section = document.getElementById("awards-gift");
+
+  const intro = document.getElementById("awards-intro");
+  const introTitle = document.getElementById("awards-intro-title");
+  const introMessage = document.getElementById("awards-intro-message");
+  const introNote = document.getElementById("awards-intro-note");
+  const beginButton = document.getElementById("awards-begin");
+
+  const ceremony = document.getElementById("awards-ceremony");
+  const card = document.getElementById("awards-card");
+
+  const category = document.getElementById("awards-category");
+  const title = document.getElementById("awards-title");
+  const subtitle = document.getElementById("awards-subtitle");
+  const description = document.getElementById("awards-description");
+  const detail = document.getElementById("awards-detail");
+  const emblemText = document.getElementById("awards-emblem-text");
+
+  const counter = document.getElementById("awards-counter");
+  const progress = document.getElementById("awards-progress");
+  const progressFill = document.getElementById("awards-progress-fill");
+
+  const previousButton = document.getElementById("awards-previous");
+  const nextButton = document.getElementById("awards-next");
+
+  if (
+    !section ||
+    !intro ||
+    !introTitle ||
+    !introMessage ||
+    !introNote ||
+    !beginButton ||
+    !ceremony ||
+    !card ||
+    !category ||
+    !title ||
+    !subtitle ||
+    !description ||
+    !detail ||
+    !emblemText ||
+    !counter ||
+    !progress ||
+    !progressFill ||
+    !previousButton ||
+    !nextButton ||
+    !Array.isArray(gift.awards) ||
+    gift.awards.length === 0
+  ) {
+    return;
+  }
+
+  let currentAward = 0;
+
+  const totalAwards = gift.awards.length;
+
+  // Reiniciar el módulo cada vez que se abre el regalo.
+
+  intro.hidden = false;
+  ceremony.hidden = true;
+
+  card.classList.remove("is-grand");
+
+  introTitle.textContent = gift.introTitle;
+  introMessage.textContent = gift.introMessage;
+  introNote.textContent = gift.introNote;
+
+
+  /* =================================================
+     MOSTRAR PREMIO
+     ================================================= */
+
+  function showAward(index) {
+
+    const award = gift.awards[index];
+
+    if (!award) return;
+
+    currentAward = index;
+
+    category.textContent = award.category;
+    title.textContent = award.title;
+    subtitle.textContent = award.subtitle;
+    description.textContent = award.description;
+    detail.textContent = award.detail;
+
+    emblemText.textContent = award.grand ? "★" : "MA";
+
+    card.classList.toggle("is-grand", Boolean(award.grand));
+
+    counter.textContent =
+      `${String(index + 1).padStart(2, "0")} / ${String(totalAwards).padStart(2, "0")}`;
+
+    const percentage = ((index + 1) / totalAwards) * 100;
+
+    progressFill.style.width = `${percentage}%`;
+
+    progress.setAttribute("aria-valuenow", String(index + 1));
+
+    previousButton.hidden = index === 0;
+
+    nextButton.textContent =
+      index === totalAwards - 1
+        ? "Volver a ver los premios"
+        : index === totalAwards - 2
+          ? "Revelar reconocimiento especial"
+          : "Siguiente premio";
+  }
+
+
+  /* =================================================
+     COMENZAR CEREMONIA
+     ================================================= */
+
+  beginButton.onclick = () => {
+
+    intro.hidden = true;
+    ceremony.hidden = false;
+
+    showAward(0);
+  };
+
+
+  /* =================================================
+     PREMIO ANTERIOR
+     ================================================= */
+
+  previousButton.onclick = () => {
+
+    if (currentAward > 0) {
+      showAward(currentAward - 1);
+    }
+  };
+
+
+  /* =================================================
+     SIGUIENTE PREMIO
+     ================================================= */
+
+  nextButton.onclick = () => {
+
+    if (currentAward < totalAwards - 1) {
+
+      showAward(currentAward + 1);
+
+    } else {
+
+      // Al terminar, volver al primer reconocimiento.
+
+      showAward(0);
+    }
+  };
+
+}
