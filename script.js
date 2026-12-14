@@ -742,7 +742,8 @@ function renderGift(gift) {
     "bookstore-gift",
     "reading-gift",
     "switch-pvz-gift",
-    "awards-gift"
+    "awards-gift",
+    "sunflower-box-gift"
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -1017,6 +1018,45 @@ if (isExLibris) {
     return;
   }
 
+
+
+
+    // DÍA 15 · CAJITA DE GIRASOLES
+    const sunflowerBoxSection = document.getElementById("sunflower-box-gift");
+    const isSunflowerBox = gift.type === "sunflowerBox";
+  
+    if (sunflowerBoxSection) {
+      sunflowerBoxSection.hidden = !isSunflowerBox;
+    }
+  
+    if (isSunflowerBox) {
+  
+      standardGift.hidden = true;
+      letterGift.hidden = true;
+  
+      [
+        "music-gift",
+        "puzzle-gift",
+        "exam-gift",
+        "hydroflask-gift",
+        "parentesis-gift",
+        "milu-dictionary-gift",
+        "exlibris-gift",
+        "bookstore-gift",
+        "reading-gift",
+        "switch-pvz-gift",
+        "awards-gift"
+      ].forEach(id => {
+        const element = document.getElementById(id);
+        if (element) element.hidden = true;
+      });
+  
+      renderSunflowerBoxGift(gift);
+      return;
+    }
+
+
+    
   /* =====================================================
      ROMPECABEZAS
      ===================================================== */
@@ -2146,6 +2186,35 @@ gifts[11] = {
       }
     ]
   };
+
+
+
+  /* =====================================================
+   DÍA 15 · UNA CAJITA DE GIRASOLES
+   ===================================================== */
+
+gifts[14] = {
+  day: 15,
+  type: "sunflowerBox",
+
+  title: "Un detalle para ti",
+
+  introTitle: "Tengo algo para ti",
+
+  introMessage:
+    "No hace falta que sea una fecha especial " +
+    "para tener un detalle contigo. Hoy quería " +
+    "regalarte algo, simplemente porque sí.",
+
+  dedication:
+    "Espero que te gusten mucho los que te llegarán " +
+    "más tarde. Te quiero, Milu.",
+
+  buttonLabel: "Abrir mi regalo"
+};
+
+
+
 
 /* =====================================================
    ABRIR EL MODAL
@@ -4494,3 +4563,82 @@ function renderMiluAwardsGift(gift) {
   };
 
 }
+
+
+/* =====================================================
+   DÍA 15 · RENDERIZAR CAJITA DE GIRASOLES
+   ===================================================== */
+
+   function renderSunflowerBoxGift(gift) {
+
+    const section = document.getElementById("sunflower-box-gift");
+  
+    const introTitle = document.getElementById("sunflower-box-intro-title");
+    const introMessage = document.getElementById("sunflower-box-intro-message");
+  
+    const box = document.getElementById("sunflower-box");
+    const openButton = document.getElementById("sunflower-box-open");
+  
+    const dedication = document.getElementById("sunflower-box-dedication");
+    const dedicationText = document.getElementById("sunflower-box-dedication-text");
+  
+    if (
+      !section ||
+      !introTitle ||
+      !introMessage ||
+      !box ||
+      !openButton ||
+      !dedication ||
+      !dedicationText
+    ) {
+      return;
+    }
+  
+    // Reiniciar la animación al abrir nuevamente el regalo.
+  
+    box.classList.remove("is-opening");
+    section.classList.remove("is-opened");
+  
+    dedication.hidden = true;
+  
+    introTitle.textContent = gift.introTitle;
+    introMessage.textContent = gift.introMessage;
+  
+    dedicationText.textContent = gift.dedication;
+    openButton.textContent = gift.buttonLabel;
+  
+    openButton.disabled = false;
+  
+    openButton.onclick = () => {
+  
+      if (box.classList.contains("is-opening")) return;
+  
+      openButton.disabled = true;
+  
+      box.classList.add("is-opening");
+  
+      section.classList.add("is-opened");
+  
+      box.setAttribute(
+        "aria-label",
+        "Caja de regalo abierta con tres girasoles"
+      );
+  
+      // La dedicatoria aparece cuando el ramo termina de salir.
+  
+      window.setTimeout(() => {
+  
+        dedication.hidden = false;
+        dedication.classList.remove("is-visible");
+  
+        // Reiniciar la transición de entrada.
+        void dedication.offsetWidth;
+  
+        dedication.classList.add("is-visible");
+  
+      }, 1750);
+  
+    };
+  
+  }
+
