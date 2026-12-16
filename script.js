@@ -743,7 +743,8 @@ function renderGift(gift) {
     "reading-gift",
     "switch-pvz-gift",
     "awards-gift",
-    "sunflower-box-gift"
+    "sunflower-box-gift",
+    "star-map-gift"
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -1054,6 +1055,43 @@ if (isExLibris) {
       renderSunflowerBoxGift(gift);
       return;
     }
+
+
+    // DÍA 16 · MAPA DE ESTRELLAS
+
+const starMapSection = document.getElementById("star-map-gift");
+const isStarMap = gift.type === "starMap";
+
+if (starMapSection) {
+  starMapSection.hidden = !isStarMap;
+}
+
+if (isStarMap) {
+
+  standardGift.hidden = true;
+  letterGift.hidden = true;
+
+  [
+    "music-gift",
+    "puzzle-gift",
+    "exam-gift",
+    "hydroflask-gift",
+    "parentesis-gift",
+    "milu-dictionary-gift",
+    "exlibris-gift",
+    "bookstore-gift",
+    "reading-gift",
+    "switch-pvz-gift",
+    "awards-gift",
+    "sunflower-box-gift"
+  ].forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.hidden = true;
+  });
+
+  renderStarMapGift(gift);
+  return;
+}
 
 
     
@@ -2214,7 +2252,35 @@ gifts[14] = {
 };
 
 
+/* =====================================================
+   DÍA 16 · EL CIELO DE TU NACIMIENTO
+   ===================================================== */
 
+   gifts[15] = {
+    day: 16,
+    type: "starMap",
+  
+    title: "El cielo de un día especial",
+  
+    introTitle: "Hay una fecha que quería guardar",
+  
+    introMessage:
+      "El 22 de junio de 1998 nació una persona que, " +
+      "muchos años después, se volvería muy especial para mí. " +
+      "En ese momento todavía no sabía que algún día tendría " +
+      "la suerte de coincidir contigo, Milu. " +
+      "Por eso quise guardar algo de aquel día: " +
+      "el cielo que acompañó tu llegada al mundo.",
+  
+    dedication:
+      "Quizás no recuerdes cómo era el cielo aquella noche, " +
+      "pero aquí tienes una pequeña representación de él. " +
+      "Porque ese día comenzó una historia que, " +
+      "muchos años después, terminaría cruzándose con la mía. " +
+      "Y qué bonito que así haya sido.",
+  
+    buttonLabel: "Descubrir tu cielo"
+  };
 
 /* =====================================================
    ABRIR EL MODAL
@@ -4642,3 +4708,58 @@ function renderMiluAwardsGift(gift) {
   
   }
 
+/* =====================================================
+   DÍA 16 · RENDERIZAR MAPA DE ESTRELLAS
+   ===================================================== */
+
+   function renderStarMapGift(gift) {
+
+    const section = document.getElementById("star-map-gift");
+  
+    const introTitle = document.getElementById("star-map-intro-title");
+    const introMessage = document.getElementById("star-map-intro-message");
+  
+    const reveal = document.getElementById("star-map-reveal");
+    const button = document.getElementById("star-map-button");
+  
+    const dedicationText = document.getElementById("star-map-dedication-text");
+  
+    if (
+      !section ||
+      !introTitle ||
+      !introMessage ||
+      !reveal ||
+      !button ||
+      !dedicationText
+    ) {
+      return;
+    }
+  
+    introTitle.textContent = gift.introTitle;
+    introMessage.textContent = gift.introMessage;
+  
+    dedicationText.textContent = gift.dedication;
+    button.textContent = gift.buttonLabel;
+  
+    reveal.hidden = true;
+    reveal.classList.remove("is-visible");
+  
+    button.disabled = false;
+  
+    button.onclick = () => {
+  
+      if (!reveal.hidden) return;
+  
+      button.disabled = true;
+  
+      reveal.hidden = false;
+  
+      requestAnimationFrame(() => {
+        reveal.classList.add("is-visible");
+      });
+  
+      button.textContent = "Tu cielo, Milu";
+  
+    };
+  
+  }
