@@ -744,7 +744,8 @@ function renderGift(gift) {
     "switch-pvz-gift",
     "awards-gift",
     "sunflower-box-gift",
-    "star-map-gift"
+    "star-map-gift",
+    "snoopy-notebook-gift"
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -1090,6 +1091,45 @@ if (isStarMap) {
   });
 
   renderStarMapGift(gift);
+  return;
+}
+
+
+
+// DÍA 17 · LIBRETA DE SNOOPY
+
+const snoopyNotebookSection = document.getElementById("snoopy-notebook-gift");
+const isSnoopyNotebook = gift.type === "snoopyNotebook";
+
+if (snoopyNotebookSection) {
+  snoopyNotebookSection.hidden = !isSnoopyNotebook;
+}
+
+if (isSnoopyNotebook) {
+
+  standardGift.hidden = true;
+  letterGift.hidden = true;
+
+  [
+    "music-gift",
+    "puzzle-gift",
+    "exam-gift",
+    "hydroflask-gift",
+    "parentesis-gift",
+    "milu-dictionary-gift",
+    "exlibris-gift",
+    "bookstore-gift",
+    "reading-gift",
+    "switch-pvz-gift",
+    "awards-gift",
+    "sunflower-box-gift",
+    "star-map-gift"
+  ].forEach(id => {
+    const element = document.getElementById(id);
+    if (element) element.hidden = true;
+  });
+
+  renderSnoopyNotebookGift(gift);
   return;
 }
 
@@ -2281,6 +2321,41 @@ gifts[14] = {
   
     buttonLabel: "Descubrir tu cielo"
   };
+
+
+
+  /* =====================================================
+   DÍA 17 · UN LUGAR PARA TUS IDEAS
+   ===================================================== */
+
+gifts[16] = {
+  day: 17,
+  type: "snoopyNotebook",
+
+  title: "Un lugar para tus ideas",
+
+  introTitle: "Tengo algo para tus ideas",
+
+  introMessage:
+    "Sé que a veces se te ocurren muchas cosas, " +
+    "y hay ideas que merecen quedarse guardadas " +
+    "en algún lugar. Así que pensé en un pequeño " +
+    "compañero para acompañarte cuando quieras anotarlas.",
+
+  image: "./img/dia17-libretas-snoopy.png",
+
+  imageAlt: "Libreta de Snoopy",
+
+  dedication:
+    "Porque tus ideas merecen un lugar donde quedarse. " +
+    "Para tus apuntes, tus ocurrencias, tus planes " +
+    "y hasta esas cosas que se te ocurren de repente. " +
+    "No dejes que se te escapen. Te quiero, Milu.",
+
+  buttonLabel: "Ver quién vino a acompañarte"
+};
+
+
 
 /* =====================================================
    ABRIR EL MODAL
@@ -4763,3 +4838,82 @@ function renderMiluAwardsGift(gift) {
     };
   
   }
+
+
+
+  /* =====================================================
+   DÍA 17 · RENDERIZAR LIBRETA DE SNOOPY
+   ===================================================== */
+
+function renderSnoopyNotebookGift(gift) {
+
+  const section = document.getElementById("snoopy-notebook-gift");
+
+  const introTitle = document.getElementById("snoopy-intro-title");
+  const introMessage = document.getElementById("snoopy-intro-message");
+
+  const scene = document.getElementById("snoopy-scene");
+
+  const reveal = document.getElementById("snoopy-notebook-reveal");
+  const notebookImage = document.getElementById("snoopy-notebook-image");
+
+  const dedicationText = document.getElementById("snoopy-dedication-text");
+  const button = document.getElementById("snoopy-notebook-button");
+
+  if (
+    !section ||
+    !introTitle ||
+    !introMessage ||
+    !scene ||
+    !reveal ||
+    !notebookImage ||
+    !dedicationText ||
+    !button
+  ) {
+    return;
+  }
+
+  introTitle.textContent = gift.introTitle;
+  introMessage.textContent = gift.introMessage;
+
+  notebookImage.src = gift.image;
+  notebookImage.alt = gift.imageAlt;
+
+  dedicationText.textContent = gift.dedication;
+  button.textContent = gift.buttonLabel;
+
+  scene.classList.remove("is-active");
+
+  reveal.hidden = true;
+  reveal.classList.remove("is-visible");
+
+  button.disabled = false;
+
+  button.onclick = () => {
+
+    if (scene.classList.contains("is-active")) return;
+
+    button.disabled = true;
+
+    scene.classList.add("is-active");
+
+    button.textContent = "Snoopy está preparando algo...";
+
+    // Después de la animación aparece la libreta.
+
+    window.setTimeout(() => {
+
+      reveal.hidden = false;
+
+      requestAnimationFrame(() => {
+        reveal.classList.add("is-visible");
+      });
+
+      button.textContent = "Un lugar para tus ideas";
+
+    }, 2300);
+
+  };
+
+}
+
