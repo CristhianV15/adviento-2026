@@ -6341,3 +6341,248 @@
   }
 
 }
+
+
+
+
+/* =====================================================
+   DÍA 18 · RECUERDO DE YUI
+   ===================================================== */
+
+   #yui-memory-gift {
+    width: 100%;
+    padding: 28px 18px;
+    color: #fff4dd;
+    text-align: center;
+  }
+  
+  .yui-memory-content {
+    width: 100%;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+  
+  .yui-memory-eyebrow {
+    margin: 0 0 12px;
+    color: #e9c682;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+  
+  .yui-memory-content h2 {
+    margin: 0;
+    color: #fff4dd;
+    font-family: Georgia, serif;
+    font-size: clamp(25px, 4vw, 36px);
+    font-weight: 500;
+  }
+  
+  .yui-memory-nickname {
+    margin: 9px 0 26px;
+    color: #d5c9b3;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+  }
+  
+  /* MARCO DE MADERA */
+  
+  .yui-memory-wood-frame {
+    position: relative;
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+  
+    aspect-ratio: 8 / 5;
+  
+    overflow: hidden;
+    isolation: isolate;
+  
+    border: 9px solid #70482e;
+    border-radius: 5px;
+  
+    background:
+      radial-gradient(
+        ellipse at 15% 28%,
+        rgba(75, 43, 24, .24) 0 2px,
+        transparent 24px
+      ),
+      radial-gradient(
+        ellipse at 83% 72%,
+        rgba(75, 43, 24, .19) 0 2px,
+        transparent 28px
+      ),
+      repeating-linear-gradient(
+        0deg,
+        rgba(77, 48, 27, .24) 0 1px,
+        transparent 1px 48px
+      ),
+      linear-gradient(
+        120deg,
+        #d8b990 0%,
+        #b98b60 48%,
+        #d7b58e 100%
+      );
+  
+    box-shadow:
+      0 13px 28px rgba(0, 0, 0, .32),
+      inset 0 0 16px rgba(52, 29, 17, .35);
+  }
+  
+  /* VETAS DE LA MADERA */
+  
+  .yui-memory-wood-frame::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+  
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(61, 36, 21, .12) 0 1px,
+        transparent 1px 7px
+      ),
+      linear-gradient(
+        90deg,
+        rgba(67, 39, 22, .16),
+        transparent 12%,
+        transparent 88%,
+        rgba(67, 39, 22, .16)
+      );
+  
+    mix-blend-mode: multiply;
+    opacity: .75;
+  }
+  
+  /* BORDE INTERIOR GRABADO */
+  
+  .yui-memory-wood-frame::after {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    z-index: 3;
+    pointer-events: none;
+  
+    border: 1px solid rgba(71, 42, 23, .55);
+  
+    box-shadow:
+      inset 0 0 12px rgba(50, 29, 17, .32);
+  }
+  
+  /* FOTOGRAFÍA */
+  
+  .yui-memory-photo {
+    position: absolute;
+    inset: 10px;
+    z-index: 1;
+  
+    display: block;
+    width: calc(100% - 20px);
+    height: calc(100% - 20px);
+  
+    object-fit: contain;
+  
+    filter:
+      grayscale(1)
+      sepia(.62)
+      contrast(1.22)
+      brightness(.88);
+  
+    mix-blend-mode: multiply;
+    opacity: .92;
+  }
+  
+  /* OCULTAR LA IMAGEN CUANDO FALTA */
+  
+  .yui-memory-photo[hidden] {
+    display: none;
+  }
+  
+  /* ESPACIO RESERVADO */
+  
+  .yui-memory-placeholder {
+    position: absolute;
+    inset: 10px;
+    z-index: 1;
+  
+    display: grid;
+    place-items: center;
+  
+    padding: 20px;
+    color: #573a27;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+  
+    background: rgba(224, 197, 160, .28);
+  }
+  
+  .yui-memory-placeholder[hidden] {
+    display: none;
+  }
+  
+  /* TEXTO BAJO LA IMAGEN */
+  
+  .yui-memory-photo-caption {
+    margin: 17px 0 23px;
+    color: #e9c682;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+  
+  .yui-memory-message {
+    max-width: 650px;
+    margin: 0 auto;
+  
+    color: #e7ddcb;
+    font-size: 15px;
+    line-height: 1.9;
+    white-space: normal;
+  }
+  
+  /* FIRMA */
+  
+  .yui-memory-signature {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 10px 18px;
+  
+    border-top: 1px solid rgba(233, 198, 130, .5);
+    border-bottom: 1px solid rgba(233, 198, 130, .5);
+  
+    color: #e9c682;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-style: italic;
+    letter-spacing: .4px;
+  }
+  
+  /* MÓVILES */
+  
+  @media (max-width: 600px) {
+    #yui-memory-gift {
+      padding: 22px 10px;
+    }
+  
+    .yui-memory-wood-frame {
+      border-width: 6px;
+    }
+  
+    .yui-memory-message {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  
+    .yui-memory-photo-caption {
+      font-size: 9px;
+      letter-spacing: 2px;
+    }
+  }
+
+
+  
