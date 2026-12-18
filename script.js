@@ -745,7 +745,9 @@ function renderGift(gift) {
     "awards-gift",
     "sunflower-box-gift",
     "star-map-gift",
-    "snoopy-notebook-gift"
+    "snoopy-notebook-gift",
+    "yui-memory-gift"
+
   ].forEach(id => {
 
     const section = document.getElementById(id);
@@ -1134,7 +1136,20 @@ if (isSnoopyNotebook) {
 }
 
 
-    
+if (gift.type === "yuiMemory") {
+  standardGift.hidden = true;
+  letterGift.hidden = true;
+
+  renderYuiMemoryGift(gift);
+  return;
+}
+
+
+
+
+
+
+
   /* =====================================================
      ROMPECABEZAS
      ===================================================== */
@@ -2355,6 +2370,36 @@ gifts[16] = {
   buttonLabel: "Ver quién vino a acompañarte"
 };
 
+
+
+
+/* =====================================================
+   DÍA 18 · UN RECUERDO PARA YUI
+   ===================================================== */
+
+   gifts[17] = {
+    day: 18,
+    type: "yuiMemory",
+  
+    title: "Un recuerdo de Yui",
+  
+    nickname: "--------------------",
+  
+    image: "./img/dia18-yui-madera.jpg",
+  
+    imageAlt:
+      "Retrato de Milu junto a Yui con un efecto de grabado sobre madera.",
+  
+    message:
+    "Me acuerdo de que me contaste lo mucho que querías a Yui. " +
+    "Por eso quise hacerte esta imagen de ustedes dos, como una forma " +
+    "bonita de guardar un recuerdo de tu princhi princhi. " +
+    "La preparé pensando en ti, tuve que desempolvar mis conocimientos " +
+    "de Photoshop para hacerla. " +
+    "Con mucho cariño.",
+  
+    credit: "Generado por Cris"
+  };
 
 
 /* =====================================================
@@ -4917,3 +4962,56 @@ function renderSnoopyNotebookGift(gift) {
 
 }
 
+/* =====================================================
+   RENDER · DÍA 18 · RECUERDO DE YUI
+   ===================================================== */
+
+function renderYuiMemoryGift(gift) {
+  const section = document.getElementById("yui-memory-gift");
+  const title = document.getElementById("yui-memory-title");
+  const nickname = document.getElementById("yui-memory-nickname");
+  const image = document.getElementById("yui-memory-image");
+  const placeholder = document.getElementById("yui-memory-placeholder");
+  const message = document.getElementById("yui-memory-message");
+  const credit = document.getElementById("yui-memory-credit");
+
+  if (
+    !section ||
+    !title ||
+    !nickname ||
+    !image ||
+    !placeholder ||
+    !message ||
+    !credit
+  ) {
+    return;
+  }
+
+  title.textContent = gift.title;
+  nickname.textContent = gift.nickname;
+  message.textContent = gift.message;
+  credit.textContent = gift.credit;
+
+  // Mostrar el espacio reservado mientras carga la fotografía.
+  image.hidden = true;
+  placeholder.hidden = false;
+
+  image.alt = gift.imageAlt || "Recuerdo de Milu y Yui";
+
+  image.onload = () => {
+    image.hidden = false;
+    placeholder.hidden = true;
+  };
+
+  image.onerror = () => {
+    image.hidden = true;
+    placeholder.hidden = false;
+  };
+
+  // La ruta se encuentra configurada en gifts[17].
+  if (gift.image) {
+    image.src = gift.image;
+  }
+
+  section.hidden = false;
+}
