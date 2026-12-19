@@ -730,191 +730,385 @@ function renderMusicGift(gift) {
 
 function renderGift(gift) {
 
+
+
   // Invalidar cualquier rompecabezas anterior.
+
   puzzleState = null;
 
+
+
   // Ocultar módulos independientes antes de abrir otro regalo.
+
   [
+
     "hydroflask-gift",
+
     "parentesis-gift",
+
     "milu-dictionary-gift",
+
     "exlibris-gift",
+
     "bookstore-gift",
+
     "reading-gift",
+
     "switch-pvz-gift",
+
     "awards-gift",
+
     "sunflower-box-gift",
+
     "star-map-gift",
+
     "snoopy-notebook-gift",
-    "yui-memory-gift"
+
+    "yui-memory-gift",
+
+    "conversation-cards-gift"
 
   ].forEach(id => {
 
+
+
     const section = document.getElementById(id);
 
+
+
     if (section) {
+
       section.hidden = true;
+
     }
+
+
 
   });
 
+
+
   const isLetter = gift.type === "letter";
+
   const isPuzzle = gift.type === "puzzle";
+
   const isExam = gift.type === "exam";
+
   const isMusic = gift.type === "music";
+
   const isHalloween = gift.day === 6;
 
+
+
   modal.classList.toggle("is-coupon", gift.type === "coupon");
+
   modal.classList.toggle("is-puzzle", isPuzzle);
+
   modal.classList.toggle("is-exam", isExam);
+
   modal.classList.toggle("is-music", isMusic);
 
+
+
   standardGift.hidden =
+
     isLetter || isPuzzle || isExam || isMusic || isHalloween;
 
+
+
   letterGift.hidden = !isLetter;
+
   musicGift.hidden = !isMusic;
+
   halloweenGift.hidden = !isHalloween;
 
+
+
   const puzzleGift = document.getElementById("puzzle-gift");
+
   puzzleGift.hidden = !isPuzzle;
+
+
 
   examGift.hidden = !isExam;
 
 
+
+
+
   /* =====================================================
+
      ENRUTAMIENTO · DÍA 7 · HYDRO FLASK
+
      ===================================================== */
 
+
+
   const hydroflaskGift = document.getElementById("hydroflask-gift");
+
   const isHydroflask = gift.type === "hydroflask";
+
+
 
   if (isHydroflask) {
 
+
+
     standardGift.hidden = true;
+
     letterGift.hidden = true;
+
     musicGift.hidden = true;
+
     halloweenGift.hidden = true;
+
     puzzleGift.hidden = true;
+
     examGift.hidden = true;
+
+
 
     hydroflaskGift.hidden = false;
 
+
+
     renderHydroflaskGift(gift);
 
+
+
     return;
+
   }
 
 
+
+
+
   /* =====================================================
+
      ENRUTAMIENTO · DÍA 8 · PARÉNTESIS
+
      ===================================================== */
 
+
+
   const parentesisSection = document.getElementById("parentesis-gift");
+
   const isParentesis = gift.type === "parentesis";
+
+
 
   if (isParentesis) {
 
+
+
     standardGift.hidden = true;
+
     letterGift.hidden = true;
+
     musicGift.hidden = true;
+
     halloweenGift.hidden = true;
+
     puzzleGift.hidden = true;
+
     examGift.hidden = true;
+
+
 
     parentesisSection.hidden = false;
 
+
+
     renderParentesisGift(gift);
 
+
+
     return;
+
   }
 
 
+
+
+
   /* =====================================================
+
      ENRUTAMIENTO · DÍA 9 · DICCIONARIO DE MILU
+
      ===================================================== */
 
+
+
   const miluDictionarySection = document.getElementById(
+
     "milu-dictionary-gift"
+
   );
+
+
 
   const isMiluDictionary = gift.type === "miluDictionary";
 
+
+
   if (miluDictionarySection) {
+
     miluDictionarySection.hidden = !isMiluDictionary;
+
   }
+
+
 
   if (isMiluDictionary) {
 
+
+
     standardGift.hidden = true;
+
     letterGift.hidden = true;
+
     musicGift.hidden = true;
+
     halloweenGift.hidden = true;
+
     puzzleGift.hidden = true;
+
     examGift.hidden = true;
+
+
 
     renderMiluDictionaryGift(gift);
 
+
+
     return;
+
   }
 
 
+
+
+
   /* =====================================================
+
    ENRUTAMIENTO · DÍA 10
+
    ===================================================== */
 
-const exlibrisSection = document.getElementById("exlibris-gift");
 
-const isExLibris = gift.type === "exlibris";
 
-if (exlibrisSection) {
-  exlibrisSection.hidden = !isExLibris;
-}
+  const exlibrisSection = document.getElementById("exlibris-gift");
 
-if (isExLibris) {
 
-  standardGift.hidden = true;
-  letterGift.hidden = true;
-  musicGift.hidden = true;
-  puzzleGift.hidden = true;
-  examGift.hidden = true;
 
-  renderExLibrisGift(gift);
+  const isExLibris = gift.type === "exlibris";
 
-  return;
-}
+
+
+  if (exlibrisSection) {
+
+    exlibrisSection.hidden = !isExLibris;
+
+  }
+
+
+
+  if (isExLibris) {
+
+
+
+    standardGift.hidden = true;
+
+    letterGift.hidden = true;
+
+    musicGift.hidden = true;
+
+    puzzleGift.hidden = true;
+
+    examGift.hidden = true;
+
+
+
+    renderExLibrisGift(gift);
+
+
+
+    return;
+
+  }
+
+
+
+
+
 
 
 
 
   // DÍA 11 · LIBRERÍA
+
   const bookstoreSection = document.getElementById("bookstore-gift");
+
   const isBookstore = gift.type === "bookstore";
 
+
+
   if (bookstoreSection) {
+
     bookstoreSection.hidden = !isBookstore;
+
   }
+
+
 
   if (isBookstore) {
+
     standardGift.hidden = true;
+
     letterGift.hidden = true;
 
+
+
     [
+
       "music-gift",
+
       "puzzle-gift",
+
       "exam-gift",
+
       "hydroflask-gift",
+
       "parentesis-gift",
+
       "milu-dictionary-gift",
+
       "exlibris-gift"
+
     ].forEach(id => {
+
       const element = document.getElementById(id);
+
       if (element) element.hidden = true;
+
     });
 
+
+
     renderBookstoreGift(gift);
+
     return;
+
   }
+
+
+
+
+
+
+
+
 
 
 
@@ -923,316 +1117,645 @@ if (isExLibris) {
 
 
   // DÍA 12 · TARDE DE LECTURA
+
   const readingSection = document.getElementById("reading-gift");
+
   const isReading = gift.type === "reading";
 
+
+
   if (readingSection) {
+
     readingSection.hidden = !isReading;
+
   }
+
+
 
   if (isReading) {
+
     standardGift.hidden = true;
+
     letterGift.hidden = true;
 
+
+
     [
+
       "music-gift",
+
       "puzzle-gift",
+
       "exam-gift",
+
       "hydroflask-gift",
+
       "parentesis-gift",
+
       "milu-dictionary-gift",
+
       "exlibris-gift",
+
       "bookstore-gift"
+
     ].forEach(id => {
+
       const element = document.getElementById(id);
+
       if (element) element.hidden = true;
+
     });
 
+
+
     renderReadingGift(gift);
+
     return;
+
   }
+
+
+
+
+
+
 
 
 
 
 
   // DÍA 14 · PLANTS VS. ZOMBIES
+
   const switchPvzSection = document.getElementById("switch-pvz-gift");
+
   const isSwitchPvZ = gift.type === "switchPvZ";
 
+
+
   if (switchPvzSection) {
+
     switchPvzSection.hidden = !isSwitchPvZ;
+
   }
+
+
 
   if (isSwitchPvZ) {
+
     standardGift.hidden = true;
+
     letterGift.hidden = true;
 
+
+
     [
+
       "music-gift",
+
       "puzzle-gift",
+
       "exam-gift",
+
       "hydroflask-gift",
+
       "parentesis-gift",
+
       "milu-dictionary-gift",
+
       "exlibris-gift",
+
       "bookstore-gift",
+
       "reading-gift"
+
     ].forEach(id => {
+
       const element = document.getElementById(id);
+
       if (element) element.hidden = true;
+
     });
 
+
+
     renderSwitchPvZGift(gift);
+
     return;
+
   }
+
+
+
+
 
 
 
   // DÍA 14 · MILU AWARDS
+
   const awardsSection = document.getElementById("awards-gift");
+
   const isMiluAwards = gift.type === "miluAwards";
 
+
+
   if (awardsSection) {
+
     awardsSection.hidden = !isMiluAwards;
+
   }
+
+
 
   if (isMiluAwards) {
 
+
+
     standardGift.hidden = true;
+
     letterGift.hidden = true;
 
+
+
     [
+
       "music-gift",
+
       "puzzle-gift",
+
       "exam-gift",
+
       "hydroflask-gift",
+
       "parentesis-gift",
+
       "milu-dictionary-gift",
+
       "exlibris-gift",
+
       "bookstore-gift",
+
       "reading-gift",
+
       "switch-pvz-gift"
+
     ].forEach(id => {
+
       const element = document.getElementById(id);
+
       if (element) element.hidden = true;
+
     });
 
+
+
     renderMiluAwardsGift(gift);
+
     return;
+
   }
 
 
 
 
-    // DÍA 15 · CAJITA DE GIRASOLES
-    const sunflowerBoxSection = document.getElementById("sunflower-box-gift");
-    const isSunflowerBox = gift.type === "sunflowerBox";
-  
-    if (sunflowerBoxSection) {
-      sunflowerBoxSection.hidden = !isSunflowerBox;
-    }
-  
-    if (isSunflowerBox) {
-  
-      standardGift.hidden = true;
-      letterGift.hidden = true;
-  
-      [
-        "music-gift",
-        "puzzle-gift",
-        "exam-gift",
-        "hydroflask-gift",
-        "parentesis-gift",
-        "milu-dictionary-gift",
-        "exlibris-gift",
-        "bookstore-gift",
-        "reading-gift",
-        "switch-pvz-gift",
-        "awards-gift"
-      ].forEach(id => {
-        const element = document.getElementById(id);
-        if (element) element.hidden = true;
-      });
-  
-      renderSunflowerBoxGift(gift);
-      return;
-    }
-
-
-    // DÍA 16 · MAPA DE ESTRELLAS
-
-const starMapSection = document.getElementById("star-map-gift");
-const isStarMap = gift.type === "starMap";
-
-if (starMapSection) {
-  starMapSection.hidden = !isStarMap;
-}
-
-if (isStarMap) {
-
-  standardGift.hidden = true;
-  letterGift.hidden = true;
-
-  [
-    "music-gift",
-    "puzzle-gift",
-    "exam-gift",
-    "hydroflask-gift",
-    "parentesis-gift",
-    "milu-dictionary-gift",
-    "exlibris-gift",
-    "bookstore-gift",
-    "reading-gift",
-    "switch-pvz-gift",
-    "awards-gift",
-    "sunflower-box-gift"
-  ].forEach(id => {
-    const element = document.getElementById(id);
-    if (element) element.hidden = true;
-  });
-
-  renderStarMapGift(gift);
-  return;
-}
 
 
 
-// DÍA 17 · LIBRETA DE SNOOPY
-
-const snoopyNotebookSection = document.getElementById("snoopy-notebook-gift");
-const isSnoopyNotebook = gift.type === "snoopyNotebook";
-
-if (snoopyNotebookSection) {
-  snoopyNotebookSection.hidden = !isSnoopyNotebook;
-}
-
-if (isSnoopyNotebook) {
-
-  standardGift.hidden = true;
-  letterGift.hidden = true;
-
-  [
-    "music-gift",
-    "puzzle-gift",
-    "exam-gift",
-    "hydroflask-gift",
-    "parentesis-gift",
-    "milu-dictionary-gift",
-    "exlibris-gift",
-    "bookstore-gift",
-    "reading-gift",
-    "switch-pvz-gift",
-    "awards-gift",
-    "sunflower-box-gift",
-    "star-map-gift"
-  ].forEach(id => {
-    const element = document.getElementById(id);
-    if (element) element.hidden = true;
-  });
-
-  renderSnoopyNotebookGift(gift);
-  return;
-}
 
 
-if (gift.type === "yuiMemory") {
-  standardGift.hidden = true;
-  letterGift.hidden = true;
+  // DÍA 15 · CAJITA DE GIRASOLES
 
-  renderYuiMemoryGift(gift);
-  return;
-}
+  const sunflowerBoxSection = document.getElementById("sunflower-box-gift");
+
+  const isSunflowerBox = gift.type === "sunflowerBox";
 
 
+
+  if (sunflowerBoxSection) {
+
+    sunflowerBoxSection.hidden = !isSunflowerBox;
+
+  }
+
+
+
+  if (isSunflowerBox) {
+
+
+
+    standardGift.hidden = true;
+
+    letterGift.hidden = true;
+
+
+
+    [
+
+      "music-gift",
+
+      "puzzle-gift",
+
+      "exam-gift",
+
+      "hydroflask-gift",
+
+      "parentesis-gift",
+
+      "milu-dictionary-gift",
+
+      "exlibris-gift",
+
+      "bookstore-gift",
+
+      "reading-gift",
+
+      "switch-pvz-gift",
+
+      "awards-gift"
+
+    ].forEach(id => {
+
+      const element = document.getElementById(id);
+
+      if (element) element.hidden = true;
+
+    });
+
+
+
+    renderSunflowerBoxGift(gift);
+
+    return;
+
+  }
+
+
+
+
+
+  // DÍA 16 · MAPA DE ESTRELLAS
+
+
+
+  const starMapSection = document.getElementById("star-map-gift");
+
+  const isStarMap = gift.type === "starMap";
+
+
+
+  if (starMapSection) {
+
+    starMapSection.hidden = !isStarMap;
+
+  }
+
+
+
+  if (isStarMap) {
+
+
+
+    standardGift.hidden = true;
+
+    letterGift.hidden = true;
+
+
+
+    [
+
+      "music-gift",
+
+      "puzzle-gift",
+
+      "exam-gift",
+
+      "hydroflask-gift",
+
+      "parentesis-gift",
+
+      "milu-dictionary-gift",
+
+      "exlibris-gift",
+
+      "bookstore-gift",
+
+      "reading-gift",
+
+      "switch-pvz-gift",
+
+      "awards-gift",
+
+      "sunflower-box-gift"
+
+    ].forEach(id => {
+
+      const element = document.getElementById(id);
+
+      if (element) element.hidden = true;
+
+    });
+
+
+
+    renderStarMapGift(gift);
+
+    return;
+
+  }
+
+
+
+
+
+
+
+  // DÍA 17 · LIBRETA DE SNOOPY
+
+
+
+  const snoopyNotebookSection = document.getElementById("snoopy-notebook-gift");
+
+  const isSnoopyNotebook = gift.type === "snoopyNotebook";
+
+
+
+  if (snoopyNotebookSection) {
+
+    snoopyNotebookSection.hidden = !isSnoopyNotebook;
+
+  }
+
+
+
+  if (isSnoopyNotebook) {
+
+
+
+    standardGift.hidden = true;
+
+    letterGift.hidden = true;
+
+
+
+    [
+
+      "music-gift",
+
+      "puzzle-gift",
+
+      "exam-gift",
+
+      "hydroflask-gift",
+
+      "parentesis-gift",
+
+      "milu-dictionary-gift",
+
+      "exlibris-gift",
+
+      "bookstore-gift",
+
+      "reading-gift",
+
+      "switch-pvz-gift",
+
+      "awards-gift",
+
+      "sunflower-box-gift",
+
+      "star-map-gift"
+
+    ].forEach(id => {
+
+      const element = document.getElementById(id);
+
+      if (element) element.hidden = true;
+
+    });
+
+
+
+    renderSnoopyNotebookGift(gift);
+
+    return;
+
+  }
+
+
+
+
+
+  // DÍA 18 · RECUERDO DE YUI
+
+
+
+  if (gift.type === "yuiMemory") {
+
+    standardGift.hidden = true;
+
+    letterGift.hidden = true;
+
+
+
+    renderYuiMemoryGift(gift);
+
+    return;
+
+  }
+
+
+
+
+
+
+
+  // DÍA 19 · PEQUEÑOS PARÉNTESIS
+
+
+
+  if (gift.type === "conversationCards") {
+
+    standardGift.hidden = true;
+
+    letterGift.hidden = true;
+
+
+
+    renderConversationCardsGift(gift);
+
+    return;
+
+  }
 
 
 
 
 
   /* =====================================================
+
      ROMPECABEZAS
+
      ===================================================== */
+
+
 
   if (isPuzzle) {
+
     setupPuzzle(gift);
+
     return;
+
   }
 
 
+
+
+
   /* =====================================================
+
      EXAMEN
+
      ===================================================== */
+
+
 
   if (isExam) {
 
+
+
     examReveal.hidden = true;
+
     examRevealButton.hidden = false;
 
+
+
     return;
+
   }
 
 
+
+
+
   /* =====================================================
+
      CARTA
+
      ===================================================== */
+
+
 
   if (isLetter) {
 
+
+
     letterGreeting.textContent = gift.greeting;
+
     letterSignature.textContent = gift.signature;
+
+
 
     letterBody.replaceChildren();
 
+
+
     gift.paragraphs.forEach((text) => {
+
+
 
       const paragraph = document.createElement("p");
 
+
+
       paragraph.textContent = text;
+
+
 
       letterBody.appendChild(paragraph);
 
+
+
     });
 
+
+
     return;
+
   }
 
 
+
+
+
   /* =====================================================
+
      PLAYLIST
+
      ===================================================== */
+
+
 
   if (isMusic) {
+
     renderMusicGift(gift);
+
     return;
+
   }
 
 
+
+
+
   /* =====================================================
+
      REGALO NORMAL
+
      ===================================================== */
 
+
+
   giftImage.classList.toggle(
+
     "show-full-image",
+
     gift.imageFit === "contain"
+
   );
 
+
+
   giftImage.alt = gift.imageAlt;
+
   giftImage.src = gift.image || DEFAULT_IMAGE;
 
+
+
   giftLabel.textContent = gift.label;
+
   giftMessage.textContent = gift.message;
 
 
+
+
+
   /* =====================================================
+
      DÍA 6 · HALLOWEEN
+
      ===================================================== */
 
+
+
   if (isHalloween) {
+
     setupHalloweenReveal();
+
   }
 
+
+
 }
+
 
 
 
@@ -2400,6 +2923,91 @@ gifts[16] = {
   
     credit: "Generado por Cris"
   };
+
+
+
+
+  /* =====================================================
+   DÍA 19 · PEQUEÑOS PARÉNTESIS
+   ===================================================== */
+
+gifts[18] = {
+  day: 19,
+  type: "conversationCards",
+
+  title: "Preguntitas",
+
+  intro:
+    "A veces una buena conversación empieza con una pregunta cualquiera. " +
+    "Preparé unas cuantas para que tengamos una excusa más para conversar.",
+
+  questions: [
+    {
+      category: "MENTE CURIOSA",
+      question:
+        "¿Qué aspecto del comportamiento humano te gustaría entender mejor?",
+
+      followUp:
+        "¿Por qué crees que las personas pueden reaccionar de formas tan distintas ante una misma situación?"
+    },
+
+    {
+      category: "ENTRE LIBROS",
+      question:
+        "¿Qué libro te gustaría olvidar para tener la oportunidad de leerlo otra vez por primera vez?",
+
+      followUp:
+        "¿Qué personaje o parte de esa historia te gustaría volver a descubrir?"
+    },
+
+    {
+      category: "DÍAS LIBRES",
+      question:
+        "¿Cómo sería para ti un día libre perfecto, sin pendientes ni horarios?",
+
+      followUp:
+        "¿Sería un día de salir a explorar o uno de quedarse tranquilamente disfrutando?"
+    },
+
+    {
+      category: "MÚSICA",
+      question:
+        "¿Qué artista o canción te gustaría escuchar en vivo alguna vez?",
+
+      followUp:
+        "¿Qué tendría que pasar para que ese concierto se convirtiera en un recuerdo inolvidable?"
+    },
+
+    {
+      category: "PEQUEÑOS RECUERDOS",
+      question:
+        "¿Qué recuerdo pequeño te sigue sacando una sonrisa aunque parezca una tontería?",
+
+      followUp:
+        "¿Qué es lo primero que se te viene a la cabeza cuando vuelves a recordarlo?"
+    },
+
+    {
+      category: "UNA BUENA CONVERSACIÓN",
+      question:
+        "Si pudieras sentarte a conversar una hora con cualquier persona, de cualquier época, ¿a quién elegirías?",
+
+      followUp:
+        "¿Qué sería lo primero que le preguntarías?"
+    },
+
+    {
+      category: "POR PURA CURIOSIDAD",
+      question:
+        "Si mañana pudieras despertar sabiendo hacer algo nuevo, solo por diversión, ¿qué elegirías?",
+
+      followUp:
+        "¿Lo aprenderías porque realmente te gustaría hacerlo o simplemente por curiosidad?"
+    }
+  ]
+};
+
+
 
 
 /* =====================================================
@@ -5015,3 +5623,128 @@ function renderYuiMemoryGift(gift) {
 
   section.hidden = false;
 }
+
+
+/* =====================================================
+   RENDER · DÍA 19 · PEQUEÑOS PARÉNTESIS
+   ===================================================== */
+
+   function renderConversationCardsGift(gift) {
+    const section = document.getElementById(
+      "conversation-cards-gift"
+    );
+  
+    const title = document.getElementById(
+      "conversation-cards-title"
+    );
+  
+    const intro = document.getElementById(
+      "conversation-cards-intro"
+    );
+  
+    const card = document.getElementById(
+      "conversation-question-card"
+    );
+  
+    const counter = document.getElementById(
+      "conversation-question-counter"
+    );
+  
+    const category = document.getElementById(
+      "conversation-question-category"
+    );
+  
+    const question = document.getElementById(
+      "conversation-question-text"
+    );
+  
+    const followUp = document.getElementById(
+      "conversation-question-followup"
+    );
+  
+    const followUpText = document.getElementById(
+      "conversation-followup-text"
+    );
+  
+    const button = document.getElementById(
+      "conversation-next-question"
+    );
+  
+    if (
+      !section ||
+      !title ||
+      !intro ||
+      !card ||
+      !counter ||
+      !category ||
+      !question ||
+      !followUp ||
+      !followUpText ||
+      !button
+    ) {
+      return;
+    }
+  
+    title.textContent = gift.title;
+    intro.textContent = gift.intro;
+  
+    let remainingQuestions = [...gift.questions];
+    let drawnCount = 0;
+  
+    function drawQuestion() {
+      if (remainingQuestions.length === 0) {
+        remainingQuestions = [...gift.questions];
+        drawnCount = 0;
+      }
+  
+      const randomIndex = Math.floor(
+        Math.random() * remainingQuestions.length
+      );
+  
+      const selectedQuestion = remainingQuestions.splice(
+        randomIndex,
+        1
+      )[0];
+  
+      drawnCount++;
+  
+      // Reiniciar animación de la tarjeta.
+      card.classList.remove("is-changing");
+      void card.offsetWidth;
+      card.classList.add("is-changing");
+  
+      category.textContent = selectedQuestion.category;
+  
+      question.textContent = selectedQuestion.question;
+  
+      followUpText.textContent = selectedQuestion.followUp;
+  
+      followUp.hidden = false;
+  
+      counter.textContent =
+        `${drawnCount} / ${gift.questions.length}`;
+  
+      button.textContent =
+        remainingQuestions.length === 0
+          ? "Volver a mezclar las preguntas"
+          : "Sacar otra pregunta";
+    }
+  
+    // Estado inicial.
+    category.textContent = "A TU ELECCIÓN";
+  
+    question.textContent =
+      "Saca una pregunta para comenzar.";
+  
+    followUp.hidden = true;
+  
+    counter.textContent =
+      `0 / ${gift.questions.length}`;
+  
+    button.textContent = "Sacar la primera pregunta";
+  
+    button.onclick = drawQuestion;
+  
+    section.hidden = false;
+  }
+
