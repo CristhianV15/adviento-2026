@@ -6585,4 +6585,295 @@
   }
 
 
-  
+  /* =====================================================
+   DÍA 19 · PEQUEÑOS PARÉNTESIS
+   ===================================================== */
+
+#conversation-cards-gift {
+  width: 100%;
+  padding: 30px 18px;
+  color: #fff4dd;
+  text-align: center;
+}
+
+.conversation-cards-content {
+  width: 100%;
+  max-width: 590px;
+  margin: 0 auto;
+}
+
+.conversation-cards-eyebrow {
+  margin: 0 0 12px;
+  color: #e9c682;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.conversation-cards-content h2 {
+  margin: 0;
+  color: #fff4dd;
+  font-family: Georgia, serif;
+  font-size: clamp(25px, 4vw, 35px);
+  font-weight: 500;
+  line-height: 1.25;
+}
+
+.conversation-cards-intro {
+  max-width: 490px;
+  margin: 15px auto 22px;
+  color: #d5c9b3;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+/* INSTRUCCIONES */
+
+.conversation-instructions {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+
+  margin: 0 auto 25px;
+  padding: 13px 16px;
+
+  border: 1px solid rgba(233, 198, 130, .2);
+  border-radius: 12px;
+
+  background: rgba(255, 244, 221, .045);
+  text-align: left;
+}
+
+.conversation-instructions-icon {
+  color: #e9c682;
+  font-size: 19px;
+}
+
+.conversation-instructions p {
+  margin: 0;
+  color: #d5c9b3;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+/* TARJETA */
+
+.conversation-question-card {
+  position: relative;
+  overflow: hidden;
+
+  min-height: 310px;
+  padding: 25px 27px 21px;
+
+  border: 1px solid #c7aa7c;
+  border-radius: 9px;
+
+  background:
+    radial-gradient(
+      circle at 10% 8%,
+      rgba(255, 255, 255, .5),
+      transparent 32%
+    ),
+    linear-gradient(
+      145deg,
+      #f5e8ce,
+      #e8d5b3 58%,
+      #ddc39a
+    );
+
+  color: #234537;
+
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, .22),
+    inset 0 0 0 5px rgba(255, 255, 255, .16);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.conversation-question-card.is-changing {
+  animation: conversation-card-enter .4s ease both;
+}
+
+@keyframes conversation-card-enter {
+  from {
+    opacity: .45;
+    transform: translateY(9px) scale(.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.conversation-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  color: #806343;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.conversation-question-counter {
+  color: #9a7650;
+  font-size: 11px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.conversation-card-divider {
+  width: 100%;
+  height: 1px;
+  margin: 15px 0 20px;
+
+  background: rgba(107, 77, 45, .24);
+}
+
+.conversation-question-category {
+  margin: 0;
+
+  color: #9a6b3d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+}
+
+.conversation-question-decoration {
+  height: 43px;
+  margin-top: 9px;
+
+  color: #bd9864;
+  font-family: Georgia, serif;
+  font-size: 66px;
+  line-height: 1;
+}
+
+.conversation-question-text {
+  max-width: 470px;
+  margin: 0 auto 20px;
+
+  color: #284c3d;
+  font-family: Georgia, serif;
+  font-size: clamp(21px, 3.5vw, 27px);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+/* PREGUNTA COMPLEMENTARIA */
+
+.conversation-question-followup {
+  max-width: 440px;
+  margin: 0 auto 20px;
+  padding-top: 15px;
+
+  border-top: 1px solid rgba(107, 77, 45, .22);
+}
+
+.conversation-question-followup[hidden] {
+  display: none;
+}
+
+.conversation-question-followup span {
+  color: #9a6b3d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.conversation-question-followup p {
+  margin: 8px 0 0;
+
+  color: #68543d;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  font-style: italic;
+  line-height: 1.7;
+}
+
+/* PIE DE TARJETA */
+
+.conversation-card-footer {
+  margin-top: auto;
+  padding-top: 12px;
+
+  border-top: 1px solid rgba(107, 77, 45, .18);
+
+  color: #9a7650;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.7px;
+}
+
+/* BOTÓN */
+
+.conversation-next-button {
+  display: block;
+  width: 100%;
+  max-width: 290px;
+
+  margin: 24px auto 0;
+  padding: 13px 20px;
+
+  border: 1px solid #e9c682;
+  border-radius: 30px;
+
+  background: #295b4d;
+  color: #fff4dd;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background .2s ease,
+    transform .2s ease,
+    box-shadow .2s ease;
+}
+
+.conversation-next-button:hover {
+  background: #356e5c;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px rgba(0, 0, 0, .18);
+}
+
+.conversation-next-button:active {
+  transform: translateY(0);
+}
+
+.conversation-cards-note {
+  margin: 17px 0 0;
+
+  color: #b8ad9b;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* MÓVILES */
+
+@media (max-width: 600px) {
+  #conversation-cards-gift {
+    padding: 23px 10px;
+  }
+
+  .conversation-question-card {
+    min-height: 330px;
+    padding: 20px 17px 17px;
+  }
+
+  .conversation-question-text {
+    font-size: 22px;
+  }
+
+  .conversation-cards-intro {
+    font-size: 13px;
+  }
+}
