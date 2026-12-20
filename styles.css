@@ -6877,3 +6877,1060 @@
     font-size: 13px;
   }
 }
+
+
+/* =====================================================
+   DÍA 20 · EL AHORCADO
+   ===================================================== */
+
+   #minion-hangman-gift {
+    width: 100%;
+    padding: 28px 16px;
+    color: #fff4dd;
+    text-align: center;
+  }
+  
+  .hangman-content {
+    width: 100%;
+    max-width: 620px;
+    margin: 0 auto;
+  }
+  
+  .hangman-eyebrow {
+    margin: 0 0 10px;
+    color: #e9c682;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  }
+  
+  .hangman-title {
+    margin: 0;
+    color: #fff4dd;
+    font-family: Georgia, serif;
+    font-size: clamp(29px, 5vw, 38px);
+    font-weight: 500;
+  }
+  
+  .hangman-intro {
+    max-width: 470px;
+    margin: 13px auto 8px;
+    color: #d5c9b3;
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  
+  /* =====================================================
+     ESCENARIO DEL MINION
+     ===================================================== */
+  
+  .minion-stage {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    height: 245px;
+    margin: 4px auto 14px;
+  
+    overflow: hidden;
+    isolation: isolate;
+  }
+  
+  .minion-glow {
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border-radius: 50%;
+  
+    background: radial-gradient(
+      circle,
+      rgba(233, 198, 130, .16),
+      rgba(233, 198, 130, 0) 70%
+    );
+  }
+  
+  /* CUERPO PRINCIPAL */
+  
+  .minion-character {
+    position: relative;
+    z-index: 2;
+  
+    width: 122px;
+    height: 188px;
+  
+    transform-origin: center bottom;
+  
+    animation: minion-idle 3s ease-in-out infinite;
+  }
+  
+  .minion-body {
+    position: absolute;
+    inset: 22px 8px 13px;
+  
+    overflow: visible;
+  
+    border: 2px solid #b77d12;
+    border-radius: 49% 49% 36% 36%;
+  
+    background:
+      linear-gradient(
+        90deg,
+        rgba(120, 77, 0, .24),
+        transparent 18%,
+        rgba(255, 255, 255, .27) 43%,
+        transparent 68%,
+        rgba(117, 72, 0, .22)
+      ),
+      linear-gradient(
+        105deg,
+        #e3a900 0%,
+        #ffda36 35%,
+        #f4bd13 70%,
+        #d99700 100%
+      );
+  
+    box-shadow:
+      inset 7px 0 10px rgba(255, 244, 148, .38),
+      inset -8px 0 12px rgba(104, 61, 0, .22),
+      0 13px 17px rgba(0, 0, 0, .22);
+  }
+  
+  /* REFLEJO DEL CUERPO */
+  
+  .minion-body::before {
+    content: "";
+    position: absolute;
+    top: 16px;
+    left: 14px;
+  
+    width: 13px;
+    height: 78px;
+  
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .24);
+    filter: blur(5px);
+  }
+  
+  /* CABELLOS */
+  
+  .minion-hair {
+    position: absolute;
+    z-index: 4;
+  
+    width: 3px;
+    height: 20px;
+  
+    top: 9px;
+  
+    border-radius: 100%;
+    background: #28241e;
+  
+    transform-origin: bottom center;
+  }
+  
+  .minion-hair-one {
+    left: 46px;
+    transform: rotate(-22deg);
+  }
+  
+  .minion-hair-two {
+    left: 61px;
+    top: 5px;
+    height: 24px;
+    transform: rotate(8deg);
+  }
+  
+  .minion-hair-three {
+    left: 75px;
+    transform: rotate(27deg);
+  }
+  
+  /* GAFAS */
+  
+  .minion-eye-area {
+    position: absolute;
+    z-index: 5;
+  
+    top: 38px;
+    left: 50%;
+  
+    width: 86px;
+    height: 47px;
+  
+    transform: translateX(-50%);
+  }
+  
+  .minion-goggle {
+    position: absolute;
+    inset: 0;
+  
+    display: grid;
+    place-items: center;
+  
+    border: 7px solid #aaa9a3;
+    border-radius: 50%;
+  
+    background: linear-gradient(
+      145deg,
+      #f8f8f5,
+      #777a7b 45%,
+      #d7d7d2
+    );
+  
+    box-shadow:
+      0 3px 5px rgba(0, 0, 0, .36),
+      inset 0 2px 4px rgba(255, 255, 255, .9);
+  }
+  
+  .minion-eye {
+    position: relative;
+  
+    width: 53px;
+    height: 32px;
+  
+    overflow: hidden;
+  
+    border-radius: 50%;
+  
+    background: radial-gradient(
+      ellipse at 48% 45%,
+      #fff 0%,
+      #f5f4e8 72%,
+      #d4d1c6 100%
+    );
+  }
+  
+  .minion-iris {
+    position: absolute;
+    left: 16px;
+    top: 2px;
+  
+    width: 25px;
+    height: 27px;
+  
+    border: 2px solid #71462b;
+    border-radius: 50%;
+  
+    background: radial-gradient(
+      circle at 40% 38%,
+      #a8794b 0%,
+      #684329 60%,
+      #35251d 100%
+    );
+  }
+  
+  .minion-pupil {
+    position: absolute;
+    left: 7px;
+    top: 6px;
+  
+    width: 12px;
+    height: 15px;
+  
+    border-radius: 50%;
+    background: #111;
+  }
+  
+  .minion-eye-shine {
+    position: absolute;
+    z-index: 2;
+    left: 25px;
+    top: 7px;
+  
+    width: 7px;
+    height: 7px;
+  
+    border-radius: 50%;
+    background: white;
+  
+    box-shadow: 0 0 5px rgba(255, 255, 255, .8);
+  }
+  
+  .minion-goggle-strap {
+    position: absolute;
+    z-index: -1;
+  
+    left: -13px;
+    right: -13px;
+    top: 16px;
+  
+    height: 12px;
+  
+    background: #4a4a46;
+  }
+  
+  /* BOCA */
+  
+  .minion-mouth {
+    position: absolute;
+    left: 50%;
+    top: 94px;
+  
+    width: 35px;
+    height: 17px;
+  
+    transform: translateX(-50%);
+  
+    overflow: hidden;
+  
+    border: 2px solid #5b351c;
+    border-radius: 0 0 50% 50%;
+  
+    background: #4c211b;
+  }
+  
+  .minion-teeth {
+    position: absolute;
+    left: 4px;
+    top: 0;
+  
+    width: 24px;
+    height: 5px;
+  
+    border-radius: 0 0 4px 4px;
+    background: #fff8dc;
+  }
+  
+  /* OVEROL */
+  
+  .minion-overalls {
+    position: absolute;
+    z-index: 4;
+  
+    left: 7px;
+    right: 7px;
+    bottom: 0;
+  
+    height: 67px;
+  
+    border: 2px solid #163e76;
+    border-radius: 12px 12px 38px 38px;
+  
+    background: linear-gradient(
+      110deg,
+      #15376c,
+      #3476ba 45%,
+      #17447f 100%
+    );
+  
+    box-shadow:
+      inset 0 5px 9px rgba(255, 255, 255, .14),
+      inset 0 -7px 8px rgba(0, 0, 0, .2);
+  }
+  
+  .minion-pocket {
+    position: absolute;
+    left: 50%;
+    top: 14px;
+  
+    display: grid;
+    place-items: center;
+  
+    width: 24px;
+    height: 19px;
+  
+    transform: translateX(-50%);
+  
+    border: 1px solid #143b70;
+    border-radius: 3px;
+  
+    background: #245a98;
+    color: #d9e9f7;
+  
+    font-size: 10px;
+    font-weight: 800;
+  }
+  
+  .minion-strap {
+    position: absolute;
+    top: -12px;
+  
+    width: 12px;
+    height: 23px;
+  
+    border: 2px solid #173d75;
+    border-radius: 3px;
+  
+    background: #3476ba;
+  }
+  
+  .minion-strap-left {
+    left: 10px;
+    transform: rotate(-15deg);
+  }
+  
+  .minion-strap-right {
+    right: 10px;
+    transform: rotate(15deg);
+  }
+  
+  /* BRAZOS Y GUANTES */
+  
+  .minion-arm {
+    position: absolute;
+    z-index: 2;
+    top: 97px;
+  
+    width: 18px;
+    height: 49px;
+  
+    border-radius: 12px;
+  
+    background: linear-gradient(
+      90deg,
+      #d99a06,
+      #ffcf27,
+      #d99908
+    );
+  }
+  
+  .minion-arm-left {
+    left: -12px;
+    transform: rotate(23deg);
+  }
+  
+  .minion-arm-right {
+    right: -12px;
+    transform: rotate(-23deg);
+  }
+  
+  .minion-glove {
+    position: absolute;
+    bottom: -5px;
+    left: -4px;
+  
+    width: 26px;
+    height: 20px;
+  
+    border-radius: 45%;
+  
+    background: linear-gradient(
+      145deg,
+      #292929,
+      #555
+    );
+  
+    box-shadow: inset 2px 2px 3px rgba(255, 255, 255, .18);
+  }
+  
+  /* PIERNAS Y ZAPATOS */
+  
+  .minion-leg {
+    position: absolute;
+    z-index: -1;
+    bottom: -15px;
+  
+    width: 17px;
+    height: 22px;
+  
+    background: #2c5b9c;
+  }
+  
+  .minion-leg-left {
+    left: 29px;
+  }
+  
+  .minion-leg-right {
+    right: 29px;
+  }
+  
+  .minion-shoe {
+    position: absolute;
+    bottom: -8px;
+  
+    width: 29px;
+    height: 13px;
+  
+    border-radius: 50% 50% 35% 35%;
+  
+    background: linear-gradient(
+      180deg,
+      #3e3d3b,
+      #111
+    );
+  
+    box-shadow: 0 3px 3px rgba(0, 0, 0, .25);
+  }
+  
+  .minion-leg-left .minion-shoe {
+    right: 0;
+  }
+  
+  .minion-leg-right .minion-shoe {
+    left: 0;
+  }
+  
+  /* SOMBRA DEL PERSONAJE */
+  
+  .minion-floor-shadow {
+    position: absolute;
+    bottom: 20px;
+  
+    width: 100px;
+    height: 14px;
+  
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .2);
+    filter: blur(6px);
+  
+    animation: minion-shadow 3s ease-in-out infinite;
+  }
+  
+  /* GLOBO DE TEXTO */
+  
+  .minion-speech {
+    position: absolute;
+    z-index: 6;
+  
+    top: 12px;
+    right: calc(50% - 112px);
+  
+    padding: 8px 12px;
+  
+    border: 1px solid rgba(233, 198, 130, .6);
+    border-radius: 12px;
+  
+    background: #fff4dd;
+    color: #295b4d;
+  
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-weight: 700;
+  
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .16);
+  
+    animation: minion-speech-float 2.4s ease-in-out infinite;
+  }
+  
+  /* ANIMACIONES DEL MINION */
+  
+  @keyframes minion-idle {
+    0%, 100% {
+      transform: translateY(0) rotate(0);
+    }
+  
+    50% {
+      transform: translateY(-7px) rotate(1.5deg);
+    }
+  }
+  
+  @keyframes minion-shadow {
+    0%, 100% {
+      transform: scaleX(1);
+      opacity: .7;
+    }
+  
+    50% {
+      transform: scaleX(.78);
+      opacity: .4;
+    }
+  }
+  
+  @keyframes minion-speech-float {
+    0%, 100% {
+      transform: translateY(0);
+    }
+  
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  
+  .minion-character.is-happy {
+    animation: minion-happy .45s ease-in-out 2;
+  }
+  
+  @keyframes minion-happy {
+    0%, 100% {
+      transform: rotate(0) translateY(0);
+    }
+  
+    25% {
+      transform: rotate(-9deg) translateY(-5px);
+    }
+  
+    75% {
+      transform: rotate(9deg) translateY(-5px);
+    }
+  }
+  
+  .minion-character.is-sad {
+    animation: minion-sad .6s ease-in-out;
+  }
+  
+  @keyframes minion-sad {
+    0%, 100% {
+      transform: rotate(0);
+    }
+  
+    35% {
+      transform: rotate(-8deg) translateY(3px);
+    }
+  
+    70% {
+      transform: rotate(8deg) translateY(3px);
+    }
+  }
+  
+  .minion-character.is-celebrating {
+    animation: minion-celebrate .55s ease-in-out 4;
+  }
+  
+  @keyframes minion-celebrate {
+    0%, 100% {
+      transform: translateY(0) rotate(0) scale(1);
+    }
+  
+    25% {
+      transform: translateY(-19px) rotate(-12deg) scale(1.04);
+    }
+  
+    50% {
+      transform: translateY(-5px) rotate(0) scale(1);
+    }
+  
+    75% {
+      transform: translateY(-19px) rotate(12deg) scale(1.04);
+    }
+  }
+  
+  /* =====================================================
+     TABLERO
+     ===================================================== */
+  
+  .hangman-board {
+    padding: 20px;
+  
+    border: 1px solid rgba(233, 198, 130, .28);
+    border-radius: 16px;
+  
+    background: rgba(255, 244, 221, .045);
+  
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+  }
+  
+  .hangman-board-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .hangman-category {
+    color: #e9c682;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-align: left;
+  }
+  
+  .hangman-round-counter {
+    color: #d5c9b3;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  
+  /* PISTA */
+  
+  .hangman-clue-box {
+    margin-top: 17px;
+    padding: 15px;
+  
+    border-radius: 10px;
+    background: rgba(255, 244, 221, .07);
+  }
+  
+  .hangman-clue-label {
+    color: #e9c682;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+  
+  .hangman-clue {
+    margin: 8px 0 0;
+  
+    color: #fff4dd;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    line-height: 1.5;
+  }
+  
+  /* HORCA */
+  
+  .hangman-drawing-area {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    min-height: 180px;
+    margin: 12px 0 8px;
+  }
+  
+  .hangman-scaffold {
+    position: relative;
+    width: 150px;
+    height: 165px;
+  }
+  
+  .hangman-pole {
+    position: absolute;
+    left: 22px;
+    bottom: 9px;
+  
+    width: 5px;
+    height: 148px;
+  
+    border-radius: 3px;
+    background: #c69b61;
+  }
+  
+  .hangman-top-pole {
+    position: absolute;
+    left: 22px;
+    top: 9px;
+  
+    width: 95px;
+    height: 5px;
+  
+    border-radius: 3px;
+    background: #c69b61;
+  }
+  
+  .hangman-rope {
+    position: absolute;
+    left: 112px;
+    top: 9px;
+  
+    width: 3px;
+    height: 24px;
+  
+    background: #c69b61;
+  }
+  
+  .hangman-base {
+    position: absolute;
+    left: 0;
+    bottom: 7px;
+  
+    width: 58px;
+    height: 5px;
+  
+    border-radius: 3px;
+    background: #c69b61;
+  }
+  
+  /* FIGURA */
+  
+  .hangman-figure {
+    position: absolute;
+    left: 91px;
+    top: 31px;
+  
+    width: 45px;
+    height: 105px;
+  }
+  
+  .hangman-head,
+  .hangman-body,
+  .hangman-arm,
+  .hangman-leg {
+    position: absolute;
+    opacity: 0;
+    transition: opacity .2s ease;
+  }
+  
+  .hangman-head {
+    top: 0;
+    left: 7px;
+  
+    width: 27px;
+    height: 27px;
+  
+    border: 3px solid #e9c682;
+    border-radius: 50%;
+  }
+  
+  .hangman-body {
+    top: 27px;
+    left: 19px;
+  
+    width: 3px;
+    height: 38px;
+  
+    background: #e9c682;
+  }
+  
+  .hangman-arm {
+    top: 35px;
+  
+    width: 3px;
+    height: 25px;
+  
+    background: #e9c682;
+    transform-origin: top center;
+  }
+  
+  .hangman-arm-left {
+    left: 19px;
+    transform: rotate(45deg);
+  }
+  
+  .hangman-arm-right {
+    left: 19px;
+    transform: rotate(-45deg);
+  }
+  
+  .hangman-leg {
+    top: 61px;
+  
+    width: 3px;
+    height: 27px;
+  
+    background: #e9c682;
+    transform-origin: top center;
+  }
+  
+  .hangman-leg-left {
+    left: 19px;
+    transform: rotate(35deg);
+  }
+  
+  .hangman-leg-right {
+    left: 19px;
+    transform: rotate(-35deg);
+  }
+  
+  .hangman-figure.mistake-1 .hangman-head,
+  .hangman-figure.mistake-2 .hangman-body,
+  .hangman-figure.mistake-3 .hangman-arm-left,
+  .hangman-figure.mistake-4 .hangman-arm-right,
+  .hangman-figure.mistake-5 .hangman-leg-left,
+  .hangman-figure.mistake-6 .hangman-leg-right {
+    opacity: 1;
+  }
+  
+  /* CONTADOR DE ERRORES */
+  
+  .hangman-errors {
+    position: absolute;
+    right: 0;
+    bottom: 13px;
+  
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  
+    color: #d5c9b3;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+  }
+  
+  .hangman-errors strong {
+    color: #e9c682;
+    font-size: 16px;
+    letter-spacing: 0;
+  }
+  
+  /* PALABRA */
+  
+  .hangman-word {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+  
+    min-height: 45px;
+    margin: 15px 0 22px;
+  }
+  
+  .hangman-letter {
+    display: grid;
+    place-items: center;
+  
+    width: 27px;
+    height: 37px;
+  
+    border-bottom: 2px solid #e9c682;
+  
+    color: #fff4dd;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 700;
+  }
+  
+  .hangman-letter.is-revealed {
+    animation: hangman-letter-show .25s ease both;
+  }
+  
+  @keyframes hangman-letter-show {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* TECLADO */
+  
+  .hangman-keyboard {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 7px;
+  }
+  
+  .hangman-key {
+    width: 36px;
+    height: 38px;
+  
+    border: 1px solid rgba(233, 198, 130, .55);
+    border-radius: 8px;
+  
+    background: #295b4d;
+    color: #fff4dd;
+  
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  
+    cursor: pointer;
+  
+    transition:
+      background .15s ease,
+      transform .15s ease,
+      opacity .15s ease;
+  }
+  
+  .hangman-key:hover:not(:disabled) {
+    background: #39735f;
+    transform: translateY(-2px);
+  }
+  
+  .hangman-key:disabled {
+    opacity: .28;
+    cursor: default;
+  }
+  
+  .hangman-key.is-used {
+    background: #142f28;
+  }
+  
+  /* RESULTADO */
+  
+  .hangman-result {
+    margin-top: 20px;
+    padding: 18px 14px;
+  
+    border: 1px solid rgba(233, 198, 130, .35);
+    border-radius: 12px;
+  
+    background: rgba(233, 198, 130, .07);
+    animation: hangman-result-enter .35s ease both;
+  }
+  
+  .hangman-result[hidden] {
+    display: none;
+  }
+  
+  @keyframes hangman-result-enter {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .hangman-result-title {
+    margin: 0;
+  
+    color: #e9c682;
+    font-family: Georgia, serif;
+    font-size: 24px;
+  }
+  
+  .hangman-result-message {
+    margin: 9px 0 16px;
+  
+    color: #fff4dd;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  
+  .hangman-action-button {
+    padding: 12px 23px;
+  
+    border: 1px solid #e9c682;
+    border-radius: 30px;
+  
+    background: #295b4d;
+    color: #fff4dd;
+  
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+  
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+  }
+  
+  .hangman-action-button:hover {
+    background: #39735f;
+    transform: translateY(-2px);
+  }
+  
+  .hangman-footer {
+    margin: 18px 0 0;
+  
+    color: #b8ad9b;
+    font-family: Georgia, serif;
+    font-size: 12px;
+    font-style: italic;
+  }
+  
+  /* MÓVILES */
+  
+  @media (max-width: 480px) {
+  
+    #minion-hangman-gift {
+      padding: 22px 10px;
+    }
+  
+    .hangman-board {
+      padding: 15px 11px;
+    }
+  
+    .hangman-key {
+      width: 32px;
+      height: 35px;
+      font-size: 12px;
+    }
+  
+    .hangman-letter {
+      width: 23px;
+      font-size: 18px;
+    }
+  
+    .minion-stage {
+      height: 225px;
+    }
+  
+  }
+  
+
+
+  #minion-hangman-gift .hangman-letter.hangman-space {
+    width: 0.9em;
+    min-width: 0.9em;
+    border-bottom: none;
+  }
