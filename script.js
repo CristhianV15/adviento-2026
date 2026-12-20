@@ -766,7 +766,9 @@ function renderGift(gift) {
 
     "yui-memory-gift",
 
-    "conversation-cards-gift"
+    "conversation-cards-gift",
+    
+    "minion-hangman-gift"
 
   ].forEach(id => {
 
@@ -1588,6 +1590,36 @@ function renderGift(gift) {
 
 
 
+  /* =====================================================
+
+     ENRUTAMIENTO · DÍA 20 · EL AHORCADO
+
+     ===================================================== */
+
+     const minionHangmanSection = document.getElementById(
+      "minion-hangman-gift"
+    );
+  
+    const isMinionHangman = gift.type === "minionHangman";
+  
+    if (minionHangmanSection) {
+      minionHangmanSection.hidden = !isMinionHangman;
+    }
+  
+    if (isMinionHangman) {
+  
+      standardGift.hidden = true;
+      letterGift.hidden = true;
+      musicGift.hidden = true;
+      halloweenGift.hidden = true;
+      puzzleGift.hidden = true;
+      examGift.hidden = true;
+  
+      renderMinionHangmanGift(gift);
+  
+      return;
+    }
+  
 
 
   /* =====================================================
@@ -3004,6 +3036,66 @@ gifts[18] = {
       followUp:
         "¿Lo aprenderías porque realmente te gustaría hacerlo o simplemente por curiosidad?"
     }
+  ]
+};
+
+
+
+
+/* =====================================================
+   DÍA 20 · EL AHORCADO
+   ===================================================== */
+
+gifts[19] = {
+  day: 20,
+  type: "minionHangman",
+
+  title: "¡A jugar, Milu!",
+
+  intro:
+    "Hoy toca poner a prueba esa capacidad de adivinar. " +
+    "Preparé unas cuantas palabras y un pequeño ayudante. " +
+    "A ver si consigues salvarlo...",
+
+  audio: "./audio/dia20-papoi.mp3",
+
+  questions: [
+    {
+      category: "RONDA 1 · ADIVINANZA",
+      clue: "¿Qué hace un tamal en el hospital?",
+      answer: "TAMALITO",
+      reveal: "¡Tamalito!",
+      reaction: "XD"
+    },
+    {
+      category: "RONDA 2 · MINIONS",
+      clue: "¿Dónde viven los Minions?",
+      answer: "CONDOMINIONS",
+      reveal: "En los condo-MINIONS.",
+      reaction: "PAPOI",
+      minion: true
+    },
+    {
+      category: "RONDA 3 · MARVEL",
+      clue: "Si los Vengadores se graduaran de Derecho, ¿cómo se llamarían?",
+      answer: "ABOGADENGERS",
+      reveal: "¡Los Abogadengers!",
+      reaction: "JAJAJA"
+    },
+    {
+      category: "RONDA 4 · IDIOMAS",
+      clue: "¿Qué idioma tendría que aprender Milu para conversar con los peces?",
+      answer: "PEZPAÑOL",
+      reveal: "¡Pezpañol!",
+      reaction: "XD"
+    },
+    {
+      category: "RONDA 5 · DERECHO",
+      clue: "¿A qué derecho se acoge una abogada cuando no quiere salir de la piscina?",
+      answer: "DERECHO DE INMERSIÓN",
+      reveal: "¡Al derecho de inmersión!",
+      reaction: "JAJAJA"
+    } 
   ]
 };
 
@@ -5747,4 +5839,380 @@ function renderYuiMemoryGift(gift) {
   
     section.hidden = false;
   }
+
+
+
+/* =====================================================
+   RENDER · DÍA 20 · EL AHORCADO
+   ===================================================== */
+
+ 
+/* =====================================================
+   RENDER · DÍA 20 · EL AHORCADO
+   ===================================================== */
+
+function renderMinionHangmanGift(gift) {
+
+  const section = document.getElementById("minion-hangman-gift");
+  const intro = document.getElementById("hangman-intro");
+  const category = document.getElementById("hangman-category");
+  const roundCounter = document.getElementById("hangman-round-counter");
+  const clue = document.getElementById("hangman-clue");
+  const word = document.getElementById("hangman-word");
+  const keyboard = document.getElementById("hangman-keyboard");
+  const errorsLabel = document.getElementById("hangman-errors");
+  const figure = document.getElementById("hangman-figure");
+  const result = document.getElementById("hangman-result");
+  const resultTitle = document.getElementById("hangman-result-title");
+  const resultMessage = document.getElementById("hangman-result-message");
+  const nextButton = document.getElementById("hangman-next-button");
+  const minion = document.getElementById("hangman-minion");
+  const minionSpeech = document.getElementById("hangman-minion-speech");
+  const audio = document.getElementById("hangman-papoi-audio");
+
+  if (
+    !section || !intro || !category || !roundCounter ||
+    !clue || !word || !keyboard || !errorsLabel ||
+    !figure || !result || !resultTitle || !resultMessage ||
+    !nextButton || !minion || !minionSpeech || !audio
+  ) {
+    return;
+  }
+
+  intro.textContent = gift.intro;
+
+  audio.pause();
+  audio.currentTime = 0;
+  audio.src = gift.audio || "";
+
+  let currentRound = 0;
+  let mistakes = 0;
+  let guessedLetters = [];
+  let gameFinished = false;
+  let roundWon = false;
+  let allCompleted = false;
+
+  const alphabet = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
+  const maxMistakes = 6;
+
+  function normalizeLetter(letter) {
+    return letter.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function renderWord() {
+
+    const answer = gift.questions[currentRound].answer;
+
+    word.replaceChildren();
+
+    [...answer].forEach(letter => {
+
+      const slot = document.createElement("span");
+
+      slot.className = "hangman-letter";
+
+      if (letter === " ") {
+
+        slot.classList.add("hangman-space");
+        slot.textContent = "\u00A0";
+
+      } else if (
+        guessedLetters.includes(normalizeLetter(letter)) ||
+        gameFinished
+      ) {
+
+        slot.textContent = letter;
+        slot.classList.add("is-revealed");
+
+      } else {
+
+        slot.textContent = "";
+
+      }
+
+      word.appendChild(slot);
+
+    });
+
+  }
+
+  function renderKeyboard() {
+
+    keyboard.replaceChildren();
+
+    [...alphabet].forEach(letter => {
+
+      const button = document.createElement("button");
+
+      button.type = "button";
+      button.className = "hangman-key";
+      button.textContent = letter;
+
+      if (guessedLetters.includes(letter)) {
+        button.disabled = true;
+        button.classList.add("is-used");
+      }
+
+      button.addEventListener("click", () => {
+        guessLetter(letter);
+      });
+
+      keyboard.appendChild(button);
+
+    });
+
+  }
+
+  function updateFigure() {
+
+    errorsLabel.textContent = `${mistakes} / ${maxMistakes}`;
+
+    figure.className = "hangman-figure";
+
+    for (let i = 1; i <= mistakes; i++) {
+      figure.classList.add(`mistake-${i}`);
+    }
+
+  }
+
+  function updateMinion(state) {
+
+    minion.classList.remove(
+      "is-happy",
+      "is-sad",
+      "is-celebrating"
+    );
+
+    if (state) {
+      minion.classList.add(state);
+    }
+
+    if (state === "is-happy") {
+      minionSpeech.textContent = "¡Bello!";
+    } else if (state === "is-sad") {
+      minionSpeech.textContent = "¡Banana!";
+    } else if (state === "is-celebrating") {
+      minionSpeech.textContent = "¡PAPOI!";
+    } else {
+      minionSpeech.textContent = "¡Vamos!";
+    }
+
+  }
+
+  function showResult(won) {
+
+    gameFinished = true;
+    roundWon = won;
+
+    const question = gift.questions[currentRound];
+
+    result.hidden = false;
+
+    keyboard.querySelectorAll("button").forEach(button => {
+      button.disabled = true;
+    });
+
+    renderWord();
+
+    if (won) {
+
+      resultTitle.textContent = "¡Lo lograste!";
+
+      resultMessage.textContent =
+        question.reveal + " " + question.reaction;
+
+      if (question.minion) {
+
+        updateMinion("is-celebrating");
+
+        if (audio.src) {
+          audio.currentTime = 0;
+          audio.play().catch(() => {});
+        }
+
+      } else {
+
+        updateMinion("is-happy");
+
+      }
+
+      nextButton.textContent =
+        currentRound === gift.questions.length - 1
+          ? "Ver resultado final"
+          : "Siguiente ronda";
+
+    } else {
+
+      resultTitle.textContent = "¡Ups! Esta vez no se pudo";
+
+      resultMessage.textContent =
+        `La respuesta era ${question.answer}. ` +
+        question.reveal;
+
+      updateMinion("is-sad");
+
+      nextButton.textContent = "Intentar otra vez";
+
+    }
+
+  }
+
+  function guessLetter(letter) {
+
+    if (gameFinished || guessedLetters.includes(letter)) {
+      return;
+    }
+
+    guessedLetters.push(letter);
+
+    const answer = gift.questions[currentRound].answer;
+
+    const matches = [...answer].some(character => {
+      return character !== " " &&
+        normalizeLetter(character) === letter;
+    });
+
+    if (matches) {
+
+      updateMinion("is-happy");
+
+    } else {
+
+      mistakes++;
+
+      updateFigure();
+
+      if (mistakes >= maxMistakes) {
+        showResult(false);
+        return;
+      }
+
+    }
+
+    renderWord();
+    renderKeyboard();
+
+    const completed = [...answer]
+      .filter(character => character !== " ")
+      .every(character => {
+        return guessedLetters.includes(normalizeLetter(character));
+      });
+
+    if (completed) {
+      showResult(true);
+    }
+
+  }
+
+  function startRound() {
+
+    mistakes = 0;
+    guessedLetters = [];
+    gameFinished = false;
+    roundWon = false;
+    allCompleted = false;
+
+    const question = gift.questions[currentRound];
+
+    category.textContent = question.category;
+
+    roundCounter.textContent =
+      `${currentRound + 1} / ${gift.questions.length}`;
+
+    clue.textContent = question.clue;
+
+    result.hidden = true;
+
+    updateFigure();
+    updateMinion("");
+
+    renderWord();
+    renderKeyboard();
+
+    nextButton.textContent = "Continuar";
+
+  }
+
+  function showFinalResult() {
+
+    gameFinished = true;
+    allCompleted = true;
+
+    category.textContent = "¡MISIÓN COMPLETADA!";
+
+    roundCounter.textContent =
+      `${gift.questions.length} / ${gift.questions.length}`;
+
+    clue.textContent =
+      "Has superado todas las rondas.";
+
+    result.hidden = false;
+
+    resultTitle.textContent = "¡PAPOI!";
+
+    resultMessage.textContent =
+      "¡Cinco rondas superadas! " +
+      "Eres bastante buena adivinando.";
+
+    nextButton.textContent = "Volver a jugar";
+
+    keyboard.querySelectorAll("button").forEach(button => {
+      button.disabled = true;
+    });
+
+    updateMinion("is-celebrating");
+
+  }
+
+  nextButton.onclick = () => {
+
+    if (!gameFinished) {
+      return;
+    }
+
+    if (allCompleted) {
+
+      currentRound = 0;
+
+      startRound();
+
+      return;
+
+    }
+
+    if (!roundWon) {
+
+      startRound();
+
+      return;
+
+    }
+
+    if (currentRound < gift.questions.length - 1) {
+
+      currentRound++;
+
+      startRound();
+
+      return;
+
+    }
+
+    showFinalResult();
+
+  };
+
+  section.hidden = false;
+
+  currentRound = 0;
+
+  startRound();
+
+}
+
+  
+  
+
+
+
 
