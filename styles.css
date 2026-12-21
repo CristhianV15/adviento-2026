@@ -7934,3 +7934,269 @@
     min-width: 0.9em;
     border-bottom: none;
   }
+
+
+
+  /* =====================================================
+   DÍA 21 · VALE PARA EL CINE
+   ===================================================== */
+
+#cinema-voucher-gift {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--cream);
+}
+
+#cinema-voucher-gift .cinema-voucher-intro {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.7;
+  margin-bottom: 26px;
+}
+
+#cinema-voucher-gift .cinema-voucher-ticket {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(145deg, #173c35, #0d2926 65%, #17372f);
+  border: 1px solid rgba(233, 198, 130, 0.55);
+  border-radius: 18px;
+  box-shadow: 0 18px 45px rgba(0, 0, 0, 0.3);
+  padding: 22px;
+  transition: transform 0.7s ease, box-shadow 0.7s ease;
+}
+
+#cinema-voucher-gift .cinema-voucher-ticket.is-open {
+  transform: translateY(-5px) scale(1.015);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.4),
+              0 0 28px rgba(233, 198, 130, 0.15);
+}
+
+#cinema-voucher-gift .cinema-ticket-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--gold);
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+}
+
+#cinema-voucher-gift .cinema-ticket-number {
+  opacity: 0.75;
+}
+
+#cinema-voucher-gift .cinema-ticket-screen {
+  display: flex;
+  justify-content: center;
+  margin: 28px 0 22px;
+}
+
+#cinema-voucher-gift .cinema-screen-frame {
+  position: relative;
+  width: 170px;
+  height: 105px;
+  overflow: hidden;
+  border: 5px solid #d7b979;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #274e49, #091b1b);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+}
+
+#cinema-voucher-gift .cinema-screen-light {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    transparent 20%,
+    rgba(233, 198, 130, 0.22) 50%,
+    transparent 80%
+  );
+  animation: cinemaScreenGlow 3s ease-in-out infinite alternate;
+}
+
+#cinema-voucher-gift .cinema-screen-star {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--gold);
+  box-shadow: 0 0 9px rgba(233, 198, 130, 0.9);
+  animation: cinemaStarPulse 2s ease-in-out infinite alternate;
+}
+
+#cinema-voucher-gift .star-one {
+  top: 22%;
+  left: 25%;
+}
+
+#cinema-voucher-gift .star-two {
+  top: 58%;
+  left: 70%;
+  animation-delay: 0.6s;
+}
+
+#cinema-voucher-gift .star-three {
+  top: 28%;
+  right: 20%;
+  animation-delay: 1s;
+}
+
+#cinema-voucher-gift .cinema-ticket-main {
+  padding: 5px 0 22px;
+}
+
+#cinema-voucher-gift .cinema-ticket-eyebrow {
+  color: var(--gold);
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+}
+
+#cinema-voucher-gift .cinema-ticket-main h2 {
+  margin: 9px 0 4px;
+  color: var(--cream);
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 10vw, 3.5rem);
+  font-weight: 500;
+  letter-spacing: 0.13em;
+}
+
+#cinema-voucher-gift .cinema-ticket-main p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+#cinema-voucher-gift .cinema-ticket-perforation {
+  position: relative;
+  height: 1px;
+  margin: 0 -22px;
+  border-top: 2px dashed rgba(233, 198, 130, 0.5);
+}
+
+#cinema-voucher-gift .cinema-ticket-perforation::before,
+#cinema-voucher-gift .cinema-ticket-perforation::after {
+  content: "";
+  position: absolute;
+  top: -11px;
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  background: #081e1c;
+}
+
+#cinema-voucher-gift .cinema-ticket-perforation::before {
+  left: -11px;
+}
+
+#cinema-voucher-gift .cinema-ticket-perforation::after {
+  right: -11px;
+}
+
+#cinema-voucher-gift .cinema-ticket-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding-top: 20px;
+}
+
+#cinema-voucher-gift .cinema-ticket-bottom > span:first-child {
+  color: var(--gold);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+}
+
+#cinema-voucher-gift .cinema-ticket-bottom strong {
+  color: var(--cream);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+#cinema-voucher-gift .cinema-ticket-admit {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+}
+
+#cinema-voucher-gift .cinema-voucher-button {
+  margin-top: 25px;
+  padding: 13px 25px;
+  border: 1px solid var(--gold);
+  border-radius: 30px;
+  background: var(--gold);
+  color: #172b25;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+#cinema-voucher-gift .cinema-voucher-button:hover {
+  transform: translateY(-2px);
+}
+
+#cinema-voucher-gift .cinema-voucher-button:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+#cinema-voucher-gift .cinema-voucher-message {
+  margin-top: 25px;
+  padding: 22px 18px;
+  border: 1px solid rgba(233, 198, 130, 0.25);
+  border-radius: 14px;
+  background: rgba(255, 244, 221, 0.045);
+  text-align: left;
+  animation: cinemaMessageReveal 0.7s ease both;
+}
+
+#cinema-voucher-gift .cinema-voucher-message p {
+  margin: 0;
+  color: var(--cream);
+  font-size: 0.96rem;
+  line-height: 1.8;
+}
+
+#cinema-voucher-gift .cinema-voucher-message .cinema-voucher-postscript {
+  margin-top: 17px;
+  color: var(--gold);
+  font-size: 0.9rem;
+}
+
+@keyframes cinemaScreenGlow {
+  from {
+    opacity: 0.35;
+    transform: translateX(-15%);
+  }
+  to {
+    opacity: 0.9;
+    transform: translateX(15%);
+  }
+}
+
+@keyframes cinemaStarPulse {
+  from {
+    opacity: 0.4;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes cinemaMessageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
