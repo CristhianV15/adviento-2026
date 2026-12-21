@@ -768,7 +768,10 @@ function renderGift(gift) {
 
     "conversation-cards-gift",
     
-    "minion-hangman-gift"
+    "minion-hangman-gift",
+
+
+    "cinema-voucher-gift"
 
   ].forEach(id => {
 
@@ -1589,6 +1592,12 @@ function renderGift(gift) {
   }
 
 
+
+if (gift.type === "cinemaVoucher") {
+  standardGift.hidden = true;
+  renderCinemaVoucherGift(gift);
+  return;
+}
 
   /* =====================================================
 
@@ -3100,7 +3109,15 @@ gifts[19] = {
 };
 
 
-
+gifts[20] = {
+  day: 21,
+  type: "cinemaVoucher",
+  title: "Una salida al cine",
+  intro: "Creo que ya va siendo hora de repetir este plan.",
+  message: "Hace tiempo que no vamos al cine, Milu. Ya toca, ¿no crees? Así que te dejo este vale para que nos demos una escapadita, elijamos una película y disfrutemos de una buena función.",
+  postscript: "P. D. Obviamente, esto incluye canchita para ser comida antes de empezar la función.",
+  button: "Abrir mi entrada"
+}
 
 /* =====================================================
    ABRIR EL MODAL
@@ -6212,6 +6229,56 @@ function renderMinionHangmanGift(gift) {
 
   
   
+
+
+
+
+/* =====================================================
+   RENDER · DÍA 21 · VALE PARA EL CINE
+   ===================================================== */
+
+   function renderCinemaVoucherGift(gift) {
+
+    const section = document.getElementById("cinema-voucher-gift");
+    const intro = document.getElementById("cinema-voucher-intro");
+    const ticket = document.getElementById("cinema-voucher-ticket");
+    const button = document.getElementById("cinema-voucher-button");
+    const message = document.getElementById("cinema-voucher-message");
+    const messageText = document.getElementById("cinema-voucher-text");
+    const postscript = document.getElementById("cinema-voucher-postscript");
+  
+    if (
+      !section || !intro || !ticket || !button ||
+      !message || !messageText || !postscript
+    ) {
+      return;
+    }
+  
+    intro.textContent = gift.intro;
+    messageText.textContent = gift.message;
+    postscript.textContent = gift.postscript;
+    button.textContent = gift.button;
+  
+    ticket.classList.remove("is-open");
+    message.hidden = true;
+    button.disabled = false;
+  
+    button.onclick = () => {
+  
+      ticket.classList.add("is-open");
+      message.hidden = false;
+      button.textContent = "¡Entrada desbloqueada!";
+      button.disabled = true;
+  
+    };
+  
+    section.hidden = false;
+  
+  }
+
+
+
+
 
 
 
