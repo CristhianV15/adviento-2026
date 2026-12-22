@@ -8200,3 +8200,375 @@
 }
 
 
+
+/* =====================================================
+   DÍA 22 · LABORATORIO DE PENSAMIENTO HUMANO
+   ===================================================== */
+
+   #thought-lab-gift {
+    width: 100%;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 24px 16px;
+    color: var(--cream);
+  }
+  
+  #thought-lab-gift .thought-lab-header {
+    text-align: center;
+    margin-bottom: 28px;
+  }
+  
+  #thought-lab-gift .thought-lab-eyebrow {
+    color: var(--gold);
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+  }
+  
+  #thought-lab-gift .thought-lab-header h2 {
+    margin: 12px 0;
+    font-family: Georgia, serif;
+    font-size: clamp(1.8rem, 7vw, 2.4rem);
+    font-weight: 500;
+    line-height: 1.2;
+  }
+  
+  #thought-lab-gift .thought-lab-header p {
+    max-width: 440px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.75;
+  }
+  
+  #thought-lab-gift .thought-lab-progress {
+    margin-bottom: 24px;
+  }
+  
+  #thought-lab-gift .thought-lab-progress-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: var(--gold);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+  }
+  
+  #thought-lab-gift .thought-lab-progress-track {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: rgba(255, 244, 221, 0.12);
+  }
+  
+  #thought-lab-gift #thought-lab-progress-fill {
+    width: 33%;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  
+  #thought-lab-gift .thought-lab-card {
+    padding: 24px 20px;
+    border: 1px solid rgba(233, 198, 130, 0.22);
+    border-radius: 18px;
+    background: linear-gradient(
+      145deg,
+      rgba(41, 91, 77, 0.25),
+      rgba(8, 30, 28, 0.8)
+    );
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    animation: thoughtLabAppear 0.45s ease both;
+  }
+  
+  #thought-lab-gift .thought-lab-number {
+    color: var(--gold);
+    font-size: 0.67rem;
+    letter-spacing: 0.16em;
+  }
+  
+  #thought-lab-gift .thought-lab-card h3 {
+    margin: 12px 0 9px;
+    color: var(--cream);
+    font-family: Georgia, serif;
+    font-size: 1.45rem;
+    font-weight: 500;
+    line-height: 1.3;
+  }
+  
+  #thought-lab-gift .thought-lab-description {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.7;
+  }
+  
+  #thought-lab-gift .thought-illusion {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 28px 0;
+  }
+  
+  #thought-lab-gift .thought-illusion-side {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 155px;
+    border: 1px solid rgba(233, 198, 130, 0.15);
+    border-radius: 12px;
+    background: rgba(255, 244, 221, 0.035);
+  }
+  
+  #thought-lab-gift .thought-illusion-center {
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  
+  #thought-lab-gift .thought-orbit-dot {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #789b81;
+  }
+  
+  #thought-lab-gift .thought-illusion-side.is-large-context .thought-orbit-dot {
+    width: 25px;
+    height: 25px;
+  }
+  
+  #thought-lab-gift .thought-orbit-dot:nth-child(1) {
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  #thought-lab-gift .thought-orbit-dot:nth-child(2) {
+    top: 48px;
+    right: 23px;
+  }
+  
+  #thought-lab-gift .thought-orbit-dot:nth-child(3) {
+    bottom: 48px;
+    right: 23px;
+  }
+  
+  #thought-lab-gift .thought-orbit-dot:nth-child(4) {
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  #thought-lab-gift .thought-orbit-dot:nth-child(5) {
+    bottom: 48px;
+    left: 23px;
+  }
+  
+  #thought-lab-gift .thought-orbit-dot:nth-child(6) {
+    top: 48px;
+    left: 23px;
+  }
+  
+  #thought-lab-gift .thought-illusion-label {
+    position: absolute;
+    bottom: 8px;
+    color: var(--muted);
+    font-size: 0.58rem;
+    letter-spacing: 0.12em;
+  }
+  
+  #thought-lab-gift .thought-lab-choices {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 20px;
+  }
+  
+  #thought-lab-gift .thought-lab-button {
+    min-height: 44px;
+    padding: 11px 15px;
+    border: 1px solid rgba(233, 198, 130, 0.5);
+    border-radius: 10px;
+    background: rgba(233, 198, 130, 0.08);
+    color: var(--cream);
+    font: inherit;
+    font-size: 0.86rem;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  
+  #thought-lab-gift .thought-lab-button:hover:not(:disabled) {
+    background: rgba(233, 198, 130, 0.18);
+    transform: translateY(-2px);
+  }
+  
+  #thought-lab-gift .thought-lab-button:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  
+  #thought-lab-gift .thought-stroop-word {
+    margin: 28px auto;
+    color: #e9a24d;
+    font-size: clamp(3.4rem, 15vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-align: center;
+    text-shadow: 0 5px 20px rgba(233, 162, 77, 0.18);
+  }
+  
+  #thought-lab-gift .thought-color-choices {
+    grid-template-columns: 1fr 1fr;
+  }
+  
+  #thought-lab-gift .thought-memory-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    width: min(100%, 300px);
+    margin: 24px auto 15px;
+  }
+  
+  #thought-lab-gift .thought-memory-cell {
+    aspect-ratio: 1;
+    min-width: 0;
+    padding: 0;
+    border: 1px solid rgba(233, 198, 130, 0.35);
+    border-radius: 11px;
+    background: rgba(255, 244, 221, 0.07);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  
+  #thought-lab-gift .thought-memory-cell.is-preview {
+    background: var(--gold);
+    box-shadow: 0 0 20px rgba(233, 198, 130, 0.35);
+    transform: scale(0.94);
+  }
+  
+  #thought-lab-gift .thought-memory-cell.is-selected {
+    border-color: var(--gold);
+    background: #789b81;
+    box-shadow: 0 0 15px rgba(120, 155, 129, 0.3);
+  }
+  
+  #thought-lab-gift .thought-memory-status {
+    color: var(--muted);
+    font-size: 0.82rem;
+    line-height: 1.6;
+    text-align: center;
+  }
+  
+  #thought-lab-gift .thought-lab-feedback {
+    margin-top: 22px;
+    padding: 18px;
+    border: 1px solid rgba(233, 198, 130, 0.25);
+    border-radius: 12px;
+    background: rgba(233, 198, 130, 0.07);
+    animation: thoughtLabAppear 0.35s ease both;
+  }
+  
+  #thought-lab-gift .thought-lab-feedback h4 {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+  
+  #thought-lab-gift .thought-lab-feedback p,
+  #thought-lab-gift .thought-lab-final > p {
+    margin: 0;
+    color: var(--cream);
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  
+  #thought-lab-gift .thought-lab-feedback .thought-lab-button {
+    width: 100%;
+    margin-top: 17px;
+    background: var(--gold);
+    color: #172b25;
+    font-weight: 600;
+  }
+  
+  #thought-lab-gift .thought-lab-final {
+    text-align: center;
+  }
+  
+  #thought-lab-gift .thought-lab-final h3 {
+    margin-top: 14px;
+    font-size: 1.8rem;
+  }
+  
+  #thought-lab-gift .thought-lab-neuroplasticity {
+    margin-top: 23px;
+    padding: 18px;
+    border-left: 3px solid var(--gold);
+    border-radius: 0 10px 10px 0;
+    background: rgba(233, 198, 130, 0.07);
+    text-align: left;
+  }
+  
+  #thought-lab-gift .thought-lab-neuroplasticity h4 {
+    margin: 0 0 8px;
+    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+  }
+  
+  #thought-lab-gift .thought-lab-neuroplasticity p {
+    margin: 0;
+    color: var(--cream);
+    font-size: 0.88rem;
+    line-height: 1.75;
+  }
+  
+  #thought-lab-gift .thought-lab-final > .thought-lab-button {
+    width: 100%;
+    margin-top: 22px;
+    background: var(--gold);
+    color: #172b25;
+    font-weight: 600;
+  }
+  
+  @keyframes thoughtLabAppear {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  @media (max-width: 380px) {
+  
+    #thought-lab-gift .thought-lab-card {
+      padding: 20px 14px;
+    }
+  
+    #thought-lab-gift .thought-illusion-side {
+      height: 140px;
+    }
+  
+    #thought-lab-gift .thought-orbit-dot:nth-child(2),
+    #thought-lab-gift .thought-orbit-dot:nth-child(3) {
+      right: 16px;
+    }
+  
+    #thought-lab-gift .thought-orbit-dot:nth-child(5),
+    #thought-lab-gift .thought-orbit-dot:nth-child(6) {
+      left: 16px;
+    }
+  
+  }
+  
