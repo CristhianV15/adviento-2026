@@ -771,7 +771,10 @@ function renderGift(gift) {
     "minion-hangman-gift",
 
 
-    "cinema-voucher-gift"
+    "cinema-voucher-gift",
+
+    "thought-lab-gift"
+
 
   ].forEach(id => {
 
@@ -1629,6 +1632,26 @@ if (gift.type === "cinemaVoucher") {
       return;
     }
   
+
+
+    /* =====================================================
+   ENRUTAMIENTO · DÍA 22 · LABORATORIO DE PENSAMIENTO
+   ===================================================== */
+
+if (gift.type === "thoughtLab") {
+
+  standardGift.hidden = true;
+  letterGift.hidden = true;
+  musicGift.hidden = true;
+  halloweenGift.hidden = true;
+  puzzleGift.hidden = true;
+  examGift.hidden = true;
+
+  renderThoughtLabGift(gift);
+
+  return;
+}
+
 
 
   /* =====================================================
@@ -3119,6 +3142,16 @@ gifts[20] = {
   button: "Abrir mi entrada"
 }
 
+
+gifts[21] =
+{
+  day: 22,
+  type: "thoughtLab",
+  title: "Laboratorio de pensamiento humano",
+  intro: "Hace un tiempo me contaste que te llamaban la atención la neuroplasticidad y el comportamiento y pensamiento humano. Así que preparé algo para explorar un poquito ese mundo.",
+  finalTitle: "¡Laboratorio completado!",
+  finalMessage: "Nuestra mente hace cosas bastante curiosas. A veces interpreta, selecciona y recuerda información de maneras que ni siquiera notamos. Y lo más interesante es que el cerebro también tiene la capacidad de cambiar y adaptarse con la experiencia y el aprendizaje."
+}
 /* =====================================================
    ABRIR EL MODAL
    ===================================================== */
@@ -6283,3 +6316,556 @@ function renderMinionHangmanGift(gift) {
 
 
 
+
+  /* =====================================================
+   RENDER · DÍA 22 · LABORATORIO DE PENSAMIENTO HUMANO
+   ===================================================== */
+
+function renderThoughtLabGift(gift) {
+
+  const section = document.getElementById("thought-lab-gift");
+  const title = document.getElementById("thought-lab-title");
+  const intro = document.getElementById("thought-lab-intro");
+  const stage = document.getElementById("thought-lab-stage");
+  const stepLabel = document.getElementById("thought-lab-step-label");
+  const stepPercent = document.getElementById("thought-lab-step-percent");
+  const progressFill = document.getElementById("thought-lab-progress-fill");
+
+  if (
+    !section || !title || !intro || !stage ||
+    !stepLabel || !stepPercent || !progressFill
+  ) {
+    return;
+  }
+
+  if (section._thoughtLabTimer) {
+    clearTimeout(section._thoughtLabTimer);
+  }
+
+  section.dataset.session =
+    String((Number(section.dataset.session) || 0) + 1);
+
+  const sessionId = section.dataset.session;
+
+  title.textContent = gift.title;
+  intro.textContent = gift.intro;
+
+  let currentStage = 0;
+
+  function createElement(tag, className, content) {
+
+    const element = document.createElement(tag);
+
+    if (className) {
+      element.className = className;
+    }
+
+    if (content !== undefined) {
+      element.textContent = content;
+    }
+
+    return element;
+
+  }
+
+  function createButton(label, callback) {
+
+    const button = createElement(
+      "button",
+      "thought-lab-button",
+      label
+    );
+
+    button.type = "button";
+    button.addEventListener("click", callback);
+
+    return button;
+
+  }
+
+  function updateProgress() {
+
+    const percentage = currentStage >= 3
+      ? 100
+      : Math.round(((currentStage + 1) / 3) * 100);
+
+    stepLabel.textContent = currentStage >= 3
+      ? "EXPERIMENTO COMPLETADO"
+      : `EXPERIMENTO ${currentStage + 1} DE 3`;
+
+    stepPercent.textContent = `${percentage}%`;
+    progressFill.style.width = `${percentage}%`;
+
+  }
+
+  function showFeedback(message, detail, buttonLabel, callback) {
+
+    const feedback = createElement(
+      "div",
+      "thought-lab-feedback"
+    );
+
+    feedback.appendChild(
+      createElement("h4", "", message)
+    );
+
+    feedback.appendChild(
+      createElement("p", "", detail)
+    );
+
+    if (buttonLabel && callback) {
+      feedback.appendChild(
+        createButton(buttonLabel, callback)
+      );
+    }
+
+    stage.appendChild(feedback);
+
+  }
+
+  function continueStage() {
+
+    currentStage++;
+    renderStage();
+
+  }
+
+  /* =====================================================
+     EXPERIMENTO 1 · PERCEPCIÓN VISUAL
+     ===================================================== */
+
+  function renderPerception() {
+
+    const card = createElement(
+      "div",
+      "thought-lab-card"
+    );
+
+    card.appendChild(
+      createElement("span", "thought-lab-number", "01 / PERCEPCIÓN")
+    );
+
+    card.appendChild(
+      createElement("h3", "", "¿Cuál de los dos círculos centrales es más grande?")
+    );
+
+    card.appendChild(
+      createElement(
+        "p",
+        "thought-lab-description",
+        "Observa ambas figuras antes de responder. No te apresures."
+      )
+    );
+
+    const illusion = createElement(
+      "div",
+      "thought-illusion"
+    );
+
+    function createIllusionSide(label, contextClass) {
+
+      const side = createElement(
+        "div",
+        `thought-illusion-side ${contextClass}`
+      );
+
+      const center = createElement(
+        "div",
+        "thought-illusion-center"
+      );
+
+      for (let i = 0; i < 6; i++) {
+
+        side.appendChild(
+          createElement("span", "thought-orbit-dot")
+        );
+
+      }
+
+      side.appendChild(center);
+
+      side.appendChild(
+        createElement("span", "thought-illusion-label", label)
+      );
+
+      return side;
+
+    }
+
+    illusion.appendChild(
+      createIllusionSide("IZQUIERDA", "is-small-context")
+    );
+
+    illusion.appendChild(
+      createIllusionSide("DERECHA", "is-large-context")
+    );
+
+    card.appendChild(illusion);
+
+    const choices = createElement(
+      "div",
+      "thought-lab-choices"
+    );
+
+    const leftButton = createButton("El de la izquierda", () => {
+      answerPerception("left");
+    });
+
+    const rightButton = createButton("El de la derecha", () => {
+      answerPerception("right");
+    });
+
+    choices.appendChild(leftButton);
+    choices.appendChild(rightButton);
+
+    card.appendChild(choices);
+
+    function answerPerception(answer) {
+
+      leftButton.disabled = true;
+      rightButton.disabled = true;
+
+      const detail = answer === "left"
+        ? "¡Esa era tu impresión! Pero aquí viene lo curioso: ambos círculos centrales tienen exactamente el mismo tamaño."
+        : "¡Buena observación! En realidad, ambos círculos centrales tienen exactamente el mismo tamaño.";
+
+      showFeedback(
+        "¡La percepción nos puede engañar!",
+        detail + " Los círculos que los rodean modifican cómo interpretamos su tamaño. Es una ilusión conocida como efecto Ebbinghaus.",
+        "Siguiente experimento",
+        continueStage
+      );
+
+    }
+
+    stage.appendChild(card);
+
+  }
+
+  /* =====================================================
+     EXPERIMENTO 2 · ATENCIÓN SELECTIVA
+     ===================================================== */
+
+  function renderAttention() {
+
+    const card = createElement(
+      "div",
+      "thought-lab-card"
+    );
+
+    card.appendChild(
+      createElement("span", "thought-lab-number", "02 / ATENCIÓN")
+    );
+
+    card.appendChild(
+      createElement("h3", "", "¿De qué color está escrita esta palabra?")
+    );
+
+    card.appendChild(
+      createElement(
+        "p",
+        "thought-lab-description",
+        "No leas lo que dice. Concéntrate en el color de las letras."
+      )
+    );
+
+    card.appendChild(
+      createElement(
+        "div",
+        "thought-stroop-word",
+        "AZUL"
+      )
+    );
+
+    const choices = createElement(
+      "div",
+      "thought-lab-choices thought-color-choices"
+    );
+
+    const options = [
+      { label: "Azul", value: "AZUL" },
+      { label: "Rojo", value: "ROJO" },
+      { label: "Verde", value: "VERDE" },
+      { label: "Naranja", value: "NARANJA" }
+    ];
+
+    options.forEach(option => {
+
+      const button = createButton(option.label, () => {
+
+        choices.querySelectorAll("button").forEach(item => {
+          item.disabled = true;
+        });
+
+        const correct = option.value === "NARANJA";
+
+        if (correct) {
+
+          showFeedback(
+            "¡Bien observado!",
+            "La palabra decía AZUL, pero estaba escrita en color naranja. Este conflicto entre lo que leemos y lo que vemos se conoce como efecto Stroop.",
+            "Siguiente experimento",
+            continueStage
+          );
+
+        } else {
+
+          showFeedback(
+            "¡Te ganó la palabra!",
+            "Es normal. Nuestro cerebro tiende a leer automáticamente, incluso cuando la tarea consiste en prestar atención al color. Ese conflicto es precisamente lo que estudia el efecto Stroop.",
+            "Siguiente experimento",
+            continueStage
+          );
+
+        }
+
+      });
+
+      choices.appendChild(button);
+
+    });
+
+    card.appendChild(choices);
+
+    stage.appendChild(card);
+
+  }
+
+  /* =====================================================
+     EXPERIMENTO 3 · MEMORIA VISUAL
+     ===================================================== */
+
+  function renderMemory() {
+
+    const card = createElement(
+      "div",
+      "thought-lab-card"
+    );
+
+    card.appendChild(
+      createElement("span", "thought-lab-number", "03 / MEMORIA VISUAL")
+    );
+
+    card.appendChild(
+      createElement("h3", "", "¿Puedes recordar el patrón?")
+    );
+
+    card.appendChild(
+      createElement(
+        "p",
+        "thought-lab-description",
+        "Observa las cuatro casillas iluminadas. Tendrás unos segundos para memorizarlas."
+      )
+    );
+
+    const memoryGrid = createElement(
+      "div",
+      "thought-memory-grid"
+    );
+
+    const pattern = [0, 2, 4, 6];
+    const selected = [];
+
+    const cells = [];
+
+    let memoryActive = false;
+    let memoryFinished = false;
+
+    for (let i = 0; i < 9; i++) {
+
+      const cell = createButton("", () => {
+
+        if (!memoryActive || memoryFinished) {
+          return;
+        }
+
+        if (selected.includes(i)) {
+
+          selected.splice(selected.indexOf(i), 1);
+          cell.classList.remove("is-selected");
+
+        } else if (selected.length < pattern.length) {
+
+          selected.push(i);
+          cell.classList.add("is-selected");
+
+        }
+
+        if (selected.length === pattern.length) {
+
+          memoryActive = false;
+          memoryFinished = true;
+
+          const correct = pattern.every(position => {
+            return selected.includes(position);
+          });
+
+          if (correct) {
+
+            showFeedback(
+              "¡Muy bien, Milu!",
+              "Recordaste las cuatro posiciones. La memoria visual nos permite retener y recuperar información que hemos observado.",
+              "Terminar laboratorio",
+              showFinalResult
+            );
+
+          } else {
+
+            showFeedback(
+              "¡Casi lo tienes!",
+              "No pasa nada, la memoria también se entrena. Puedes volver a observar el patrón e intentarlo otra vez.",
+              "Volver a intentarlo",
+              renderMemory
+            );
+
+          }
+
+        }
+
+      });
+
+      cell.classList.add("thought-memory-cell");
+
+      cells.push(cell);
+      memoryGrid.appendChild(cell);
+
+    }
+
+    card.appendChild(memoryGrid);
+
+    const memoryStatus = createElement(
+      "p",
+      "thought-memory-status",
+      "Memoriza las posiciones..."
+    );
+
+    card.appendChild(memoryStatus);
+
+    stage.appendChild(card);
+
+    pattern.forEach(position => {
+      cells[position].classList.add("is-preview");
+    });
+
+    section._thoughtLabTimer = setTimeout(() => {
+
+      if (
+        section.hidden ||
+        section.dataset.session !== sessionId
+      ) {
+        return;
+      }
+
+      pattern.forEach(position => {
+        cells[position].classList.remove("is-preview");
+      });
+
+      memoryActive = true;
+
+      memoryStatus.textContent =
+        "Ahora selecciona las cuatro posiciones que recuerdes.";
+
+    }, 2500);
+
+  }
+
+  /* =====================================================
+     RESULTADO FINAL
+     ===================================================== */
+
+  function showFinalResult() {
+
+    if (section._thoughtLabTimer) {
+      clearTimeout(section._thoughtLabTimer);
+      section._thoughtLabTimer = null;
+    }
+
+    currentStage = 3;
+    updateProgress();
+
+    stage.replaceChildren();
+
+    const card = createElement(
+      "div",
+      "thought-lab-card thought-lab-final"
+    );
+
+    card.appendChild(
+      createElement("span", "thought-lab-number", "FIN DEL EXPERIMENTO")
+    );
+
+    card.appendChild(
+      createElement("h3", "", gift.finalTitle)
+    );
+
+    card.appendChild(
+      createElement("p", "", gift.finalMessage)
+    );
+
+    card.appendChild(
+      createElement(
+        "div",
+        "thought-lab-neuroplasticity"
+      )
+    );
+
+    const neuroTitle = createElement(
+      "h4",
+      "",
+      "Un último dato: neuroplasticidad"
+    );
+
+    const neuroText = createElement(
+      "p",
+      "",
+      "Es la capacidad que tiene nuestro sistema nervioso para cambiar y adaptarse a partir de la experiencia y el aprendizaje."
+    );
+
+    card.lastElementChild.appendChild(neuroTitle);
+    card.lastElementChild.appendChild(neuroText);
+
+    card.appendChild(
+      createButton("Volver a jugar", () => {
+        currentStage = 0;
+        renderStage();
+      })
+    );
+
+    stage.appendChild(card);
+
+  }
+
+  /* =====================================================
+     CONTROL DE EXPERIMENTOS
+     ===================================================== */
+
+  function renderStage() {
+
+    if (section._thoughtLabTimer) {
+      clearTimeout(section._thoughtLabTimer);
+      section._thoughtLabTimer = null;
+    }
+
+    updateProgress();
+
+    stage.replaceChildren();
+
+    if (currentStage === 0) {
+      renderPerception();
+    } else if (currentStage === 1) {
+      renderAttention();
+    } else if (currentStage === 2) {
+      renderMemory();
+    } else {
+      showFinalResult();
+    }
+
+  }
+
+  section.hidden = false;
+
+  currentStage = 0;
+
+  renderStage();
+
+}
