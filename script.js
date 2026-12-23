@@ -773,7 +773,10 @@ function renderGift(gift) {
 
     "cinema-voucher-gift",
 
-    "thought-lab-gift"
+    "thought-lab-gift",
+
+
+    "future-plans-gift"
 
 
   ].forEach(id => {
@@ -1652,6 +1655,35 @@ if (gift.type === "thoughtLab") {
   return;
 }
 
+
+
+
+/* =====================================================
+   ENRUTAMIENTO · DÍA 23 · PLANES PENDIENTES
+   ===================================================== */
+
+   if (gift.type === "futurePlans") {
+
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+    musicGift.hidden = true;
+    halloweenGift.hidden = true;
+    puzzleGift.hidden = true;
+    examGift.hidden = true;
+  
+    const futurePlansSection = document.getElementById("future-plans-gift");
+  
+    if (futurePlansSection) {
+      futurePlansSection.hidden = false;
+    }
+  
+    renderFuturePlansGift(gift);
+  
+    return;
+  }
+
+
+  
 
 
   /* =====================================================
@@ -3152,6 +3184,47 @@ gifts[21] =
   finalTitle: "¡Laboratorio completado!",
   finalMessage: "Nuestra mente hace cosas bastante curiosas. A veces interpreta, selecciona y recuerda información de maneras que ni siquiera notamos. Y lo más interesante es que el cerebro también tiene la capacidad de cambiar y adaptarse con la experiencia y el aprendizaje."
 }
+
+
+gifts[22] =
+{
+  day: 23,
+  type: "futurePlans",
+  title: "Una cajita de planes pendientes",
+
+  introTitle: "Cuatro planes por cumplir",
+
+  intro: "Hay planes que ya salieron en nuestras conversaciones y otros que todavía tenemos que ponerles fecha. Los guardé aquí para que no se queden solamente en un «algún día».",
+
+  plans: [
+    {
+      title: "Recibir el año juntos",
+      subtitle: "Una noche para recordar",
+      description: "Me gustaría que podamos despedir este año y recibir el siguiente juntos. Quizás podamos ir a bailar, buscar algún plan bonito o simplemente elegir un lugar donde pasar la noche. Lo importante es que podamos compartir ese momento y empezar el año de la mejor manera."
+    },
+    {
+      title: "Una escapadita a la playa",
+      subtitle: "Un fin de semana frente al mar",
+      description: "Nos queda pendiente una salida a la playa y ya se acerca el verano. Podríamos buscar un fin de semana, preparar nuestras cosas y escaparnos un rato."
+    },
+    {
+      title: "Modo pececito: resort",
+      subtitle: "Unas vacaciones como las imaginaste",
+      description: "Este plan ya tiene hasta itinerario: desayunar, ir a la piscina, después al mar, ver el sunset, tomar unos drinks y finalmente descansar. Tú dime el lugar, la fecha y la hora, y yo lo hago realidad."
+    },
+    {
+      title: "Una noche de karaoke",
+      subtitle: "Nos falta ir a cantar",
+      description: "Tenemos pendiente esa salida para elegir canciones, agarrar el micrófono y cantar lo que se nos ocurra."
+    }
+  ],
+
+  closingTitle: "Los planes se hacen realidad",
+
+  closingMessage: "Algunos están más cerca y otros necesitarán un poquito más de organización, pero me gustaría que vayamos sacándolos de esta cajita, uno por uno. "
+};
+
+
 /* =====================================================
    ABRIR EL MODAL
    ===================================================== */
@@ -6869,3 +6942,153 @@ function renderThoughtLabGift(gift) {
   renderStage();
 
 }
+
+
+
+/* =====================================================
+   DÍA 23 · CAJITA DE PLANES PENDIENTES
+   ===================================================== */
+
+   function renderFuturePlansGift(gift) {
+
+    const section = document.getElementById("future-plans-gift");
+  
+    if (!section) {
+      console.error("No se encontró el módulo future-plans-gift.");
+      return;
+    }
+  
+    // IMPORTANTE: mostrar el módulo al abrir el regalo.
+    section.hidden = false;
+  
+    const heading = section.querySelector("#future-plans-heading");
+    const intro = section.querySelector("#future-plans-intro");
+  
+    const list = section.querySelector("#future-plans-list");
+  
+    const progress = section.querySelector("#future-plans-progress");
+  
+    const detail = section.querySelector("#future-plan-detail");
+    const detailNumber = section.querySelector("#future-plan-number");
+    const detailTitle = section.querySelector("#future-plan-title");
+    const detailDescription = section.querySelector("#future-plan-description");
+  
+    const closing = section.querySelector("#future-plans-closing");
+    const closingTitle = section.querySelector("#future-plans-closing-title");
+    const closingMessage = section.querySelector("#future-plans-closing-message");
+  
+    const plans = Array.isArray(gift.plans) ? gift.plans : [];
+  
+    const openedPlans = new Set();
+    const planButtons = [];
+  
+    heading.textContent = gift.introTitle || "";
+    intro.textContent = gift.intro || "";
+  
+    closingTitle.textContent = gift.closingTitle || "";
+    closingMessage.textContent = gift.closingMessage || "";
+  
+    list.replaceChildren();
+  
+    detail.hidden = true;
+    closing.hidden = true;
+  
+    detailNumber.textContent = "";
+    detailTitle.textContent = "";
+    detailDescription.textContent = "";
+  
+    progress.textContent =
+      `0 de ${plans.length} planes descubiertos. Elige un papelito.`;
+  
+    plans.forEach((plan, index) => {
+  
+      const button = document.createElement("button");
+  
+      button.type = "button";
+      button.className = "future-plan-note";
+  
+      button.setAttribute("aria-expanded", "false");
+      button.setAttribute("aria-controls", "future-plan-detail");
+  
+      button.setAttribute(
+        "aria-label",
+        `Abrir plan ${index + 1}: ${plan.title}`
+      );
+  
+      const number = document.createElement("span");
+  
+      number.className = "future-plan-number";
+      number.textContent = String(index + 1).padStart(2, "0");
+  
+      const copy = document.createElement("span");
+  
+      copy.className = "future-plan-copy";
+  
+      const title = document.createElement("span");
+  
+      title.className = "future-plan-note-title";
+      title.textContent = plan.title;
+  
+      const subtitle = document.createElement("span");
+  
+      subtitle.className = "future-plan-note-subtitle";
+      subtitle.textContent = plan.subtitle || "";
+  
+      copy.appendChild(title);
+      copy.appendChild(subtitle);
+  
+      const marker = document.createElement("span");
+  
+      marker.className = "future-plan-marker";
+      marker.textContent = "+";
+  
+      button.appendChild(number);
+      button.appendChild(copy);
+      button.appendChild(marker);
+  
+      button.addEventListener("click", () => {
+  
+        planButtons.forEach(planButton => {
+  
+          planButton.classList.remove("is-active");
+          planButton.setAttribute("aria-expanded", "false");
+  
+        });
+  
+        button.classList.add("is-active");
+        button.setAttribute("aria-expanded", "true");
+  
+        marker.textContent = "✓";
+  
+        openedPlans.add(index);
+  
+        detailNumber.textContent =
+          `PLAN ${String(index + 1).padStart(2, "0")}`;
+  
+        detailTitle.textContent = plan.title;
+        detailDescription.textContent = plan.description;
+  
+        detail.hidden = false;
+  
+        progress.textContent =
+          `${openedPlans.size} de ${plans.length} planes descubiertos.`;
+  
+        if (openedPlans.size === plans.length) {
+  
+          closing.hidden = false;
+  
+          progress.textContent =
+            "Los cuatro planes ya salieron de la cajita.";
+  
+        }
+  
+      });
+  
+      planButtons.push(button);
+  
+      list.appendChild(button);
+  
+    });
+  
+  }
+
