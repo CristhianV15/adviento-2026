@@ -776,7 +776,9 @@ function renderGift(gift) {
     "thought-lab-gift",
 
 
-    "future-plans-gift"
+    "future-plans-gift",
+
+    "incense-gift"
 
 
   ].forEach(id => {
@@ -1684,7 +1686,29 @@ if (gift.type === "thoughtLab") {
 
 
   
+/* =====================================================
+   ENRUTAMIENTO · DÍA 24 · INCIENSOS
+   ===================================================== */
 
+   if (gift.type === "incenseGift") {
+
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+    musicGift.hidden = true;
+    halloweenGift.hidden = true;
+    puzzleGift.hidden = true;
+    examGift.hidden = true;
+  
+    const incenseSection = document.getElementById("incense-gift");
+  
+    if (incenseSection) {
+      incenseSection.hidden = false;
+    }
+  
+    renderIncenseGift(gift);
+  
+    return;
+  }
 
   /* =====================================================
 
@@ -3223,6 +3247,29 @@ gifts[22] =
 
   closingMessage: "Algunos están más cerca y otros necesitarán un poquito más de organización, pero me gustaría que vayamos sacándolos de esta cajita, uno por uno. "
 };
+
+
+
+
+gifts[23] =
+{
+  day: 24,
+  type: "incenseGift",
+  title: "Un pequeño aroma para ti",
+
+  intro: "Dos pequeños detalles para acompañar tus momentos tranquilos.",
+
+  message: "Milu, me acordé de ti y quise regalarte estos inciensos. Espero que te gusten y que los uses cuando quieras darle un aroma bonito a tu espacio o simplemente tomarte un ratito para desconectarte.",
+
+  imageOne: "./img/dia24-incienso-1.jpg",
+  imageTwo: "./img/dia24-incienso-2.jpg",
+
+  imageOneAlt: "Primer incienso para Milu",
+  imageTwoAlt: "Segundo incienso para Milu",
+
+  signature: "Con cariño, Cris"
+};
+
 
 
 /* =====================================================
@@ -7091,4 +7138,66 @@ function renderThoughtLabGift(gift) {
     });
   
   }
+/* =====================================================
+   DÍA 24 · DETALLE DE INCIENSOS
+   ===================================================== */
+
+   function renderIncenseGift(gift) {
+
+    const section = document.getElementById("incense-gift");
+  
+    if (!section) {
+      console.error("No se encontró la sección incense-gift.");
+      return;
+    }
+  
+    const heading = document.getElementById("incense-heading");
+    const intro = document.getElementById("incense-intro");
+  
+    const imageOne = document.getElementById("incense-image-one");
+    const imageTwo = document.getElementById("incense-image-two");
+  
+    const message = document.getElementById("incense-message");
+    const signature = document.getElementById("incense-signature");
+  
+    if (
+      !heading ||
+      !intro ||
+      !imageOne ||
+      !imageTwo ||
+      !message ||
+      !signature
+    ) {
+      console.error("Faltan elementos HTML del regalo de incienso.");
+      return;
+    }
+  
+    // Mostrar el módulo.
+    section.hidden = false;
+  
+    // Cargar el contenido.
+    heading.textContent = gift.title || "";
+    intro.textContent = gift.intro || "";
+  
+    imageOne.src = gift.imageOne || "";
+    imageOne.alt = gift.imageOneAlt || "Primer incienso";
+  
+    imageTwo.src = gift.imageTwo || "";
+    imageTwo.alt = gift.imageTwoAlt || "Segundo incienso";
+  
+    message.textContent = gift.message || "";
+    signature.textContent = gift.signature || "";
+  
+  }
+
+
+
+
+
+
+
+
+
+
+
 
