@@ -86,7 +86,14 @@
     </noscript>
 
     <footer class="footer">
-      Un sobre por día. Un detalle pensado para ti.<br />
+      Un <button
+        id="secret-envelope-trigger"
+        class="secret-envelope-trigger"
+        type="button"
+        aria-label="Abrir el sobre misterioso"
+        aria-haspopup="dialog"
+        aria-controls="secret-envelope-modal"
+      >sobre</button> por día. Un detalle pensado para ti.<br />
       Con cariño, Cris.
     </footer>
   </main>
@@ -2730,6 +2737,155 @@ hidden
 
 
 
+
+
+<!-- =====================================================
+     DÍA 25 · CIERRE NAVIDEÑO PARA MILU
+     ===================================================== -->
+
+     <section id="christmas-finale-gift" hidden>
+
+      <div class="christmas-finale-content">
+    
+        <!-- ESCENARIO NAVIDEÑO ANIMADO -->
+    
+        <div class="christmas-finale-stage" aria-hidden="true">
+    
+          <div class="christmas-finale-halo"></div>
+    
+          <div class="christmas-finale-orbit orbit-one"></div>
+          <div class="christmas-finale-orbit orbit-two"></div>
+    
+          <span class="christmas-finale-star star-a">✦</span>
+          <span class="christmas-finale-star star-b">✧</span>
+          <span class="christmas-finale-star star-c">✦</span>
+          <span class="christmas-finale-star star-d">✧</span>
+          <span class="christmas-finale-star star-e">✦</span>
+          <span class="christmas-finale-star star-f">✧</span>
+          <span class="christmas-finale-star star-g">✦</span>
+          <span class="christmas-finale-star star-h">✧</span>
+    
+          <span class="christmas-finale-flake flake-a"></span>
+          <span class="christmas-finale-flake flake-b"></span>
+          <span class="christmas-finale-flake flake-c"></span>
+          <span class="christmas-finale-flake flake-d"></span>
+          <span class="christmas-finale-flake flake-e"></span>
+          <span class="christmas-finale-flake flake-f"></span>
+    
+          <div class="christmas-finale-stage-copy">
+    
+            <p class="christmas-finale-date">
+              25 DE DICIEMBRE
+            </p>
+    
+            <h2>
+              Feliz Navidad
+              <span>Milu</span>
+            </h2>
+    
+            <div class="christmas-finale-divider">
+              <span></span>
+              <b>✦</b>
+              <span></span>
+            </div>
+    
+            <p class="christmas-finale-stage-message">
+              El último sobre. Una última sorpresa.
+            </p>
+    
+          </div>
+    
+        </div>
+    
+    
+        <!-- CARTA FINAL -->
+    
+        <article class="christmas-final-letter">
+    
+          <div class="christmas-letter-decoration">
+            ✧
+          </div>
+    
+          <p
+            id="christmas-final-greeting"
+            class="christmas-final-greeting">
+          </p>
+    
+          <div
+            id="christmas-final-paragraphs"
+            class="christmas-final-paragraphs">
+          </div>
+    
+          <p
+            id="christmas-final-signature"
+            class="christmas-final-signature">
+          </p>
+    
+        </article>
+    
+    
+        <!-- FOTOGRAFÍA DEL SNOOPY -->
+    
+        <figure class="christmas-final-photo">
+    
+          <div class="christmas-final-photo-frame">
+    
+            <span class="photo-spark photo-spark-one">✦</span>
+            <span class="photo-spark photo-spark-two">✧</span>
+            <span class="photo-spark photo-spark-three">✦</span>
+            <span class="photo-spark photo-spark-four">✧</span>
+    
+            <div class="christmas-final-photo-inner">
+    
+              <img
+                id="christmas-final-image"
+                src=""
+                alt=""
+              >
+    
+            </div>
+    
+          </div>
+    
+          <figcaption id="christmas-final-caption">
+          </figcaption>
+    
+        </figure>
+    
+    
+        <!-- POSDATA -->
+    
+        <div class="christmas-final-postscript">
+    
+          <p id="christmas-final-postscript"></p>
+    
+        </div>
+    
+    
+        <!-- SORPRESA ADICIONAL -->
+    
+        <div class="christmas-one-more-container">
+    
+          <div class="christmas-one-more-line"></div>
+    
+          <button
+            id="christmas-one-more"
+            class="christmas-one-more-button"
+            type="button">
+            And one more thing…
+          </button>
+    
+          <p class="christmas-one-more-caption">
+            Espera, todavía queda algo.
+          </p>
+    
+        </div>
+    
+      </div>
+    
+    </section>
+
+
     
     
     <!-- Regalos tipo carta -->
@@ -2840,6 +2996,210 @@ hidden
       </div>
     </div>
   </dialog>
+
+  <!-- =====================================================
+     DÍA 25 · PISTA DEL SOBRE ESCONDIDO
+     ===================================================== -->
+
+<dialog
+id="christmas-final-clue"
+class="christmas-clue-dialog"
+aria-labelledby="christmas-clue-title">
+
+<div class="christmas-clue-content">
+
+  <button
+    id="christmas-final-clue-close"
+    class="christmas-clue-close"
+    type="button"
+    aria-label="Cerrar">
+    ×
+  </button>
+
+  <div class="christmas-clue-decoration">
+    ✦
+  </div>
+
+  <p class="christmas-clue-eyebrow">
+    UNA ÚLTIMA PISTA
+  </p>
+
+  <h2 id="christmas-clue-title">
+    Espera... todavía queda algo.
+  </h2>
+
+  <p>
+    ¿Recuerdas esa pequeña frase que aparece al final del calendario?
+   
+  </p>
+
+  <p>
+    Bueno, quizá no todo lo que preparé estaba dentro de esos 25 días.
+    Hay un <strong>sobre</strong> que lleva escondido desde que comenzó
+    esta historia, esperando que lo encuentres.
+  </p>
+
+  <p>
+    Vuelve a mirar el calendario y busca con atención.
+    Cuando lo descubras, tendrás un detallito adicional
+    que también preparé para ti.
+  </p>
+
+  <button
+    id="christmas-final-clue-return"
+    class="christmas-clue-return"
+    type="button">
+    Voy a buscarlo
+  </button>
+
+</div>
+
+</dialog>
+
+
+
+<!-- =====================================================
+     SOBRE MISTERIOSO · REGALO ADICIONAL
+     ===================================================== -->
+
+     <dialog
+     id="secret-envelope-modal"
+     class="secret-envelope-dialog"
+     aria-labelledby="secret-envelope-title">
+   
+     <div class="secret-envelope-inner">
+   
+       <button
+         id="secret-envelope-close"
+         class="secret-envelope-close"
+         type="button"
+         aria-label="Cerrar sobre misterioso">
+         ×
+       </button>
+   
+   
+       <!-- ANIMACIÓN DE APERTURA DEL SOBRE -->
+   
+       <div
+         class="secret-envelope-animation"
+         aria-hidden="true">
+   
+         <div class="secret-envelope-glow"></div>
+   
+         <span class="secret-envelope-star secret-star-one">✦</span>
+         <span class="secret-envelope-star secret-star-two">✧</span>
+         <span class="secret-envelope-star secret-star-three">✦</span>
+         <span class="secret-envelope-star secret-star-four">✧</span>
+   
+         <div class="secret-envelope">
+   
+           <div class="secret-envelope-back"></div>
+   
+           <div class="secret-envelope-letter">
+             <span>Para ti</span>
+             <b>✧</b>
+           </div>
+   
+           <div class="secret-envelope-flap"></div>
+   
+           <div class="secret-envelope-front"></div>
+   
+           <div class="secret-envelope-seal">✦</div>
+   
+         </div>
+   
+       </div>
+   
+   
+       <!-- CONTENIDO QUE APARECE DESPUÉS DE ABRIR EL SOBRE -->
+   
+       <section
+         id="secret-envelope-reveal"
+         class="secret-envelope-reveal"
+         hidden>
+   
+         <p class="secret-envelope-eyebrow">
+           UN DETALLE QUE GUARDÉ PARA TI
+         </p>
+   
+         <h2 id="secret-envelope-title">
+           El sobre misterioso
+         </h2>
+   
+         <div class="secret-envelope-message">
+   
+           <p>
+             Este sobre ha estado escondido desde el primer día.
+             Lo curioso es que el regalo que guardaba fue cambiando
+             con el tiempo. Tuve varias ideas, pero ninguna terminaba
+             de convencerme; quería encontrar algo que sintiera
+             realmente especial para ti. Hasta que encontré el
+             detalle que me pareció perfecto.
+           </p>
+   
+           <p>
+             Hay una idea que me gusta mucho del libro que leíste: las personas estamos
+             hechas de pequeños detalles. De esas formas de ser,
+             gestos y cosas tan propias que a veces parecen mínimas,
+             pero que juntas hacen que cada persona sea irrepetible.
+             Por eso nadie puede reemplazar a nadie: no existe otra
+             persona con exactamente esa misma combinación de detalles.
+           </p>
+   
+           <p>
+             Y quería que este regalo también tuviera algo de eso:
+             que fuera un detalle hecho a tu medida, pensado
+             especialmente para ti. No quería simplemente elegir
+             algo y entregártelo; quería hacerlo con mis propias
+             manos, dedicarle tiempo y poner todo el empeño que
+             pudiera. Hice mi mayor esfuerzo y espero de corazón
+             que te guste.
+           </p>
+   
+           <p>
+             Por ahora no vas a ver el resultado final. Te dejo
+             solamente algunos bocetos y pequeños fragmentos del
+             proceso. Quizá puedas intuir algo entre esos trazos,
+             pero el resto me lo guardo para cuando llegue el
+             momento de enseñártelo completo.
+           </p>
+   
+         </div>
+   
+   
+         <!-- FOTOGRAFÍA DE LOS BOCETOS -->
+   
+         <figure class="secret-art-preview">
+   
+           <div class="secret-art-frame">
+   
+             <img
+               id="secret-art-image"
+               src="./img/sobre-secreto-bocetos.jpg"
+               alt="Pequeños fragmentos y trazos de un detalle preparado a mano"
+               loading="lazy"
+             >
+   
+           </div>
+   
+           <figcaption>
+             Por ahora, solo algunas pistas. 
+           </figcaption>
+   
+         </figure>
+   
+   
+         <p class="secret-envelope-signature">
+           Con cariño, Cris.
+         </p>
+   
+       </section>
+   
+     </div>
+   
+   </dialog>
+
+   
 
   <div
     class="toast"
