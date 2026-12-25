@@ -3324,13 +3324,13 @@ gifts[24] =
     "Feliz Navidad, Milu. Me alegra mucho que nuestros caminos se hayan vuelto a cruzar y que hoy pueda compartir contigo algo tan bonito."
   ],
 
-  signature: "Te quiero mucho, Milu.",
+  signature: "Te quiero mucho ♡, Milu.",
 
   image: "./img/dia25-snoopy.jpg",
   imageAlt: "El Snoopy que preparé para ti",
   imageCaption: "Uno para ti y otro para mí.",
 
-  postscript: "P. D. Este Snoopy viene con una preguntita para ti. No quiero adelantártela por aquí; prefiero hacértela en persona. Es un pasito que me gustaría dar contigo, si tú también quieres. Así que tenemos una cita pendiente este sábado. ♡",
+  postscript: "P. D. Este Snoopy viene con una preguntita para ti. No quiero adelantártela por aquí; prefiero hacértela en persona. Es un pasito que me gustaría dar contigo, si tú también quieres. Así que tenemos una cita pendiente este sábado. ",
 
   buttonLabel: "And one more thing…"
 };
