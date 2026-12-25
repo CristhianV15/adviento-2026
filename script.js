@@ -778,7 +778,10 @@ function renderGift(gift) {
 
     "future-plans-gift",
 
-    "incense-gift"
+    "incense-gift",
+
+
+    "christmas-finale-gift"
 
 
   ].forEach(id => {
@@ -1706,6 +1709,33 @@ if (gift.type === "thoughtLab") {
     }
   
     renderIncenseGift(gift);
+  
+    return;
+  }
+
+
+/* =====================================================
+   ENRUTAMIENTO · DÍA 25 · CIERRE NAVIDEÑO
+   ===================================================== */
+
+   if (gift.type === "christmasFinale") {
+
+    standardGift.hidden = true;
+    letterGift.hidden = true;
+    musicGift.hidden = true;
+    halloweenGift.hidden = true;
+    puzzleGift.hidden = true;
+    examGift.hidden = true;
+  
+    const christmasFinaleSection = document.getElementById(
+      "christmas-finale-gift"
+    );
+  
+    if (christmasFinaleSection) {
+      christmasFinaleSection.hidden = false;
+    }
+  
+    renderChristmasFinaleGift(gift);
   
     return;
   }
@@ -3271,6 +3301,39 @@ gifts[23] =
 };
 
 
+
+gifts[24] =
+{
+  day: 25,
+  type: "christmasFinale",
+  title: "Una última carta",
+
+  greeting: "Milu, feliz Navidad:",
+
+  paragraphs: [
+    "Bueno, llegamos al último día. Y me pareció bonito que este calendario empezara con una carta y que también terminara de la misma manera.",
+
+    "Durante estos 25 días intenté encontrar pequeñas formas de hacerte sonreír. Algunos detalles nacieron de cosas que me contaste, otros de momentos que compartimos y otros simplemente de ideas que se me ocurrieron pensando en ti. Quería que cada sobre tuviera algo especial, que no fueran regalos puestos porque sí, sino pequeños detalles que tuvieran una razón. Cada uno fue pensado con mucho cariño para ti.",
+
+    "Espero que hayas disfrutado descubriendo cada sorpresa tanto como yo disfruté preparándolas. Me hizo mucha ilusión preparar todo esto, imaginar qué te parecería cada detalle y pensar en la sorpresa que encontrarías al abrir cada sobre. Al final, más allá de los regalos, quería dedicarte un poquito de mi tiempo y hacerte sentir lo especial que eres para mí.",
+
+    "Y aunque hoy termina el calendario, hay algo que no quiero que se quede guardado entre estos sobres. Me gusta mucho lo que hemos ido construyendo, la confianza que tenemos y la forma en que poco a poco nos hemos acercado. Me gusta seguir conociéndote, compartir nuestros planes, escucharte y descubrir todo lo que todavía nos falta vivir. No quiero apresurar nada, pero tampoco quiero quedarme con las ganas de dar un pasito más contigo.",
+
+    "Gracias por abrir cada sobre, por tu curiosidad y por recibir cada detalle con tanto cariño. Espero que esta Navidad esté llena de cosas bonitas para ti, que disfrutes mucho con las personas que quieres y que el año que viene te traiga nuevas alegrías, oportunidades y sueños cumplidos. De corazón, deseo que tengas muchísimos motivos para sonreír.",
+
+    "Feliz Navidad, Milu. Me alegra mucho que nuestros caminos se hayan vuelto a cruzar y que hoy pueda compartir contigo algo tan bonito."
+  ],
+
+  signature: "Te quiero mucho, Milu.",
+
+  image: "./img/dia25-snoopy.jpg",
+  imageAlt: "El Snoopy que preparé para ti",
+  imageCaption: "Uno para ti y otro para mí.",
+
+  postscript: "P. D. Este Snoopy viene con una preguntita para ti. No quiero adelantártela por aquí; prefiero hacértela en persona. Es un pasito que me gustaría dar contigo, si tú también quieres. Así que tenemos una cita pendiente este sábado. ♡",
+
+  buttonLabel: "And one more thing…"
+};
 
 /* =====================================================
    ABRIR EL MODAL
@@ -7191,6 +7254,181 @@ function renderThoughtLabGift(gift) {
   }
 
 
+/* =====================================================
+   DÍA 25 · CIERRE NAVIDEÑO PARA MILU
+   ===================================================== */
+
+   function renderChristmasFinaleGift(gift) {
+
+    const section = document.getElementById("christmas-finale-gift");
+  
+    if (!section) {
+      console.error("No se encontró christmas-finale-gift.");
+      return;
+    }
+  
+    const greeting = document.getElementById("christmas-final-greeting");
+    const paragraphs = document.getElementById("christmas-final-paragraphs");
+    const signature = document.getElementById("christmas-final-signature");
+  
+    const image = document.getElementById("christmas-final-image");
+    const caption = document.getElementById("christmas-final-caption");
+  
+    const postscript = document.getElementById("christmas-final-postscript");
+  
+    const moreButton = document.getElementById("christmas-one-more");
+  
+    const clueDialog = document.getElementById("christmas-final-clue");
+  
+    const closeButton = document.getElementById(
+      "christmas-final-clue-close"
+    );
+  
+    const returnButton = document.getElementById(
+      "christmas-final-clue-return"
+    );
+  
+  
+    // Validar todos los elementos necesarios.
+  
+    if (
+      !greeting ||
+      !paragraphs ||
+      !signature ||
+      !image ||
+      !caption ||
+      !postscript ||
+      !moreButton ||
+      !clueDialog ||
+      !closeButton ||
+      !returnButton
+    ) {
+      console.error("Faltan elementos HTML del cierre navideño.");
+      return;
+    }
+  
+  
+    // Mostrar el módulo.
+  
+    section.hidden = false;
+  
+  
+    // Evitar que el modal de la pista quede abierto
+    // al volver a abrir el regalo.
+  
+    if (clueDialog.open) {
+      clueDialog.close();
+    }
+  
+  
+    // Cargar el saludo.
+  
+    greeting.textContent =
+      gift.greeting || "Milu, feliz Navidad:";
+  
+  
+    // Construir los párrafos de la carta.
+  
+    paragraphs.replaceChildren();
+  
+    const letterParagraphs = Array.isArray(gift.paragraphs)
+      ? gift.paragraphs
+      : [];
+  
+    letterParagraphs.forEach(text => {
+  
+      const paragraph = document.createElement("p");
+  
+      paragraph.textContent = text;
+  
+      paragraphs.appendChild(paragraph);
+  
+    });
+  
+  
+    // Cargar la firma.
+  
+    signature.textContent =
+      gift.signature || "Te quiero, Milu.";
+  
+  
+    // Cargar fotografía.
+  
+    image.src = gift.image || "./img/dia25-snoopy.jpg";
+  
+    image.alt =
+      gift.imageAlt || "El Snoopy que preparé para ti";
+  
+    caption.textContent =
+      gift.imageCaption || "Uno para ti y otro para mí.";
+  
+  
+    // Cargar posdata.
+  
+    postscript.textContent = gift.postscript || "";
+  
+  
+    // Texto del botón.
+  
+    moreButton.textContent =
+      gift.buttonLabel || "And one more thing…";
+  
+  
+    /*
+      Los eventos se registran una sola vez.
+      Así evitamos duplicarlos cada vez que se
+      vuelve a abrir el día 25.
+    */
+  
+    if (moreButton.dataset.eventsBound !== "true") {
+  
+      // Abrir modal de la pista.
+  
+      moreButton.addEventListener("click", () => {
+  
+        if (!clueDialog.open) {
+          clueDialog.showModal();
+        }
+  
+        closeButton.focus();
+  
+      });
+  
+  
+      // Cerrar desde la X.
+  
+      closeButton.addEventListener("click", () => {
+  
+        clueDialog.close();
+  
+      });
+  
+  
+      // Cerrar desde el botón inferior.
+  
+      returnButton.addEventListener("click", () => {
+  
+        clueDialog.close();
+  
+      });
+  
+  
+      // Cerrar al pulsar el fondo del modal.
+  
+      clueDialog.addEventListener("click", event => {
+  
+        if (event.target === clueDialog) {
+          clueDialog.close();
+        }
+  
+      });
+  
+  
+      moreButton.dataset.eventsBound = "true";
+  
+    }
+  
+  }
 
 
 
@@ -7200,4 +7438,159 @@ function renderThoughtLabGift(gift) {
 
 
 
+/* =====================================================
+   SOBRE MISTERIOSO · REGALO ADICIONAL
+   ===================================================== */
 
+   (() => {
+
+    const trigger = document.getElementById(
+      "secret-envelope-trigger"
+    );
+  
+    const dialog = document.getElementById(
+      "secret-envelope-modal"
+    );
+  
+    const closeButton = document.getElementById(
+      "secret-envelope-close"
+    );
+  
+    const revealContent = document.getElementById(
+      "secret-envelope-reveal"
+    );
+  
+    if (
+      !trigger ||
+      !dialog ||
+      !closeButton ||
+      !revealContent
+    ) {
+      console.error(
+        "No se encontraron los elementos del sobre misterioso."
+      );
+      return;
+    }
+  
+    let revealTimer = null;
+  
+  
+    function openSecretEnvelope() {
+  
+      if (dialog.open) return;
+  
+      window.clearTimeout(revealTimer);
+      revealTimer = null;
+  
+      // Reiniciar el estado visual.
+  
+      revealContent.hidden = true;
+  
+      dialog.classList.remove(
+        "is-opening",
+        "is-revealed"
+      );
+  
+      trigger.setAttribute("aria-expanded", "true");
+  
+      // Abrir el modal.
+  
+      dialog.showModal();
+  
+      document.body.classList.add("modal-open");
+  
+      // Reiniciar la animación en cada apertura.
+  
+      void dialog.offsetWidth;
+  
+      window.requestAnimationFrame(() => {
+  
+        if (!dialog.open) return;
+  
+        dialog.classList.add("is-opening");
+  
+      });
+  
+      // Mostrar el contenido cuando termine la apertura.
+  
+      const prefersReducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  
+      const animationDelay = prefersReducedMotion
+        ? 0
+        : 950;
+  
+      revealTimer = window.setTimeout(() => {
+  
+        if (!dialog.open) return;
+  
+        revealContent.hidden = false;
+  
+        dialog.classList.add("is-revealed");
+  
+        revealTimer = null;
+  
+      }, animationDelay);
+  
+    }
+  
+  
+    function closeSecretEnvelope() {
+  
+      if (dialog.open) {
+        dialog.close();
+      }
+  
+    }
+  
+  
+    // Abrir desde la palabra "sobre" del pie de página.
+  
+    trigger.addEventListener(
+      "click",
+      openSecretEnvelope
+    );
+  
+  
+    // Cerrar con el botón X.
+  
+    closeButton.addEventListener(
+      "click",
+      closeSecretEnvelope
+    );
+  
+  
+    // Cerrar al pulsar fuera del contenido.
+  
+    dialog.addEventListener("click", event => {
+  
+      if (event.target === dialog) {
+        closeSecretEnvelope();
+      }
+  
+    });
+  
+  
+    // Restablecer el estado al cerrar el modal,
+    // también cuando se utiliza la tecla Escape.
+  
+    dialog.addEventListener("close", () => {
+  
+      window.clearTimeout(revealTimer);
+      revealTimer = null;
+  
+      dialog.classList.remove(
+        "is-opening",
+        "is-revealed"
+      );
+  
+      revealContent.hidden = true;
+  
+      trigger.setAttribute("aria-expanded", "false");
+  
+      document.body.classList.remove("modal-open");
+  
+    });
+  
+  })();
